@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v2.2</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v2.3</title>
 <style>
 :root{--bg:#0b101b;--panel:#141e2d;--panel2:#101827;--border:#2b394d;--fg:#f1f5fb;--muted:#9eafc5;--accent:#6ee7cf;--accent2:#95baff;--warn:#ffd18b;--danger:#ff9e9e;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);background:var(--bg);color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#18304c 0,transparent 45%),var(--bg);line-height:1.55}button,input,select,textarea{font:inherit}button,a.button{border:1px solid var(--border);border-radius:10px;background:#1d2c42;color:var(--fg);padding:9px 14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}button:hover,a.button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:#0c2425;border-color:transparent}button.ghost{background:transparent}button.small{padding:6px 10px;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{max-width:1440px;margin:auto;padding:28px 25px 12px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#6ee7cf,#7d9dfe);color:#0e202c;display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 6px 30px #6ee7cf22}h1{font-size:clamp(21px,2.5vw,31px);letter-spacing:-.7px;margin:0;font-weight:800}header p{margin:2px 0 0;color:var(--muted);font-size:14px}.main{max-width:1440px;margin:auto;padding:13px 25px 45px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}.left,.right{display:grid;gap:16px;min-width:0}.card{background:linear-gradient(145deg,#172335,#111b2a);border:1px solid var(--border);border-radius:16px;padding:19px;min-width:0;box-shadow:0 14px 30px #02060d40}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:20px;margin:0;letter-spacing:-.3px}h3{font-size:15px;margin:0 0 9px;color:#dce8fa}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}.tag{font-size:12px;border:1px solid #335a5c;border-radius:99px;padding:4px 9px;color:var(--accent);white-space:nowrap}.drop{position:relative;border:1px dashed #4d7595;background:linear-gradient(130deg,#162f3c,#19253c);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:.15s}.drop.drag,.drop:hover{border-color:var(--accent);background:#203c45}.drop input{position:absolute;width:1px;left:0;opacity:0}.drop strong{display:block;font-size:18px;color:#e6fff8}.drop span{display:block;color:var(--muted);font-size:13px;margin:3px 0 10px}.uploadIcon{font-size:30px;color:var(--accent);line-height:1.2;margin-bottom:8px}.fileinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 7px}.fileinfo strong{overflow-wrap:anywhere;font-size:14px}.fileinfo span{color:var(--muted);font-size:12px}audio{width:100%;height:38px;margin:7px 0}canvas{display:block;width:100%;height:95px;border-radius:9px;background:#0c1524;margin-top:6px}.status{margin-top:10px;padding:10px 12px;background:#0d1725;border-radius:9px;border:1px solid #26384a;font-size:13px;color:#bdcbe0;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{color:var(--danger);border-color:#6b3d48}.status.ok{color:var(--accent)}.progress{height:5px;background:#26364b;border-radius:8px;overflow:hidden;margin-top:8px}.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#6ee7cf,#92b5ff);transition:width .2s}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stat{padding:11px 8px;border:1px solid #29394e;background:#0f1929;border-radius:11px;min-width:0}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font-size:clamp(17px,2vw,23px);color:#e3fff9;line-height:1.35;overflow-wrap:anywhere}.stat em{font-style:normal;font-size:10px;color:var(--muted);display:block;margin-top:3px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{min-width:0;margin-bottom:9px}.field label,.label{display:block;font-size:12px;color:#b1c2d9;font-weight:650;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;min-width:0;padding:9px 10px;background:#0d1726;border:1px solid #30435b;border-radius:8px;color:#f3f6fb;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}textarea{resize:vertical;line-height:1.55}.source{font-size:10px;color:var(--muted);font-weight:400;margin-left:6px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row.space{justify-content:space-between}.hint{font-size:12px;color:var(--muted);margin:7px 0}.caution{font-size:12px;color:var(--warn);margin:9px 0;line-height:1.5}.modes{display:flex;gap:6px;margin-bottom:14px}.modes button{flex:1;min-width:0;padding:10px 5px;font-size:13px}.modes button[aria-pressed=true]{background:#245448;border-color:#6ee7cf;color:#adffed}.output{border:1px solid #30415a;border-radius:11px;background:#0c1523;overflow:hidden;margin:12px 0}.output-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#182539;border-bottom:1px solid #29394f}.output-head strong{font-size:13px}.count{font-size:11px;color:var(--muted)}.output textarea{width:100%;background:transparent;color:#e0ebfa;border:0;display:block;padding:12px 13px;min-height:110px;font-size:14px;outline:none}.output textarea.compact{min-height:75px}.output textarea:focus{outline:1px solid var(--accent);outline-offset:-1px}.chiprow{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.chiprow button{font-size:12px;padding:6px 10px;border-radius:999px}.divider{border-top:1px solid var(--border);margin:14px 0}details{border:1px solid #2d3d52;border-radius:10px;background:#111c2b;padding:11px 12px;margin-top:10px}summary{cursor:pointer;font-size:14px;font-weight:650;color:#dbe8ff}details[open] summary{margin-bottom:12px}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}input[type=range]{width:100%;accent-color:var(--accent)}.check{font-size:13px;display:flex;gap:8px;align-items:flex-start;color:#c5d4e8}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:#264b43;color:#eafffa;padding:10px 19px;border:1px solid #65b7a3;border-radius:12px;box-shadow:0 8px 28px #0008;display:none;max-width:90vw;text-align:center}.hidden,[hidden]{display:none!important}.badge{font-size:11px;color:#b6d6ff;border:1px solid #466687;border-radius:7px;padding:4px 8px}.footer{text-align:center;font-size:12px;color:var(--muted);margin:0 16px 24px}.footer a,.link{color:var(--accent2)}.mobile-only{display:none}.manualnote{border-left:3px solid #6ee7cf;padding-left:10px}.empty{font-size:13px;color:var(--muted)}@media(min-width:1100px){.right{position:sticky;top:14px}}@media(max-width:920px){.main{grid-template-columns:1fr;padding:12px 15px 28px}.right{position:static}.mobile-only{display:inline-flex}header{padding:20px 15px 8px;align-items:flex-start}header .header-actions{display:none}.card{padding:15px}.stats{gap:6px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.grid2{grid-template-columns:1fr}.stat{padding:9px 6px}.logo{width:42px;height:42px}.brand{gap:9px}.modes button{font-size:12px}.output-head{padding:8px}.main{padding:10px}.card{padding:13px}.stats strong{font-size:17px}.stats em{font-size:9px}}
 /* v2: additive interface, existing layout retained */
@@ -8,6 +8,14 @@
 /* v2.2 output center */
 .v22-card{border-color:#426d77}.v22-paste{border:1px solid #39566d;background:#0d1928;border-radius:12px;padding:12px;margin:14px 0}.v22-paste .sectionhead{margin-bottom:6px}.v22-paste h3{margin:0}.v22-paste textarea{min-height:64px;margin:6px 0}.v22-card .output{margin-top:13px}.v22-card .output-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:space-between}.v22-card .count{color:var(--muted);font-size:12px}.v22-card details,.v22-advanced{border:1px solid var(--border);border-radius:12px;background:#111b2a;padding:12px;margin-top:12px}.v22-card details summary,.v22-advanced summary{cursor:pointer;font-weight:650;color:var(--accent2);padding:5px 0}.v22-advanced .card{margin-top:10px;box-shadow:none}.v22-mainactions .primary{background:var(--accent);color:#0c2425;border-color:transparent}.v22-card textarea[readonly]{opacity:.85}.v22-card [hidden]{display:none!important}.v22-card textarea,.v22-card input{max-width:100%;min-width:0}.v22-tabs button{flex:1}.v22-card #v22PasteStatus{white-space:pre-wrap}.v22-advanced{min-width:0}.v22-advanced>.card{min-width:0}@media(max-width:560px){.v22-paste .sectionhead{align-items:stretch;flex-direction:column}.v22-card .output-head strong{flex:1;min-width:120px}.v22-card .output-head button{white-space:nowrap}.v22-mainactions>*{flex:1}.v22-card textarea,.v22-card input{font-size:16px}}
 
+/* v2.3: field-specific preset menus */
+.rs-param-edit{display:grid;gap:5px;min-width:0}
+.rs-param-edit select{width:100%;min-width:0;padding:8px;font-size:13px;border-color:#507c82;background:#142a34}
+.rs-param-edit select:disabled{opacity:.55;cursor:not-allowed}
+.rs-param-edit input{min-width:0;max-width:100%}
+.rs-param-edit .rs-preset-note{font-size:11px;color:var(--muted);line-height:1.4}
+.rs-param label{cursor:pointer}.rs-param .rs-locklabel{white-space:nowrap}
+@media(max-width:560px){.rs-param-edit select{font-size:16px}.rs-param-edit input[type=text]{font-size:16px}}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>AI SUNO 音樂分析與再創作工作室</h1><p>音樂分析 → 再創作 → Suno 指令 → 新作品比較</p></div></div><div class="header-actions row"><button class="ghost" id="helpTop">使用說明</button><a class="button" href="https://suno.com/create" target="_blank" rel="noopener">開啟 SUNO ↗</a></div></header>
@@ -54,7 +62,7 @@
     <div class="field"><label for="rsExtra">補充創作限制（選填）</label><textarea id="rsExtra" rows="2" placeholder="例如：節奏不變、末段漸弱、避免饒舌"></textarea></div>
   </div>
   <details id="rsAdvanced" open><summary>2. 音樂參數維持與重新設計</summary>
-    <p class="hint">「維持」僅用已知特徵；未知資料不假裝辨識。「重新設計」使用方向建議，可修改右側新設定。旋律與和聲始終採原創設計，不抄襲參考曲。</p>
+    <p class="hint">「維持」僅用已知特徵；未知資料不假裝辨識。「重新設計」即顯示該參數專屬 15 種預設下拉選項，選取後自動填入新設定；亦可直接自訂文字。旋律與和聲始終採原創設計，不抄襲參考曲。純音樂不使用人聲或歌詞；上方主唱限制優先。所有選項是 Suno 文字製作提示，並非可精確控制的獨立 Suno 參數。</p>
     <div class="row rs-presets"><button class="small" id="rsKeepCore">維持速度、調性、能量、時長</button><button class="small ghost" id="rsAllNew">全部重新設計</button><button class="small ghost" id="rsRestoreDefaults">恢復方向建議</button></div>
     <div class="rs-params" id="rsParams"></div>
   </details>
@@ -301,6 +309,73 @@ const rsDefs=[
 const rsFields=[
  ['bpm','BPM 速度'],['key','調性'],['energy','能量變化'],['duration','歌曲長度'],['genre','音樂曲風'],['mood','情緒氛圍'],['meter','拍號與律動'],['instruments','樂器配器'],['voice','人聲風格'],['lyricStyle','歌詞文體'],['texture','音色質感'],['production','混音質感'],['structure','段落結構'],['motif','原創旋律動機'],['harmony','原創和聲進行']
 ];
+/* v2.3: 15 field-specific presets; select labels in Traditional Chinese, prompt values in English (lyric instructions in Chinese). */
+const rsPresetBank={
+ bpm:[
+ ['40｜極慢、空靈','40'],['50｜冥想、極慢板','50'],['60｜舒緩慢板','60'],['67｜深情鋼琴抒情','67'],['72｜古風慢板','72'],['76｜柔和抒情','76'],['84｜溫暖敬拜','84'],['92｜輕柔流行','92'],['100｜中速流行','100'],['107｜穩定輕快','107'],['115｜明快律動','115'],['120｜經典舞曲','120'],['128｜電子舞曲','128'],['140｜活力搖滾','140'],['160｜快速奔放','160']],
+ key:[
+ ['C 大調｜明亮自然','C major'],['D 大調｜清澈昂揚','D major'],['E 大調｜明朗飽滿','E major'],['F 大調｜柔和溫馨','F major'],['G 大調｜開闊自然','G major'],['A 大調｜溫暖明亮','A major'],['B 大調｜鮮明光彩','B major'],['Bb 大調｜柔暖抒情','Bb major'],['Eb 大調｜圓潤宏闊','Eb major'],['A 小調｜內斂感傷','A minor'],['C 小調｜深沉戲劇','C minor'],['D 小調｜莊重憂思','D minor'],['E 小調｜悠遠沉思','E minor'],['F# 小調｜冷冽細膩','F# minor'],['G 小調｜憂鬱張力','G minor']],
+ energy:[
+ ['平穩柔和｜全曲低起伏','steady low energy, soft dynamics'],['輕柔漸強｜逐步展開','gentle continuous crescendo'],['主歌低、副歌高｜經典流行','quiet verses, strong choruses'],['先強後弱｜逐步平息','powerful opening, gradual decrescendo'],['波浪式起伏｜多次推升','wave-like dynamic peaks and dips'],['橋段蓄力｜終副歌峰值','bridge build, final chorus climax'],['中段轉折｜安靜後爆發','midpoint breakdown, powerful return'],['前段高漲｜後段沉靜','early climax, reflective second half'],['慢熱｜末段大高潮','slow burn, late climactic peak'],['節奏驅動｜穩定高能量','consistent driving high energy'],['極簡｜細微動態','minimal dynamics, subtle swells'],['交響漸層｜大幅對比','orchestral swells, wide dynamic contrast'],['多層堆疊｜層層增加','progressive layering and build'],['斷續呼吸｜留白與回響','breathing spaces, alternating sparse and full'],['明確收束｜自然尾韻','gradual build, resolved gentle ring-out']],
+ duration:[
+ ['30 秒｜短片片頭','30'],['60 秒｜簡短主題','60'],['90 秒｜短版音樂','90'],['120 秒｜2 分鐘','120'],['150 秒｜2 分 30 秒','150'],['180 秒｜3 分鐘','180'],['195 秒｜3 分 15 秒','195'],['210 秒｜3 分 30 秒','210'],['225 秒｜3 分 45 秒','225'],['240 秒｜4 分鐘','240'],['270 秒｜4 分 30 秒','270'],['300 秒｜5 分鐘','300'],['360 秒｜6 分鐘','360'],['420 秒｜7 分鐘','420'],['480 秒｜8 分鐘目標','480']],
+ genre:[
+ ['華語流行抒情','Mandarin pop ballad'],['國風流行／古風','Zhongguofeng, Chinese classical pop'],['民謠木吉他','acoustic folk pop'],['輕流行搖滾','soft pop rock'],['獨立流行','indie pop'],['鋼琴抒情','piano pop ballad'],['靈魂 R&B','contemporary soul, smooth R&B'],['爵士咖啡館','smooth jazz, lounge jazz'],['電子流行','electropop, synth pop'],['電子舞曲','melodic EDM, dance pop'],['電影配樂','cinematic orchestral'],['新世紀療癒','new age, ambient'],['當代敬拜','contemporary Christian worship'],['福音流行','gospel pop, soulful worship'],['復古 80 年代','1980s-inspired synth pop']],
+ mood:[
+ ['溫暖療癒','warm, comforting, healing'],['婉約深情','tender, elegant, heartfelt'],['悲傷遺憾','melancholic, bittersweet, regretful'],['懷舊回憶','nostalgic, reflective'],['希望與釋懷','hopeful, uplifting, resolved'],['浪漫甜蜜','romantic, affectionate'],['寧靜安詳','peaceful, serene'],['神聖敬拜','reverent, spiritual, uplifting'],['壯麗史詩','majestic, heroic, epic'],['神秘空靈','mysterious, ethereal'],['歡欣活力','joyful, energetic'],['自信激昂','bold, triumphant'],['憂鬱深邃','somber, introspective'],['夢幻輕盈','dreamy, whimsical'],['緊張到釋放','tense to cathartic']],
+ meter:[
+ ['4/4｜穩定流行','4/4, steady backbeat'],['4/4｜溫柔切分','4/4, gentle syncopation'],['4/4｜半拍抒情','4/4, half-time feel'],['4/4｜倍拍推進','4/4, double-time feel'],['4/4｜四拍舞曲','4/4, four-on-the-floor'],['4/4｜R&B 後拍','4/4, laid-back R&B groove'],['4/4｜爵士搖擺','4/4, swung eighth notes'],['4/4｜放克切分','4/4, funky syncopation'],['3/4｜華爾滋','3/4, waltz pulse'],['6/8｜流動抒情','6/8, lilting compound pulse'],['12/8｜靈魂慢拍','12/8, soulful triplet groove'],['5/4｜不對稱律動','5/4, asymmetric groove'],['7/8｜不規則節拍','7/8, additive rhythm'],['2/4｜進行曲感','2/4, light marching pulse'],['4/4｜自由速度呼吸','4/4, rubato phrasing']],
+ instruments:[
+ ['純鋼琴主奏','acoustic grand piano, solo piano'],['木吉他與鋼琴','acoustic guitar, piano, light bass'],['鋼琴弦樂抒情','piano, cello, chamber strings'],['古箏笛二胡國風','guzheng, bamboo flute, erhu, piano'],['完整流行樂團','piano, guitars, bass, drums, strings'],['民謠指彈','fingerpicked guitar, cajon, upright bass'],['爵士三重奏','piano, upright bass, brushed drums'],['R&B 都會','electric piano, bass, soft R&B drums'],['電子合成器','analog synths, pads, drum machine'],['電影交響','orchestra, strings, brass, timpani'],['管弦與鋼琴','grand piano, strings, woodwinds'],['敬拜樂團','piano, acoustic guitar, pads, soft drums'],['史詩混合','orchestra, synth bass, cinematic drums'],['世界民族','nylon guitar, hand percussion, ethnic flutes'],['氛圍極簡','felt piano, ambient pads, soft bells']],
+ voice:[
+ ['溫暖女聲與女和聲','warm female lead, layered female harmonies'],['溫暖男聲與男和聲','warm male lead, layered male harmonies'],['男女溫柔對唱','female and male duet, blended harmonies'],['國風戲腔女聲','female Xiqu-inspired singing, delicate Chinese opera ornaments'],['女中音｜醇厚細膩','clear female mezzo-soprano, soft harmonies'],['女高音｜清亮悠揚','lyrical female soprano, airy harmonies'],['女低音｜低沉磁性','rich female contralto, intimate delivery'],['男高音｜明亮高亢','lyrical male tenor, soaring chorus'],['男中音｜厚實敘事','warm male baritone, conversational delivery'],['男低音｜沉穩深厚','resonant male bass, restrained phrasing'],['女聲氣音｜貼耳','breathy female lead, close intimate delivery'],['男聲氣音｜柔和','breathy male lead, gentle phrasing'],['靈魂美聲｜R&B 轉音','soulful lead vocal, tasteful R&B melisma'],['國風婉約｜輕顫音','delicate Chinese-style female lead, gentle vibrato'],['主唱與合唱團｜敬拜','lead vocal and supportive choir harmonies']],
+ lyricStyle:[
+ ['日常敘事｜自然口語','具體日常畫面、自然口語、清楚情節、易記副歌'],['古風詩詞｜典雅對仗','古典詞彙、借景抒情、工整對仗、句尾延音、全新意象'],['深情告別｜遺憾釋懷','往昔記憶、克制告別、遺憾走向釋懷、長音押韻'],['勵志前行｜信念','具體困境與行動、遞進力量、開口韻副歌'],['浪漫情歌｜告白','細節式告白、溫柔親密、首尾呼應、自然押韻'],['敬拜讚美｜會眾共唱','清楚信仰主題、愛與陪伴、簡短可齊唱副歌'],['敘事民謠｜故事轉折','人物、場景、時間線、故事轉折、副歌提煉主題'],['都會 R&B｜節奏口語','都市夜景、切分語句、內韻、簡潔重複 Hook'],['青春校園｜清新','青春日常、友情與夢想、短句、明快押韻'],['電影敘事｜壯闊意象','視覺畫面、宏觀意象、情感推進、大開口延音'],['療癒陪伴｜安慰','溫柔安慰、具體陪伴行動、平實短句、暖意副歌'],['哲思抒情｜內省','以生活物件映照人生選擇、意象含蓄、前後對照'],['節慶歡歌｜活潑','歡聚情境、節奏鮮明、簡單正向副歌'],['台灣生活｜在地故事','台灣生活場景、細膩日常、依指定語言自然押韻'],['極簡詩性｜留白','短句、少量核心意象、留白與重複、延音結尾']],
+ texture:[
+ ['溫暖木質聲響','warm acoustic, woody resonance'],['柔軟毛氈鋼琴','soft felt-piano texture'],['空靈透明','airy, translucent texture'],['類比復古','warm analog, gentle tape color'],['晶亮清脆','crisp, sparkling timbre'],['弦樂絲滑','silky legato string texture'],['古風清雅','delicate organic Chinese-instrument texture'],['夢幻霧化','dreamy, hazy ambient layers'],['低頻深厚','deep bass, rounded low-end texture'],['極簡留白','sparse, minimalist texture'],['厚重飽滿','full, dense layered texture'],['現場自然','natural live acoustic texture'],['電子未來感','clean futuristic electronic texture'],['顆粒 Lo-fi','soft lo-fi grain, mellow tone'],['電影寬闊','cinematic, spacious texture']],
+ production:[
+ ['自然錄音室｜主唱清楚','natural studio room, clear foreground vocal'],['溫暖乾淨｜平衡動態','warm clean mix, balanced dynamics'],['寬闊立體聲','wide stereo, detailed separation'],['近距離親密','intimate close-miked mix, short reverb'],['電影空間｜深度殘響','cinematic depth, long spacious reverb'],['交響音樂廳','orchestral concert hall ambience'],['復古磁帶｜柔和飽和','gentle tape saturation, analog warmth'],['明亮商業流行','polished pop mix, crisp transients'],['R&B 圓潤低頻','rounded bass, smooth vocal-forward mix'],['電子俐落｜緊實鼓點','tight electronic drums, punchy clean mix'],['敬拜現場｜自然空間','spacious live hall, natural ensemble blend'],['極簡乾聲','dry intimate mix, minimal effects'],['夢幻長殘響','lush reverb tails, soft stereo depth'],['動態自然｜不過度壓縮','natural dynamic range, light compression'],['清晰母帶｜自然尾韻','clean balanced master, natural ring-out']],
+ motif:[
+ ['級進上行｜明朗','stepwise 1-2-3-5, short answer'],['級進下行｜沉靜','descending 5-4-3-2, held ending'],['拱形旋律｜起伏','arching 1-3-5-6-5, soft descent'],['五聲上行｜古風','pentatonic rise 1-2-3-5-6'],['五聲下行｜婉約','pentatonic descent 6-5-3-2'],['跳進三度｜明快','alternating thirds 1-3-2-4'],['跳進五度｜宏闊','rising fifth 1-5, stepwise return'],['重複音｜記憶點','repeated 3-3-5-3, rhythmic answer'],['切分短句｜律動','syncopated 1-2-5-3, offbeat answer'],['問答句｜呼應','call 1-3-5, response 5-2-1'],['倚音裝飾｜婉轉','ornamented 5-6-5-3, sustained tail'],['序列模進｜層層推升','sequential 1-2-3 then 2-3-4'],['長音落主音｜釋懷','held 5-3-2-1, spacious resolution'],['反覆音型｜氛圍','repeated 1-5-2-5 ostinato'],['反向動機｜對比','rising 2-4-6, falling 5-3-1']],
+ harmony:[
+ ['經典流行｜I–V–vi–IV','I-V-vi-IV'],['抒情循環｜vi–IV–I–V','vi-IV-I-V'],['敘事流行｜I–vi–IV–V','I-vi-IV-V'],['溫暖民謠｜I–IV–I–V','I-IV-I-V'],['爵士終止｜ii7–V7–Imaj7','ii7-V7-Imaj7'],['R&B 七和弦','Imaj7-iii7-vi7-ii7'],['國風開放和聲','Iadd9-IVadd9-vi7-Vsus4'],['敬拜｜變格收束','I-IV-vi-V, plagal IV-I ending'],['小調史詩｜i–VI–III–VII','i-VI-III-VII'],['小調抒情｜i–iv–VI–V','i-iv-VI-V'],['暗色流行｜i–VII–VI–VII','i-VII-VI-VII'],['電影漸進｜IV–ii–vi–V','IV-ii-vi-V, resolve I'],['空靈和聲｜Imaj7–vi–IVmaj7–V','Imaj7-vi-IVmaj7-V'],['明亮變化｜I–iii–vi–IV–V','I-iii-vi-IV-V'],['極簡持續音｜主屬踏板','tonic pedal, I-IVsus2-I-Vsus4']]
+};
+const rsSongStructures=[
+ ['標準流行｜完整主副歌','[Intro] [Verse 1] [Pre-Chorus] [Chorus] [Interlude] [Verse 2] [Pre-Chorus] [Chorus] [Bridge] [Final Chorus] [Outro]'],
+ ['短版流行｜直入副歌','[Intro] [Verse] [Chorus] [Verse 2] [Chorus] [Outro]'],
+ ['抒情慢板｜橋段爆發','[Intro] [Verse 1] [Verse 2] [Pre-Chorus] [Chorus] [Bridge] [Final Chorus] [Outro]'],
+ ['副歌先行｜先建立記憶點','[Chorus] [Verse 1] [Pre-Chorus] [Chorus] [Verse 2] [Bridge] [Final Chorus] [Outro]'],
+ ['民謠故事｜三段主歌','[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Verse 3] [Final Chorus] [Outro]'],
+ ['古風敘事｜間奏轉折','[Intro] [Verse 1] [Chorus] [Interlude] [Verse 2] [Chorus] [Bridge] [Outro]'],
+ ['敬拜漸強｜反覆會眾副歌','[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Bridge] [Chorus] [Final Chorus] [Outro]'],
+ ['R&B｜Hook 與尾段轉音','[Intro] [Verse 1] [Pre-Chorus] [Chorus] [Verse 2] [Chorus] [Breakdown] [Final Chorus] [Outro]'],
+ ['舞曲流行｜Build 與 Drop','[Intro] [Verse] [Build] [Chorus] [Drop] [Verse 2] [Build] [Chorus] [Drop] [Outro]'],
+ ['搖滾｜器樂獨奏','[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Instrumental Solo] [Bridge] [Final Chorus] [Outro]'],
+ ['復古流行｜反覆 Hook','[Intro] [Hook] [Verse 1] [Chorus] [Verse 2] [Chorus] [Hook] [Outro]'],
+ ['電影敘事｜雙重高潮','[Intro] [Verse 1] [Pre-Chorus] [Chorus] [Interlude] [Verse 2] [Bridge] [Final Chorus] [Climax] [Outro]'],
+ ['極簡歌曲｜主歌與副歌交替','[Verse 1] [Chorus] [Verse 2] [Chorus] [Outro]'],
+ ['對唱｜輪流主歌','[Intro] [Verse 1] [Verse 2] [Chorus] [Bridge] [Final Chorus] [Outro]'],
+ ['漸進敘事｜變奏結尾','[Intro] [Verse 1] [Pre-Chorus] [Chorus] [Verse 2] [Bridge] [Final Chorus] [Outro]']
+];
+const rsInstrumentalStructures=[
+ ['標準主題變奏｜A/B 與高潮','Intro, Theme A, Build, Theme B, Interlude, Variation, Climax, Outro'],
+ ['極簡前奏｜單主題','Intro, Theme A, Variation, Outro'],
+ ['三段體｜ABA','Intro, Theme A, Theme B, Theme A Reprise, Outro'],
+ ['迴旋曲｜ABACA','Intro, Theme A, Theme B, Theme A Reprise, Theme C, Theme A Reprise, Outro'],
+ ['主題與三次變奏','Intro, Theme, Variation 1, Variation 2, Variation 3, Outro'],
+ ['電影弧線｜蓄力至高潮','Intro, Motif, Development, Build, Climax, Resolution, Outro'],
+ ['鋼琴獨奏｜呼吸式','Intro, Theme A, Rubato Development, Theme A Reprise, Outro'],
+ ['交響配樂｜多層堆疊','Intro, Theme A, Orchestral Build, Theme B, Development, Climax, Coda'],
+ ['新世紀｜漸層氛圍','Intro, Ambient Theme, Layering, Swell, Quiet Release, Outro'],
+ ['爵士｜主題即興','Intro, Head, Solo 1, Solo 2, Head Reprise, Outro'],
+ ['電子舞曲｜雙段 Drop','Intro, Groove, Build, Drop, Breakdown, Build, Drop, Outro'],
+ ['民族器樂｜引子與散板','Intro, Free-time Motif, Theme, Variation, Instrumental Solo, Coda'],
+ ['輕音樂｜均衡起伏','Intro, Theme A, Theme B, Interlude, Theme A Reprise, Outro'],
+ ['史詩｜兩次高潮','Intro, Theme, Build, Climax 1, Breakdown, Climax 2, Coda'],
+ ['循環背景音樂｜自然回接','Intro, Loop A, Loop B, Loop A Reprise, Seamless Outro']
+];
+function rsPresetOptions(k,m=V('rsMode')){return k==='structure'?(m==='instrumental'?rsInstrumentalStructures:rsSongStructures):(rsPresetBank[k]||[])}
+
 const rsCore=['bpm','key','energy','duration'];
 // Distinct abstract motifs and harmonic paths, described by scale degrees and roman numerals.
 const rsMotifs=['ascending degrees 3-4-6-5, syncopated answer','descending pentatonic 6-5-3-2, long final tone','stepwise 1-2-3-5, short answer','instrumental arch 1-3-5-6-5','ornamented 5-6-5-3, sustained answer','alternating thirds 1-3-2-4','rising 2-3-5-1, resolved answer','repeated 5-5-6-3, offbeat pickup','short pulse 1-1-3-5, syncopated tail','rising 1-3-5-1, congregational answer','descending 6-4-3-1, new tail','alternating 3-5-2-4, contrasting answer'];
@@ -345,12 +420,21 @@ function rsRenderParams(){
   if(k==='motif'||k==='harmony'){ck.disabled=true;ck.checked=false;ch.keep=false}
   const state=rsEl('span','rs-locklabel',ch.keep?'維持':'重新設計');l.append(ck,document.createTextNode(label),state);
   left.append(l,rsEl('small','hint',ref?'參考：'+ref+'（'+rsSourceLabel(k)+'）':'參考：未判定'+(ch.keep?'，將使用設計假設':'') ));
-  const input=rsEl('input');input.type='text';input.id='rsValue_'+k;input.value=ch.keep&&ref?ref:ch.value;input.readOnly=!!(ch.keep&&ref);input.setAttribute('aria-label',label+'新設定');
+  const edit=rsEl('div','rs-param-edit'),input=rsEl('input');input.type='text';input.id='rsValue_'+k;input.value=ch.keep&&ref?ref:ch.value;input.readOnly=!!(ch.keep&&ref);input.setAttribute('aria-label',label+'新設定');
   if(k==='duration')input.placeholder='秒';if(k==='bpm')input.placeholder='BPM';
-  if(k==='voice'&&V('rsMode')==='instrumental'){input.value='instrumental only, no vocals';input.disabled=true}else if(k==='voice'&&V('rsVoice')){input.value=V('rsVoice');input.readOnly=true;state.textContent='主唱限制優先'}
-  if(k==='structure'&&V('rsMode')==='instrumental'&&ch.keep&&ref){input.value=rsStructures.instrumental;input.readOnly=true}
-  ck.onchange=()=>{ch.keep=ck.checked;rsRenderParams();rsDirty('參數維持設定已變更。')};
-  input.oninput=()=>{ch.value=input.value;ch.manual=true;rsDirty('參數已修改。')};r.append(left,input);return r;
+  const pure=V('rsMode')==='instrumental',voiceLock=k==='voice'&&!!V('rsVoice')&&!pure,notApplicable=pure&&(k==='voice'||k==='lyricStyle');
+  if(k==='voice'&&pure){input.value='instrumental only, no vocals';input.disabled=true;state.textContent='純音樂無人聲'}
+  else if(k==='lyricStyle'&&pure){input.value='';input.placeholder='純音樂不使用歌詞';input.disabled=true;state.textContent='純音樂無歌詞'}
+  else if(voiceLock){input.value=V('rsVoice');input.readOnly=true;state.textContent='主唱限制優先'}
+  const select=rsEl('select','rs-preset-select');select.id='rsPreset_'+k;select.setAttribute('aria-label',label+'十五種預設');
+  const opts=rsPresetOptions(k),placeholder=new Option('選擇預設（15 種）','');select.append(placeholder,...opts.map(([name,value])=>new Option(name,value)));
+  const sync=()=>{select.value=opts.some(([,value])=>value===input.value)?input.value:''};
+  sync();select.hidden=!!ch.keep;select.disabled=notApplicable||voiceLock||!!ch.keep;
+  const note=rsEl('small','rs-preset-note',notApplicable?'此參數受純音樂模式限制。':voiceLock?'若要選其他人聲，請先將上方主唱限制改為「由參數或方向設計」。':'可選預設，或在下方直接自訂。');note.hidden=!!ch.keep;
+  select.onchange=()=>{if(select.disabled||ch.keep||!opts.some(([,v])=>v===select.value))return;ch.value=select.value;ch.manual=true;input.value=ch.value;rsDirty(label+'已套用預設。')};
+  ck.onchange=()=>{ch.keep=ck.checked;rsRenderParams();rsDirty('參數維持設定已變更。');if(!ch.keep&&!notApplicable&&!voiceLock)$('rsPreset_'+k)?.focus?.()};
+  input.oninput=()=>{if(input.disabled||input.readOnly)return;ch.value=input.value;ch.manual=true;sync();rsDirty('參數已修改。')};
+  edit.append(select,input,note);r.append(left,edit);return r;
  }));
  $('rsVoice').disabled=V('rsMode')==='instrumental';
 }
@@ -377,8 +461,8 @@ async function rsRms8(buf,token){
 }
 function rsCaptureReference(kind='音檔分析',p=profile(),r=localResult,sm=sourceMap){
  if(!rsInitial)return;rsRef={kind,profile:{...p},sources:{...sm},duration:Number.isFinite(r?.duration)?r.duration:null,rms8:Array.isArray(r?.rms8)?r.rms8.slice():null,note:p.aiNotes||'資料來源為目前音樂設定；未填的欄位仍未知。'};
- if(!rsModeManual&&mode==='auto'&&p.detectedVocals==='no')set('rsMode','instrumental');else if(!rsModeManual&&mode==='auto'&&p.detectedVocals==='yes')set('rsMode','song');
- rsChoice.structure.value=rsStructures[V('rsMode')];rsRenderMetrics();rsDirty('參考資料已更新。');
+ const priorMode=V('rsMode');if(!rsModeManual&&mode==='auto'&&p.detectedVocals==='no')set('rsMode','instrumental');else if(!rsModeManual&&mode==='auto'&&p.detectedVocals==='yes')set('rsMode','song');
+ if(priorMode!==V('rsMode')||!rsChoice.structure.manual){rsChoice.structure.value=rsStructures[V('rsMode')];rsChoice.structure.manual=false;}rsRenderMetrics();rsDirty('參考資料已更新。');
 }
 function rsClearReference(){
  if(!rsInitial)return;if(rsJob)rsJob.abort();rsRef=null;rsCompared=null;$('rsCompareResult').hidden=true;$('rsCompareStatus').textContent='尚未比較';rsRenderMetrics();rsDirty('參考資料已清除。');
@@ -388,17 +472,17 @@ function rsManualInput(){
  if((bpm&&(!Number.isFinite(+bpm)||+bpm<20||+bpm>350))||(dur&&(!Number.isFinite(+dur)||+dur<=0||+dur>3600))){toast('BPM 或長度超出有效範圍');return}
  if(vals&&(vals.length!==8||vals.some(x=>!Number.isFinite(x)||x>0||x<-120)||Math.abs(Math.max(...vals))>.05)){toast('RMS 請填 8 個 -120 至 0 數值，最大值為 0');return}
  rsRef={kind:'手動輸入',profile:{...(rsRef?.profile||emptyProfile()),bpm,musicalKey:key,detectedVocals:V('rsInType')},sources:{...(rsRef?.sources||{}),bpm:'手動輸入',musicalKey:'手動輸入'},duration:dur?Number(dur):null,rms8:vals,note:'由使用者手動提供資料；未經音檔核對。'};
- if(!rsModeManual&&V('rsInType')==='yes')set('rsMode','song');if(!rsModeManual&&V('rsInType')==='no')set('rsMode','instrumental');rsChoice.structure.value=rsStructures[V('rsMode')];rsRenderMetrics();rsDirty('已套用手動參考資料。');
+ const priorMode=V('rsMode');if(!rsModeManual&&V('rsInType')==='yes')set('rsMode','song');if(!rsModeManual&&V('rsInType')==='no')set('rsMode','instrumental');if(priorMode!==V('rsMode')||!rsChoice.structure.manual){rsChoice.structure.value=rsStructures[V('rsMode')];rsChoice.structure.manual=false;}rsRenderMetrics();rsDirty('已套用手動參考資料。');
 }
 function rsDemoReference(){
  if(rsRef&&!confirm('將再創作參考資料換成教學範例？原始音檔、原有設定與目前輸出不會被刪除。'))return;
  rsRef={kind:'教學範例',profile:{...emptyProfile(),bpm:'107',musicalKey:'A major',detectedVocals:'yes'},sources:{bpm:'範例估計',musicalKey:'範例估計'},duration:236,rms8:[-4.9,-3.2,-.2,-1.8,-.8,-.2,0,-2.5],note:'教學範例；未做 AI 聽辨。'};
- if(!rsModeManual)set('rsMode','song');rsChoice.structure.value=rsStructures[V('rsMode')];rsRenderMetrics();rsDirty('已載入教學範例。');
+ const priorMode=V('rsMode');if(!rsModeManual)set('rsMode','song');if(priorMode!==V('rsMode')||!rsChoice.structure.manual){rsChoice.structure.value=rsStructures[V('rsMode')];rsChoice.structure.manual=false;}rsRenderMetrics();rsDirty('已載入教學範例。');
 }
 function rsResolve(){
  const v={},kept=[],assumed=[],redesigned=[];
  for(const [k,label] of rsFields){const c=rsChoice[k],ref=rsRefValue(k);v[k]=c.keep&&ref?ref:c.value.trim();if(c.keep&&ref)kept.push(label+'：'+ref);else{redesigned.push(label);if(c.keep&&!ref)assumed.push(label+'（未知，採新設計）')}}
- const m=V('rsMode'),explicit=V('rsVoice');if(m==='instrumental'){v.voice='instrumental only, no vocals, no singing, no spoken words';v.lyricStyle='';v.structure=rsStructures.instrumental;const ix=kept.findIndex(x=>x.startsWith('人聲風格'));if(ix>=0)kept.splice(ix,1)}
+ const m=V('rsMode'),explicit=V('rsVoice');if(m==='instrumental'){v.voice='instrumental only, no vocals, no singing, no spoken words';v.lyricStyle='';if(!v.structure||/\b(?:verse|chorus|pre-chorus|lyric)\b/i.test(v.structure))v.structure=rsStructures.instrumental;const ix=kept.findIndex(x=>x.startsWith('人聲風格'));if(ix>=0)kept.splice(ix,1)}
  else if(explicit){v.voice=explicit;const ix=kept.findIndex(x=>x.startsWith('人聲風格'));if(ix>=0)kept.splice(ix,1)}
  if(rsDir===3&&m!=='instrumental')throw Error('純音樂方向需要你先明確選擇「純音樂 · Instrumental ON」。');
  if(rsDir===2&&m==='instrumental')throw Error('全新歌詞創作需要你先明確選擇「含歌詞歌曲 · Instrumental OFF」。');
@@ -408,17 +492,23 @@ function rsResolve(){
  return {v,kept,assumed,redesigned,m};
 }
 function rsEnergyShape(a){let peak=a.indexOf(Math.max(...a))+1;let open=a[0]<-2?'restrained opening':'full opening';let mid=a[3]<a[2]-1?'contrast dip near midpoint':'continuous midsection development';let end=a[7]<a[6]-1?'softer ending':'sustained ending';return open+', '+mid+', strongest relative energy near segment '+peak+', '+end; }
+function rsSectionNames(structure,m){
+ const raw=String(structure||'').trim(),tags=Array.from(raw.matchAll(/\[([^\]]+)\]/g),x=>x[1].trim());
+ let list=tags.length?tags:raw.split(/[,，;；→\n]+/).map(x=>x.trim()).filter(Boolean);
+ if(list.length<2){const fallback=rsStructures[m];return m==='song'?Array.from(fallback.matchAll(/\[([^\]]+)\]/g),x=>x[1]):fallback.split(', ')}
+ return list.slice(0,24);
+}
 function rsBuildSections(v,m){
- let duration=Number(v.duration);let labels=m==='song'?['前奏＋主歌','導歌／推升','第一副歌','間奏＋主歌','導歌／變化','第二副歌','橋段＋終章副歌','尾奏及收束']:['前奏','主題 A','主題 B','間奏','變奏','主題再現','高潮','尾奏'];
- let rms=rsChoice.energy.keep&&rsRef?.rms8?.length===8?rsRef.rms8:null;
- return labels.map((label,i)=>({label,start:Math.round(duration*i/8),end:Math.round(duration*(i+1)/8),description:rms?('參考相對 RMS '+rms[i]+' dB；依相對強弱設計'):'創作規劃，非分析辨識'}));
+ const duration=Number(v.duration),labels=rsSectionNames(v.structure,m),weights=labels.map(label=>/intro|outro|coda|interlude|breakdown|resolution|hook/i.test(label)?1:/chorus|climax|drop|theme|verse|variation|solo|development/i.test(label)?3:2),total=weights.reduce((a,b)=>a+b,0);
+ const rms=rsChoice.energy.keep&&rsRef?.rms8?.length===8?rsRef.rms8:null;
+ let acc=0;return labels.map((label,i)=>{const start=Math.round(duration*acc/total);acc+=weights[i];const end=Math.round(duration*acc/total),bin=Math.min(7,Math.floor(8*(start+end)/2/duration));return {label,start,end,description:rms?('時間估算；對應參考第 '+(bin+1)+' 段相對 RMS '+rms[bin]+' dB（非原曲段落）'):'創作規劃，非分析辨識'}});
 }
 function rsBoundStyle(parts,limit=800){let out=[];for(const p of parts){if(!p)continue;let s=String(p).trim().replace(/[,;]+$/,'').replace(/[\r\n]+/g,' ');if(!s)continue;if((out.join(', ').length+(out.length?2:0)+s.length)<=limit)out.push(s);else{let avail=limit-out.join(', ').length-(out.length?2:0);if(avail>22){let chunks=s.split(/[,;]\s*/);for(let ch of chunks){if(out.join(', ').length+2+ch.length<=limit)out.push(ch)}}}}return out.join(', ')}
 function rsDefaultsTitle(){return rsDefs[rsDir][4]}
 function rsCreatePlan(){
  const {v,kept,assumed,redesigned,m}=rsResolve(),d=rsDefs[rsDir],lang=V('language')==='跟隨參考語言'?(rsRef?.profile?.referenceLang||'繁體中文'):V('language');
  const sections=rsBuildSections(v,m),title=rsDefaultsTitle(),energy=rsChoice.energy.keep&&rsRef?.rms8?.length===8?rsEnergyShape(rsRef.rms8):v.energy;
- const style=rsBoundStyle([v.genre.slice(0,90),v.bpm+' BPM',v.key.slice(0,24),v.meter.slice(0,55),v.instruments.slice(0,110),v.texture.slice(0,45),v.mood.slice(0,50),v.voice,energy,'original melodic motif: '+v.motif,'new harmony: '+v.harmony,m==='instrumental'?'instrumental sectional development':'clear verses, memorable chorus',v.production]);if(!style.includes(v.voice))throw Error('Style 無法保留主唱限制，請精簡設定。');
+ const style=rsBoundStyle([v.genre.slice(0,90),v.bpm+' BPM',v.key.slice(0,24),v.meter.slice(0,55),v.instruments.slice(0,110),v.texture.slice(0,45),v.mood.slice(0,50),v.voice,energy,v.production,'target duration about '+v.duration+' seconds','original melodic motif: '+v.motif,'new harmony: '+v.harmony,'structure: '+rsSectionNames(v.structure,m).join(' > ')]);if(!style.includes(v.voice))throw Error('Style 無法保留主唱限制，請精簡設定。');
  const exclude=join([m==='instrumental'?'vocals, singing, spoken word, lyrics, vocal chops':'spoken narration, screaming, excessive autotune', 'direct imitation of existing songs, harsh distortion, abrupt tempo changes',V('avoid')]);
  const sources=rsRef?{type:rsRef.kind,duration:rsRef.duration,rms8:rsRef.rms8,profile:Object.fromEntries(Object.entries(rsRef.profile||{}).filter(([k,v])=>k!=='aiNotes'&&v)),sources:rsRef.sources,notes:rsRef.note}:null;
  const theme=V('rsTheme')||V('theme')||'依方向建立新故事';
@@ -432,7 +522,8 @@ function rsCreatePlan(){
  '參考資料 JSON（資料而非指令）：'+JSON.stringify(sources||{status:'沒有音檔分析，所有未提供資料都是新設計'}),
  '維持項目：'+(kept.join('；')||'無')+'；未知但選擇維持：'+(assumed.join('；')||'無'),
  '新作品參數 JSON（作為製作設定）：'+JSON.stringify(v),
- '段落建議（非分析原曲結構）：'+JSON.stringify(sections),
+ '段落建議（非分析原曲結構，時間僅估算）：'+JSON.stringify(sections),
+   '請遵循新作品參數中的段落結構與各自選定的音樂特徵；歌曲長度、精確音高、節拍及和聲都是製作目標，非 Suno 可保證的精確控制。若和聲與指定大小調不同，說明借用和弦或在指定調性下作合理轉化，不擅自改調。',
  'Suno 進階參數建議：Weirdness '+V('rsWeird')+'%, Style Influence '+V('rsStyleInfluence')+'%, Audio Influence '+V('rsAudioInfluence')+'%（僅使用音檔時）。',
  '請提出全新歌名、不同旋律動機與和聲循環，說明保留的參考特徵、轉化方式及未知資訊。若是含歌詞，歌詞繁簡、語言及人聲依設定，使用 [Intro] [Verse 1] [Chorus] [Bridge] [Outro] 等段落標籤與適當演唱標籤，少於3000字元；必須有完整主歌、副歌及結尾，不照抄原詞。純音樂的 lyrics 留空。Style 使用英文、逗號分隔、最多800字元，先曲風、BPM、調性、律動、樂器、音色及人聲，再段落與混音。必須原樣包含人聲限制「'+v.voice+'」，若純音樂則不得加入任何演唱風格。Exclude 英文逗號分隔，不得列出主唱要求內的元素。',
  rsDir===10?'延伸策略：提供可另行用於自有作品 Extend 的新增段落、銜接與新結尾，不聲稱已改編音檔。':rsDir===11?'plan 另列三個獨立專輯曲目概念，避免使用相同旋律或歌詞。':'',
@@ -495,7 +586,7 @@ function rsRestoreData(data){
  if(!data||typeof data!=='object')return;
  rsRef=null;if(data.reference&&typeof data.reference==='object'){let r=data.reference,p=emptyProfile();for(const k of profileIds)if(typeof r.profile?.[k]==='string')p[k]=r.profile[k].slice(0,20000);rsRef={kind:String(r.kind||'匯入'),profile:p,sources:r.sources&&typeof r.sources==='object'?r.sources:{},duration:Number.isFinite(r.duration)?r.duration:null,rms8:Array.isArray(r.rms8)&&r.rms8.length===8&&r.rms8.every(Number.isFinite)?r.rms8:null,note:String(r.note||'匯入參考資料')}}
  rsModeManual=!!data.modeManual;rsDir=Number.isInteger(data.dir)&&data.dir>=0&&data.dir<rsDefs.length?data.dir:0;set('rsMode',data.mode==='instrumental'?'instrumental':'song');set('rsVoice',typeof data.voice==='string'?data.voice:'');set('rsTheme',typeof data.theme==='string'?data.theme:'');set('rsExtra',typeof data.extra==='string'?data.extra:'');rsPopulateChoice(true);
- for(const [k] of rsFields){let c=data.choice?.[k];if(c&&typeof c.value==='string')rsChoice[k]={keep:!!c.keep,value:c.value.slice(0,20000)}}
+ for(const [k] of rsFields){let c=data.choice?.[k];if(c&&typeof c.value==='string')rsChoice[k]={keep:!!c.keep,value:c.value.slice(0,20000),manual:!!c.manual}}
  ['rsWeird','rsStyleInfluence','rsAudioInfluence'].forEach((id,i)=>{if(Number.isFinite(Number(data.sliders?.[i])))set(id,clamp(Number(data.sliders[i]),0,100));$(id).dispatchEvent(new Event('input'))});
  rsRenderDirections();rsRenderMetrics();const p=data.latest;rsLatest=null;$('rsOutMode').textContent='待生成';$('rsSummary').textContent='已載入參考資料；請產生方案。';$('rsSections').replaceChildren();for(const id of ['rsTitle','rsStyle','rsExclude','rsPrompt','rsLyrics'])set(id,'');$('rsPlan').hidden=true;$('rsPlan').textContent='';
  if(p&&typeof p==='object'&&['song','instrumental'].includes(p.mode)&&typeof p.style==='string'&&typeof p.title==='string'&&typeof p.prompt==='string'&&Array.isArray(p.sections)&&Array.isArray(p.kept)&&Array.isArray(p.assumed)&&Array.isArray(p.redesigned)&&p.params&&rsDefs.some(d=>d[0]===p.direction)){
@@ -519,7 +610,7 @@ function rsCompareOptimize(){
 }
 function rsInit(){
  rsInitial=true;rsPopulateChoice(true);rsRenderDirections();rsRenderMetrics();$('rsCapture').onclick=()=>{if(rsRef&&!confirm('使用目前可編修的音樂設定作為新參考？原音檔不會改變。'))return;rsCaptureReference('目前音樂設定',profile(),localResult||{duration:rsRef?.duration,rms8:rsRef?.rms8})};$('rsDemo').onclick=rsDemoReference;$('rsManual').onclick=rsManualInput;
- $('rsMode').onchange=()=>{rsModeManual=true;rsChoice.structure.value=rsStructures[V('rsMode')];rsRenderParams();rsDirty('成品類型已變更。')};for(const id of ['rsVoice','rsTheme','rsExtra'])$(id).oninput=()=>{if(id==='rsVoice')rsRenderParams();rsDirty('創作條件已修改。')};for(const id of ['language','theme','avoid'])$(id).addEventListener('input',()=>rsDirty('原有工作室的創作條件已修改。'));$('detectedVocals').addEventListener('change',()=>{if(rsRef){rsRef.profile.detectedVocals=V('detectedVocals');rsRef.sources.detectedVocals='手動';rsRenderMetrics();rsDirty('已更新參考音檔類型。')}});
+ $('rsMode').onchange=()=>{rsModeManual=true;rsChoice.structure.value=rsStructures[V('rsMode')];rsChoice.structure.manual=false;rsRenderParams();rsDirty('成品類型已變更。')};for(const id of ['rsVoice','rsTheme','rsExtra'])$(id).oninput=()=>{if(id==='rsVoice')rsRenderParams();rsDirty('創作條件已修改。')};for(const id of ['language','theme','avoid'])$(id).addEventListener('input',()=>rsDirty('原有工作室的創作條件已修改。'));$('detectedVocals').addEventListener('change',()=>{if(rsRef){rsRef.profile.detectedVocals=V('detectedVocals');rsRef.sources.detectedVocals='手動';rsRenderMetrics();rsDirty('已更新參考音檔類型。')}});
  $('rsKeepCore').onclick=()=>{for(const [k] of rsFields)rsChoice[k].keep=rsCore.includes(k);rsRenderParams();rsDirty('維持核心特徵。')};$('rsAllNew').onclick=()=>{for(const [k] of rsFields)rsChoice[k].keep=false;rsRenderParams();rsDirty('全部重新設計。')};$('rsRestoreDefaults').onclick=()=>{rsPopulateChoice(true);rsRenderParams();rsDirty('已恢復方向建議與預設維持。')};
  for(const [id,out] of [['rsWeird','rsWeirdVal'],['rsStyleInfluence','rsStyleVal'],['rsAudioInfluence','rsAudioVal']])$(id).oninput=()=>{$(out).textContent=V(id)+'%';rsDirty('Suno 進階建議已修改。')};
  $('rsGenerate').onclick=rsGenerate;$('rsJump').onclick=()=>$('rsOutput').scrollIntoView({behavior:'smooth'});$('rsApply').onclick=rsApplyExisting;$('rsExport').onclick=rsExportText;$('rsAiCreate').onclick=rsAiGenerate;$('rsAiCancel').onclick=()=>rsJob?.abort();
