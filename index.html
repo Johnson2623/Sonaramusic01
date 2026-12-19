@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v4.0.7</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v4.0.10</title>
 <style>
 :root{--bg:#0b101b;--panel:#141e2d;--panel2:#101827;--border:#2b394d;--fg:#f1f5fb;--muted:#9eafc5;--accent:#6ee7cf;--accent2:#95baff;--warn:#ffd18b;--danger:#ff9e9e;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);background:var(--bg);color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#18304c 0,transparent 45%),var(--bg);line-height:1.55}button,input,select,textarea{font:inherit}button,a.button{border:1px solid var(--border);border-radius:10px;background:#1d2c42;color:var(--fg);padding:9px 14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}button:hover,a.button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:#0c2425;border-color:transparent}button.ghost{background:transparent}button.small{padding:6px 10px;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{max-width:1440px;margin:auto;padding:28px 25px 12px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#6ee7cf,#7d9dfe);color:#0e202c;display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 6px 30px #6ee7cf22}h1{font-size:clamp(21px,2.5vw,31px);letter-spacing:-.7px;margin:0;font-weight:800}header p{margin:2px 0 0;color:var(--muted);font-size:14px}.main{max-width:1440px;margin:auto;padding:13px 25px 45px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}.left,.right{display:grid;gap:16px;min-width:0}.card{background:linear-gradient(145deg,#172335,#111b2a);border:1px solid var(--border);border-radius:16px;padding:19px;min-width:0;box-shadow:0 14px 30px #02060d40}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:20px;margin:0;letter-spacing:-.3px}h3{font-size:15px;margin:0 0 9px;color:#dce8fa}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}.tag{font-size:12px;border:1px solid #335a5c;border-radius:99px;padding:4px 9px;color:var(--accent);white-space:nowrap}.drop{display:block;width:100%;min-width:0;position:relative;border:1px dashed #4d7595;background:linear-gradient(130deg,#162f3c,#19253c);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:.15s}.drop.drag,.drop:hover{border-color:var(--accent);background:#203c45}.drop input{position:absolute;width:1px;left:0;opacity:0}.drop strong{display:block;font-size:18px;color:#e6fff8}.drop span{display:block;color:var(--muted);font-size:13px;margin:3px 0 10px}.uploadIcon{font-size:30px;color:var(--accent);line-height:1.2;margin-bottom:8px}.fileinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 7px}.fileinfo strong{overflow-wrap:anywhere;font-size:14px}.fileinfo span{color:var(--muted);font-size:12px}audio{width:100%;height:38px;margin:7px 0}canvas{display:block;width:100%;height:95px;border-radius:9px;background:#0c1524;margin-top:6px}.status{margin-top:10px;padding:10px 12px;background:#0d1725;border-radius:9px;border:1px solid #26384a;font-size:13px;color:#bdcbe0;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{color:var(--danger);border-color:#6b3d48}.status.ok{color:var(--accent)}.progress{height:5px;background:#26364b;border-radius:8px;overflow:hidden;margin-top:8px}.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#6ee7cf,#92b5ff);transition:width .2s}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stat{padding:11px 8px;border:1px solid #29394e;background:#0f1929;border-radius:11px;min-width:0}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font-size:clamp(17px,2vw,23px);color:#e3fff9;line-height:1.35;overflow-wrap:anywhere}.stat em{font-style:normal;font-size:10px;color:var(--muted);display:block;margin-top:3px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{min-width:0;margin-bottom:9px}.field label,.label{display:block;font-size:12px;color:#b1c2d9;font-weight:650;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;min-width:0;padding:9px 10px;background:#0d1726;border:1px solid #30435b;border-radius:8px;color:#f3f6fb;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}textarea{resize:vertical;line-height:1.55}.source{font-size:10px;color:var(--muted);font-weight:400;margin-left:6px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row.space{justify-content:space-between}.hint{font-size:12px;color:var(--muted);margin:7px 0}.caution{font-size:12px;color:var(--warn);margin:9px 0;line-height:1.5}.modes{display:flex;gap:6px;margin-bottom:14px}.modes button{flex:1;min-width:0;padding:10px 5px;font-size:13px}.modes button[aria-pressed=true]{background:#245448;border-color:#6ee7cf;color:#adffed}.output{border:1px solid #30415a;border-radius:11px;background:#0c1523;overflow:hidden;margin:12px 0}.output-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#182539;border-bottom:1px solid #29394f}.output-head strong{font-size:13px}.count{font-size:11px;color:var(--muted)}.output textarea{width:100%;background:transparent;color:#e0ebfa;border:0;display:block;padding:12px 13px;min-height:110px;font-size:14px;outline:none}.output textarea.compact{min-height:75px}.output textarea:focus{outline:1px solid var(--accent);outline-offset:-1px}.chiprow{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.chiprow button{font-size:12px;padding:6px 10px;border-radius:999px}.divider{border-top:1px solid var(--border);margin:14px 0}details{border:1px solid #2d3d52;border-radius:10px;background:#111c2b;padding:11px 12px;margin-top:10px}summary{cursor:pointer;font-size:14px;font-weight:650;color:#dbe8ff}details[open] summary{margin-bottom:12px}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}input[type=range]{width:100%;accent-color:var(--accent)}.check{font-size:13px;display:flex;gap:8px;align-items:flex-start;color:#c5d4e8}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:#264b43;color:#eafffa;padding:10px 19px;border:1px solid #65b7a3;border-radius:12px;box-shadow:0 8px 28px #0008;display:none;max-width:90vw;text-align:center}.hidden,[hidden]{display:none!important}.badge{font-size:11px;color:#b6d6ff;border:1px solid #466687;border-radius:7px;padding:4px 8px}.footer{text-align:center;font-size:12px;color:var(--muted);margin:0 16px 24px}.footer a,.link{color:var(--accent2)}.mobile-only{display:none}.manualnote{border-left:3px solid #6ee7cf;padding-left:10px}.empty{font-size:13px;color:var(--muted)}@media(min-width:1100px){.right{position:sticky;top:14px}}@media(max-width:920px){.main{grid-template-columns:1fr;padding:12px 15px 28px}.right{position:static}.mobile-only{display:inline-flex}header{padding:20px 15px 8px;align-items:flex-start}header .header-actions{display:none}.card{padding:15px}.stats{gap:6px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.grid2{grid-template-columns:1fr}.stat{padding:9px 6px}.logo{width:42px;height:42px}.brand{gap:9px}.modes button{font-size:12px}.output-head{padding:8px}.main{padding:10px}.card{padding:13px}.stats strong{font-size:17px}.stats em{font-size:9px}}
 /* v2: additive interface, existing layout retained */
@@ -122,6 +122,7 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
 .v40-nav-foot{border-top:1px solid #2a394c;margin-top:12px;padding:5px}.v40-nav-foot p:empty{display:none}
 .v40-workspace{min-width:0;width:100%;max-width:1050px}
 .v40-page,.v40-utility,.v40-stack{display:grid;gap:16px;min-width:0;align-content:start}
+#v40AudioMaterial>#v30Center{margin:0}
 .v40-page[hidden],.v40-utility[hidden],.v40-stack[hidden],#v40TextMaterial[hidden],#v40CandidateCard[hidden],#lyricsOutput[hidden],#v40PureNote[hidden],#v40ShowAudio[hidden],#v40ShowText[hidden],#v40LyricsActions[hidden],#v40CandidateStatus[hidden]{display:none!important}
 .v40-pagehead{padding:9px 1px 2px;display:flex;flex-direction:column;gap:5px}
 .v40-pagehead h2{font-size:clamp(23px,2.3vw,30px);line-height:1.25;color:#f2f6ff}
@@ -187,10 +188,10 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
 </div>
 <main class="main">
 <aside class="v40-nav" aria-label="創作分頁"><div class="v40-nav-head"><strong>創作流程</strong><span id="v40NavProgress">0 / 6 已完成</span></div><nav class="v40-nav-list" id="v40NavList" aria-label="六大分頁"><button type="button" id="v40Nav1" class="v40-nav-item" aria-controls="v40Page1" data-state="idle"><span class="v40-num">1</span><span class="v40-nav-text"><strong>創作首頁</strong><small id="v40NavStatus1">尚未設定</small></span></button><button type="button" id="v40Nav2" class="v40-nav-item" aria-controls="v40Page2" data-state="idle"><span class="v40-num">2</span><span class="v40-nav-text"><strong>素材分析中心</strong><small id="v40NavStatus2">尚未設定</small></span></button><button type="button" id="v40Nav3" class="v40-nav-item" aria-controls="v40Page3" data-state="idle"><span class="v40-num">3</span><span class="v40-nav-text"><strong>音樂設計中心</strong><small id="v40NavStatus3">尚未設定</small></span></button><button type="button" id="v40Nav4" class="v40-nav-item" aria-controls="v40Page4" data-state="idle"><span class="v40-num">4</span><span class="v40-nav-text"><strong>歌詞創作中心</strong><small id="v40NavStatus4">尚未設定</small></span></button><button type="button" id="v40Nav5" class="v40-nav-item" aria-controls="v40Page5" data-state="idle"><span class="v40-num">5</span><span class="v40-nav-text"><strong>Suno 指令中心</strong><small id="v40NavStatus5">尚未設定</small></span></button><button type="button" id="v40Nav6" class="v40-nav-item" aria-controls="v40Page6" data-state="idle"><span class="v40-num">6</span><span class="v40-nav-text"><strong>作品管理與比較</strong><small id="v40NavStatus6">尚未設定</small></span></button></nav><div class="v40-nav-foot"><p id="v40NavJob" role="status" class="hint"></p></div></aside><div class="v40-workspace" id="v40Workspace"><section class="v40-page" id="v40Page1" aria-labelledby="v40Heading1"><div class="v40-pagehead"><h2 id="v40Heading1" tabindex="-1">創作首頁</h2><p>決定創作來源與成品類型。</p></div><section class="card " id="v40HomeChoices"><h3>選擇創作來源與成品類型</h3><div class="v31-panel" id="v31LyricsCenter">
- <div class="sectionhead"><h3>創作來源｜使用者歌詞與雙向創作</h3><span class="tag" id="v31Badge">音樂優先</span></div>
+ <div class="sectionhead"><h3>創作來源｜使用者歌詞與雙向創作</h3><span class="tag" id="v31Badge">雙素材</span></div>
  <label for="v31Source">創作來源</label>
- <select id="v31Source"><option value="music">音樂優先｜維持原有創作流程</option><option value="lyrics">歌詞優先｜只依使用者文字，不採用參考音檔</option><option value="hybrid">雙素材｜參考音樂＋使用者歌詞／文字</option></select>
- <p class="hint" id="v31SourceNote">音樂優先沿用既有流程，不使用此處保存的文字。切換模式不刪除音檔、歌詞或既有作品。</p>
+ <select id="v31Source"><option value="music">音樂優先｜維持原有創作流程</option><option value="lyrics">歌詞優先｜只依使用者文字，不採用參考音檔</option><option value="hybrid" selected>雙素材｜參考音樂＋使用者歌詞／文字</option></select>
+ <p class="hint" id="v31SourceNote">可維持已確認參考音樂特徵，再依使用者歌詞調整未維持的參數。</p>
  </div>
 
   <div class="field"><label for="rsMode">成品類型（優先於創作方向）</label><select id="rsMode"><option value="song">含歌詞歌曲 · Instrumental OFF</option><option value="instrumental">純音樂 · Instrumental ON</option></select></div>
@@ -198,37 +199,10 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
   <div class="v40-home-actions"><button type="button" class="primary" id="v40HomeNext">開始素材分析 →</button><button type="button" class="ghost" id="v40Direct">不使用新音檔・直接設計 →</button><button type="button" class="ghost" id="v40HomeImport">開啟既有專案</button></div></section><div class="v40-pager"><button type="button" id="v40Prev1" class="ghost" disabled>← 上一頁</button><span>第 1 / 6 頁</span><button type="button" id="v40Next1" class="primary">下一頁 →</button></div></section><section class="v40-page" id="v40Page2" aria-labelledby="v40Heading2" hidden><div class="v40-pagehead"><h2 id="v40Heading2" tabindex="-1">素材分析中心</h2><p>分析使用的素材，核對參考資料。</p></div><div class="v40-sourcebar"><span id="v40SourceSummary"></span><button type="button" class="small ghost" id="v40ChangeSource">更換創作來源</button><button type="button" class="small ghost" id="v40ShowAudio">查看保存的參考音檔</button><button type="button" class="small ghost" id="v40ShowText">提供其他文字素材</button></div><div id="v40AudioMaterial" class="v40-stack"><section class="card" id="sourceCard"><div class="sectionhead"><h2>參考音檔</h2><span class="tag" id="sourceBadge">本機分析</span></div>
 <label class="drop" id="drop" for="file"><div class="uploadIcon">↥ ♪</div><strong>上傳音樂 MP3</strong><span>拖曳或點選音檔 · 也支援 WAV、M4A、OGG、FLAC（視瀏覽器）</span><button type="button" class="primary" id="pick">選擇音檔</button><input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"></label>
 <div class="row space" style="margin-top:10px"><button class="small" id="aiShortcut">請Gemini深度分析</button><button class="small primary" id="rsStartAnalysis">✦使用自己電腦開始分析</button><button class="small ghost" id="clear" disabled>清除音檔</button></div>
+<p class="hint" id="v409AudioPreference" role="status">預設分析：使用自己電腦分析（尚未填入 Gemini API Key）。</p>
 <div id="filePanel" hidden><div class="fileinfo"><strong id="fileName">未選擇</strong><span id="fileSize"></span></div><audio id="player" controls preload="metadata"></audio><canvas id="wave" aria-label="音樂波形"></canvas></div>
 <div class="progress" id="progress" hidden><div id="bar"></div></div><div class="status" id="localStatus" role="status" aria-live="polite">選擇音檔後，自動估算節奏、音高分布、音色與動態。音檔預設不會離開你的裝置。</div>
-<div class="v30-panel" id="v30Center">
-  <div class="sectionhead"><h3>使用自己電腦做十二項音樂源分析</h3><span class="tag">免 API Key</span></div>
-  <label for="v30Depth">本機分析深度</label>
-  <select id="v30Depth"><option value="fast">快速｜中央最多 75 秒＋全曲能量</option><option value="pro" selected>專業（建議）｜全曲多段分析</option><option value="deep">深度｜高解析頻譜與較多時間窗</option></select>
-  <p class="hint" id="v30DepthNote">選擇後，下次上傳或按「✦使用自己電腦開始分析」生效。長音檔使用分散取樣並顯示覆蓋範圍。</p>
-  <details id="v30AnalysisDetails" open>
-    <summary>本機分析報告與 Suno 應用</summary>
-    <p class="hint" id="v30Coverage">尚無目前音檔分析報告。請上傳自己的音檔。</p>
-    <div class="v30-report" id="v30Results" hidden>
-      <div id="v30MetricGrid" class="v30-metrics"></div>
-      <h4>八段相對能量（全曲）</h4><div id="v30RmsBars" class="v30-bars" aria-label="八段相對 RMS"></div>
-      <h4>各段速度、調性及能量候選</h4>
-      <div class="v30-scroll"><table class="v30-table"><thead><tr><th>時間</th><th>BPM 候選</th><th>調性候選</th><th>相對變化</th></tr></thead><tbody id="v30Timeline"></tbody></table></div>
-      <p class="hint" id="v30Structure"></p>
-      <p id="v30Suno" class="hint"></p>
-      <div class="row v30-actions"><button class="small" type="button" id="v30ApplyMeter" disabled>將拍號／律動候選填入參考修正區</button><button class="small ghost" type="button" id="v30ReportExport">下載本機分析 JSON</button></div>
-      <p class="hint">參考修正仍須按「確認並更新參考資料」才套用。原曲和弦、段落、情緒、聲音類型或歌詞不可由候選推定為已確認事實。</p>
-    </div>
-  </details>
-</div>
-
-<div class="stats"><div class="stat"><small>節奏 BPM</small><strong id="statBpm">—</strong><em id="statBpmNote">尚未分析</em></div><div class="stat"><small>調性</small><strong id="statKey">—</strong><em id="statKeyNote">估算</em></div><div class="stat"><small>音色</small><strong id="statTone">—</strong><em id="statToneNote">頻譜重心</em></div><div class="stat"><small>動態</small><strong id="statEnergy">—</strong><em id="statEnergyNote">音量變化</em></div></div>
-<details id="aiSettings"><summary>AI 深度聽音與歌詞風格辨識（Gemini）</summary>
-<p class="sub">適合歌曲、人聲、混合曲風、樂器及編曲判斷。使用自己的 Google AI Studio API Key；本機分析仍可單獨使用。</p>
-<div class="row v40-linkrow"><button type="button" id="v40AudioSettings" class="ghost">設定 API Key／模型</button></div><div class="field"><label for="cloudRange">AI 聽音範圍</label><select id="cloudRange"><option value="full">完整音檔（若過大則嘗試壓縮為低取樣率 WAV）</option><option value="start">前 120 秒</option><option value="middle">中間 120 秒</option><option value="end">最後 120 秒</option></select></div>
-<label class="check"><input id="cloudConsent" type="checkbox">我同意按下分析後，將指定音訊與我輸入的參考歌詞送交 Google Gemini API，可能產生 API 費用。</label>
-<label class="check" style="margin-top:8px"><input id="autoAI" type="checkbox">之後上傳新音檔時自動深度分析（需已填 API Key 並勾選傳送同意）。</label><div class="row" style="margin-top:10px"><button class="primary" id="aiAnalyze" disabled>深度分析音樂與歌詞</button><button id="cancelAi" disabled>停止</button></div>
-<div class="status" id="aiStatus" role="status">尚未連線。AI 回傳為估計，重要音樂參數可手動更正。</div>
-</details></section>
+</section>
 <section class="card" id="profileCard"><div class="sectionhead"><h2>參考音樂分析結果與修正</h2><button class="small ghost" id="resetProfile">恢復分析結果</button></div><p class="sub">只修正原曲參考資料。展開檢查後按確認，不會修改新作品的重新設計值。</p>
   <div class="rs-ref">
     <div class="sectionhead"><h3>參考音樂資料</h3><span class="source" id="rsRefTag">尚無分析</span></div>
@@ -255,6 +229,35 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
 <div class="v24-hidden"><input id="rsInBpm" type="number"><input id="rsInKey"><select id="rsInType"><option value="unknown">未確認</option><option value="yes">含歌詞</option><option value="no">純音樂</option><option value="unclear">有聲音、歌詞不明</option></select><button id="rsCapture">將目前音樂設定當作參考</button></div>
 <div class="grid2"><div class="field"><label for="rsInDur">參考時長（秒）</label><input id="rsInDur" type="number" min="1" max="3600" step="0.1" placeholder="236"></div><div class="field"><label for="rsInEnergy">八段相對 RMS（dB）</label><input id="rsInEnergy" placeholder="-4.9, -3.2, -0.2, -1.8, -0.8, -0.2, 0, -2.5"></div></div>
 <div class="row"><button class="primary" id="rsManual">確認並更新參考資料</button></div></details></section>
+<section class="card">
+<div class="stats"><div class="stat"><small>節奏 BPM</small><strong id="statBpm">—</strong><em id="statBpmNote">尚未分析</em></div><div class="stat"><small>調性</small><strong id="statKey">—</strong><em id="statKeyNote">估算</em></div><div class="stat"><small>音色</small><strong id="statTone">—</strong><em id="statToneNote">頻譜重心</em></div><div class="stat"><small>動態</small><strong id="statEnergy">—</strong><em id="statEnergyNote">音量變化</em></div></div>
+<details id="aiSettings"><summary>AI 深度聽音與歌詞風格辨識（Gemini）</summary>
+<p class="sub">適合歌曲、人聲、混合曲風、樂器及編曲判斷。使用自己的 Google AI Studio API Key；本機分析仍可單獨使用。</p>
+<div class="row v40-linkrow"><button type="button" id="v40AudioSettings" class="ghost">設定 API Key／模型</button></div><div class="field"><label for="cloudRange">AI 聽音範圍</label><select id="cloudRange"><option value="full">完整音檔（若過大則嘗試壓縮為低取樣率 WAV）</option><option value="start">前 120 秒</option><option value="middle">中間 120 秒</option><option value="end">最後 120 秒</option></select></div>
+<label class="check"><input id="cloudConsent" type="checkbox">我同意手動執行 Gemini 分析，或勾選下方自動分析後上傳新音檔時，將指定音訊與我輸入的參考歌詞送交 Google Gemini API，可能產生 API 費用。</label>
+<label class="check" style="margin-top:8px"><input id="autoAI" type="checkbox">之後上傳新音檔時自動 Gemini 深度分析（有 API Key 時預設勾選；須另行同意傳送，可隨時取消）。</label><div class="row" style="margin-top:10px"><button class="primary" id="aiAnalyze" disabled>深度分析音樂與歌詞</button><button id="cancelAi" disabled>停止</button></div>
+<div class="status" id="aiStatus" role="status">尚未連線。AI 回傳為估計，重要音樂參數可手動更正。</div>
+</details></section>
+<div class="v30-panel" id="v30Center">
+  <div class="sectionhead"><h3>使用自己電腦做十二項音樂源分析</h3><span class="tag">免 API Key</span></div>
+  <label for="v30Depth">本機分析深度</label>
+  <select id="v30Depth"><option value="fast">快速｜中央最多 75 秒＋全曲能量</option><option value="pro" selected>專業（建議）｜全曲多段分析</option><option value="deep">深度｜高解析頻譜與較多時間窗</option></select>
+  <p class="hint" id="v30DepthNote">選擇後，下次上傳或按「✦使用自己電腦開始分析」生效。長音檔使用分散取樣並顯示覆蓋範圍。</p>
+  <details id="v30AnalysisDetails" open>
+    <summary>本機分析報告與 Suno 應用</summary>
+    <p class="hint" id="v30Coverage">尚無目前音檔分析報告。請上傳自己的音檔。</p>
+    <div class="v30-report" id="v30Results" hidden>
+      <div id="v30MetricGrid" class="v30-metrics"></div>
+      <h4>八段相對能量（全曲）</h4><div id="v30RmsBars" class="v30-bars" aria-label="八段相對 RMS"></div>
+      <h4>各段速度、調性及能量候選</h4>
+      <div class="v30-scroll"><table class="v30-table"><thead><tr><th>時間</th><th>BPM 候選</th><th>調性候選</th><th>相對變化</th></tr></thead><tbody id="v30Timeline"></tbody></table></div>
+      <p class="hint" id="v30Structure"></p>
+      <p id="v30Suno" class="hint"></p>
+      <div class="row v30-actions"><button class="small" type="button" id="v30ApplyMeter" disabled>將拍號／律動候選填入參考修正區</button><button class="small ghost" type="button" id="v30ReportExport">下載本機分析 JSON</button></div>
+      <p class="hint">參考修正仍須按「確認並更新參考資料」才套用。原曲和弦、段落、情緒、聲音類型或歌詞不可由候選推定為已確認事實。</p>
+    </div>
+  </details>
+</div>
 </div><section class="card v31-panel" id="v40TextMaterial"><h3>使用者文字素材</h3><details id="v31Workspace">
   <summary>使用者歌詞創作與音樂適配中心</summary>
   <p class="hint">只放入自創或有權使用的文字。此處的自有歌詞與「參考音樂歌詞」是不同資料；原文不會被 AI 覆蓋。首次在音樂優先保存原文會切換至歌詞優先；若要兼用音檔，選「雙素材」。</p>
@@ -404,7 +407,7 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
 <p class="hint">僅在執行 AI 功能並同意傳送資料時才會呼叫 Gemini。記住金鑰為本機瀏覽器選項，不會寫入作品。</p></section><section class="card"><h3>本機分析與資料</h3><p class="hint">分析深度及 AI 聽音範圍均屬當前素材的設定，前往素材分析中心調整。API 金鑰不隨專案匯出。</p><button type="button" id="v40SettingsMaterial" class="ghost">前往素材分析中心</button></section></section><section class="v40-utility v40-stack" id="v40HelpScreen" hidden aria-labelledby="v40HelpHeading"><div class="v40-pagehead"><h2 id="v40HelpHeading" tabindex="-1">使用說明</h2><button type="button" class="ghost" id="v40HelpBack">返回原操作頁</button></div><details class="card" id="help" open="open">
 <summary>使用說明與分析限制</summary>
 <div class="v251-help">
-<p class="hint">適用 v4.0.7｜歌詞優先與雙向智慧創作中心、使用自己電腦做十二項音樂源分析</p>
+<p class="hint">適用 v4.0.10｜歌詞優先與雙向智慧創作中心、使用自己電腦做十二項音樂源分析</p>
 <div class="v251-intro">
 <h3>先選擇適合的使用方式</h3>
 <ul>
@@ -419,13 +422,13 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
 <h3 style="margin-top:16px">本機音樂分析與限制</h3>
 <ul><li>快速模式：中段最多 75 秒頻譜分析；專業模式：最多 360 秒頻譜覆蓋；深度模式：最多 600 秒，長檔分散取樣。全曲另做相對能量和聲道量測，報告列出實際取樣範圍。</li><li>分析報告分開顯示 12 項指標；拍號與律動、和弦及結構均為不確定候選，需人工核對；不能辨識歌詞、歌手、實際配器或曲風。BPM 候選搜尋 20–350，半拍及倍拍是待核對假設。分數不是機率或通用準確率。</li><li>可以把拍號候選填入參考修正區後確認；BPM、調性、音色及能量沿用原統一設計功能。匯入分析 JSON 專案中的報告快照只供查看；若要重新量測請上傳原始音檔。</li></ul>
 <h3 style="margin-top:16px">六大分頁操作流程</h3>
-<ol class="v251-steps"><li><strong>創作首頁：</strong>選擇音樂優先、歌詞優先或雙素材；明確指定含歌詞歌曲／純音樂。音樂優先可不使用新音檔、直接設計。</li><li><strong>素材分析中心：</strong>上傳、重做本機分析、AI 深度聽音、確認／修正音樂參考；歌詞優先或雙素材保存使用者自有文字，分析後可勾選推薦。</li><li><strong>音樂設計中心：</strong>12 個創作方向、主唱限制、基本設定或完整 15 項專業參數；選重新設計可用 15 個預設，也可手動輸入。</li><li><strong>歌詞創作中心：</strong>主題、語言、原詞保護、候選與確認；音樂優先也能使用既有 AI 歌詞工作室，純音樂不使用歌詞。</li><li><strong>Suno 指令中心：</strong>產生／更新全部指令；需要時請 Gemini 或外部 AI 完整創作，再逐欄複製至 Suno Custom。</li><li><strong>作品管理與比較：</strong>上傳新作品比較可量測資料、匯出 TXT／JSON、載入既有專案。</li></ol><p class="hint">點選分頁不會重新分析、重新生成或刪除資料；狀態反映完成程度。指令就緒・待歌詞表示尚未取得完整歌詞；需重新產生表示設定已改變，既有結果仍保留。</p>
+<ol class="v251-steps"><li><strong>創作首頁：</strong>預設雙素材（參考音樂＋使用者歌詞／文字），也可切換音樂優先或歌詞優先；明確指定含歌詞歌曲／純音樂。音樂優先可不使用新音檔、直接設計。</li><li><strong>素材分析中心：</strong>上傳、重做本機分析、AI 深度聽音、確認／修正音樂參考；歌詞優先或雙素材保存使用者自有文字，分析後可勾選推薦。</li><li><strong>音樂設計中心：</strong>12 個創作方向、主唱限制、基本設定或完整 15 項專業參數；選重新設計可用 15 個預設，也可手動輸入。</li><li><strong>歌詞創作中心：</strong>主題、語言、原詞保護、候選與確認；音樂優先也能使用既有 AI 歌詞工作室，純音樂不使用歌詞。</li><li><strong>Suno 指令中心：</strong>產生／更新全部指令；需要時請 Gemini 或外部 AI 完整創作，再逐欄複製至 Suno Custom。</li><li><strong>作品管理與比較：</strong>上傳新作品比較可量測資料、匯出 TXT／JSON、載入既有專案。</li></ol><p class="hint">點選分頁不會重新分析、重新生成或刪除資料；狀態反映完成程度。指令就緒・待歌詞表示尚未取得完整歌詞；需重新產生表示設定已改變，既有結果仍保留。</p>
 <details>
 <summary>一、上傳音檔、本機分析與 Gemini 深度分析</summary>
 <ul>
 <li>可選 MP3 等音檔（WAV、M4A、OGG、FLAC 是否可解碼取決於瀏覽器）。本程式單檔上限 150 MB；檔案過大、損毀、靜音或瀏覽器記憶體不足時可能失敗。可轉換音檔格式或清除重傳。</li>
 <li>本機分析在瀏覽器進行，不必使用 API Key。BPM、調性與聲學指標為訊號估算，模式與實際取樣覆蓋顯示在分析報告；曲風、語言、樂器與歌聲不可僅靠數值確定。</li>
-<li>需要 AI 深度分析時，展開「AI 深度聽音與歌詞風格辨識（Gemini）」，前往Gemini API Key 設定填入 API Key，查詢並選擇支援音訊的可用模型；勾選音訊傳送同意後執行分析。自動深度分析也必須有金鑰、同意與可用模型。</li>
+<li>需要 AI 深度分析時，展開「AI 深度聽音與歌詞風格辨識（Gemini）」，前往Gemini API Key 設定填入 API Key，查詢並選擇支援音訊的可用模型；勾選音訊傳送同意後執行分析。有 API Key 時預設優先 Gemini，並預設勾選新音檔自動深度分析（可取消）；本機仍先完成量測，只有另行勾選音訊傳送同意才自動呼叫 Gemini。沒有金鑰時預設本機分析；填寫或記住金鑰本身不等於同意傳送。</li>
 <li>選擇完整音檔時，程式依檔案大小傳送原檔（不超過 13 MB）或轉為 16 kHz 單聲道 WAV；若轉換後仍超過 13 MB，會提示改選前段、中段或後段其中一段（最多 120 秒）。結果須以實際傳送範圍為準。</li>
 <li>「載入 107 BPM 教學範例」是手動教學參數，不是使用者音檔的辨識結果。</li>
 <li>可手動貼上參考歌詞，分析句長、重複及押韻等文字特徵。若 MP3 有 ID3 USLT 標籤，程式可讀取該標籤文字，但不保證與實際演唱相同；沒有標籤時本機不會將歌聲轉錄為文字。Gemini 以風格摘要為主，不以轉錄整首歌曲為目的。</li>
@@ -595,7 +598,7 @@ async function loadFile(file){
  if(r.tempo?.value){p.bpm=String(r.tempo.value);sources.bpm='本機估算'}if(r.key?.value){p.musicalKey=r.key.value;sources.musicalKey='本機估算'}p.texture=r.texture;sources.texture='本機頻譜';p.mood=r.mood;sources.mood='速度建議';p.arrangement=r.energy==='大幅變化'?'wide dynamic contrasts':r.energy==='起伏明顯'?'moderate dynamic development':'relatively steady dynamics';sources.arrangement='本機動態';
  p.aiNotes=r.v30?v30Note(r):'本機分析 '+fmtTime(r.start)+'–'+fmtTime(r.start+r.span)+'（'+Math.round(r.span)+' 秒，中段取樣）。'+(r.tempo?.alternate?' 節拍替代候選 '+r.tempo.alternate+' BPM。':'')+(r.key?.alternate?' 調性替代候選 '+r.key.alternate+'。':'')+' 曲風、拍號、樂器、人聲及歌詞需 AI 或人工確認。';
  status('localStatus','本機分析完成 · '+fmtTime(r.duration)+' 音檔。請確認參考資料，再於統一設計中心生成新曲指令；曲風及歌詞可進一步分析。','ok')}
- setProfile(p,sources);remember();if(lyr)analyzeLyricsText();else generate(false);rsCaptureReference('本機分析',profile(),r,sourceMap);progress(100);if($('autoAI').checked&&$('cloudConsent').checked&&V('api'))await analyzeAI();
+ setProfile(p,sources);remember();if(lyr)analyzeLyricsText();else generate(false);rsCaptureReference('本機分析',profile(),r,sourceMap);progress(100);await v409AfterLocalAudio();
  }catch(e){if(token===runId){status('localStatus','無法完成本機分析：'+e.message+'。可嘗試其他瀏覽器、重新匯出 MP3，或直接使用 AI。','error');$('aiAnalyze').disabled=false;$('progress').hidden=true}}finally{if(ctx)try{await ctx.close()}catch(e){}if(token===runId)$('rsStartAnalysis').disabled=false}
 }
 function writeWav(samples,rate){let b=new ArrayBuffer(44+samples.length*2),d=new DataView(b),s=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};s(0,'RIFF');d.setUint32(4,b.byteLength-8,true);s(8,'WAVE');s(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);s(36,'data');d.setUint32(40,samples.length*2,true);for(let i=0;i<samples.length;i++)d.setInt16(44+i*2,clamp(samples[i],-1,1)*32767,true);return new Blob([b],{type:'audio/wav'})}
@@ -1656,7 +1659,7 @@ const v31Policies={keep:'完整維持原詞（字詞、標點、空白行、大�
 const v31PolicyHelp={keep:'每個字、標點、空白及換行都保持原樣；不強制新增標籤。',tag:'只新增獨立的英文方括號段落標籤，不刪除或改寫任何原始行。',polish:'可改善詞句、押韻或呼吸；使用者指定保護行不能被修改。',fit:'依選擇的 BPM、段落結構與時長調整；沒有實際旋律時只提供適配建議。',complete:'所有現有非空白行逐字及順序保留；可選指定補寫段落。',rewrite:'將文章、日記、詩或信仰素材改寫為歌曲，不要求原文逐句對應。'};
 const v31SourceLabels={music:'音樂優先',lyrics:'歌詞優先',hybrid:'雙素材'};
 const v31LF=s=>String(s??'').replace(/\r\n?/g,'\n'),v31Raw=id=>v31LF($(id)?.value||''),v31Label=k=>rsFields.find(a=>a[0]===k)?.[1]||k;
-const v31Fresh=()=>({original:'',candidate:'',final:'',history:[],analysis:null,recs:{},selected:[],aiReport:'',originalRev:0,policy:'tag',type:'full',protect:'',target:'auto',source:'music',draft:'',finalReason:''});
+const v31Fresh=(source='music')=>({original:'',candidate:'',final:'',history:[],analysis:null,recs:{},selected:[],aiReport:'',originalRev:0,policy:'tag',type:'full',protect:'',target:'auto',source,draft:'',finalReason:''});
 let v31State=v31Fresh(),v31Job=null,v31Serial=0;
 function v31Managed(){return !!v31Ready&&!v31Restoring&&V('v31Source')!=='music'}
 function v31PlanManaged(){return !!v31Ready&&!v31Restoring&&!!rsLatest?.v31?.managed&&rsLatest.mode==='song'}
@@ -1948,8 +1951,8 @@ v24GenerateLyrics=async function(){if(v31Managed()&&v31PlanManaged()){ $('v31Wor
 function v31ExportState(){
  return {version:31,...v31Snapshot(),original:v31State.original,candidate:v31Raw('v31Candidate'),final:v31State.final,history:v31State.history,originalRev:v31State.originalRev,finalReason:v31State.finalReason,draft:v31Raw('v31Draft'),analysis:v31State.analysis,recs:v31State.recs,selected:v31State.selected,aiReport:v31State.aiReport};
 }
-function v31RestoreState(d){
- v31State=v31Fresh();const raw=(x,max)=>typeof x==='string'&&x.length<=max?v31LF(x):'';
+function v31RestoreState(d,defaultSource='music'){
+ v31State=v31Fresh(defaultSource);const raw=(x,max)=>typeof x==='string'&&x.length<=max?v31LF(x):'';
  if(d&&typeof d==='object'){
   for(const k of ['original','candidate','draft'])v31State[k]=raw(d[k],100000);
   v31State.final=raw(d.final,2999);v31State.source=v31SourceLabels[d.source]?d.source:'music';v31State.type=v31Types[d.type]?d.type:'full';v31State.policy=v31Policies[d.policy]?d.policy:'tag';v31State.protect=raw(d.protect,2000);v31State.target=['auto','Verse 1','Verse 2','Pre-Chorus','Chorus','Bridge','Outro'].includes(d.target)?d.target:'auto';v31State.originalRev=Number.isSafeInteger(d.originalRev)&&d.originalRev>=0?d.originalRev:0;v31State.finalReason=raw(d.finalReason,500);v31State.aiReport=raw(d.aiReport,15000);
@@ -1967,7 +1970,7 @@ importProject=function(obj){
  v31RestoreState(obj.v31);if(rsLatest?.v31?.managed){const c=rsLatest.v31.committed;if(typeof c!=='string'||c.length>=3000){rsLatest.v31.committed='';rsLatest.lyrics=''}if(typeof rsLatest.v31.basePrompt!=='string')rsLatest.v31.basePrompt=rsLatest.prompt||''}v31Serial++;rsRenderParams();v31ProtectedOutput();v22Refresh();return result;
 };
 function v31Init(){
- v31Ready=true;v31RestoreState(null);
+ v31Ready=true;v31RestoreState(null,'hybrid');
  $('v31Source').onchange=()=>v31Switch(v31Source());
  $('v31Type').onchange=()=>{const suggested={full:'tag',partial:'complete',poem:'rewrite',prose:'rewrite',diary:'rewrite',faith:'rewrite'}[v31Type()];if(suggested!==v31Policy()&&confirm('此素材建議使用「'+v31Policies[suggested]+'」。是否調整處理模式？'))set('v31Policy',suggested);if(v31State.original)v31DoAnalysis(false);v31MarkChanged('文字素材類型已變更。')};
  $('v31Policy').onchange=()=>v31MarkChanged('歌詞處理規則已變更。');
@@ -2021,8 +2024,35 @@ function v40Stages(){
  items.push(old[5]);items.push(rsComparing?v25State('working','正在分析新作'):rsCompared?v25State('done','比較已完成'):v25State('ready','可比較與保存'));
  return items;
 }
+// v4.0.9: API presence chooses the preferred workflow, never authorization.
+let v409LastKeyPresence=null,v409AutoChoice=null;
+function v409SyncAudioPreference(){
+ const hasKey=!!V('api');
+ if(hasKey!==v409LastKeyPresence){
+  v409LastKeyPresence=hasKey;
+  $('autoAI').checked=hasKey&&(v409AutoChoice??true);
+ }
+ $('aiShortcut').className=hasKey?'small primary':'small';
+ $('rsStartAnalysis').className=hasKey?'small':'small primary';
+ $('v409AudioPreference').textContent=hasKey
+  ?$('autoAI').checked
+   ?$('cloudConsent').checked?'預設分析：Gemini 深度分析（已同意傳送；新音檔先做本機分析，再自動進行 Gemini 深度分析）。':'預設分析：Gemini 深度分析（已填金鑰；傳送音訊前須另行同意）。'
+   :'預設分析：Gemini 深度分析（自動分析已關閉；可手動執行）。'
+  :'預設分析：使用自己電腦分析（尚未填入 Gemini API Key）。';
+ return hasKey;
+}
+async function v409AfterLocalAudio(){
+ if(!v409SyncAudioPreference()||!$('autoAI').checked)return false;
+ $('aiSettings').open=true;
+ if(!$('cloudConsent').checked){
+  status('aiStatus','本機分析已完成。預設優先 Gemini；請先勾選音訊傳送同意，再按「深度分析音樂與歌詞」。');
+  return false;
+ }
+ await analyzeAI();return true;
+}
 function v40Refresh(){
  if(!v40Ready)return;
+ v409SyncAudioPreference();
  const src=v31Source(),pure=V('rsMode')==='instrumental',managed=src!=='music';
  $('v40AudioMaterial').hidden=src==='lyrics'&&!v40RevealAudio;
  $('v40TextMaterial').hidden=src==='music'&&!v40RevealText;
@@ -2097,6 +2127,13 @@ function v40Init(){
   $('v40Nav'+i).onclick=()=>v40Go(i);
   $('v40Prev'+i).onclick=()=>v40Go(Math.max(1,i-1));
   $('v40Next'+i).onclick=()=>{if(i===1)v40HomeConfirmed=true;v40Go(i===6?1:i+1)};
+ }
+ // Update only the analysis preference; no API calls from key edits or navigation.
+ for(const event of ['input','change'])$('api').addEventListener(event,v409SyncAudioPreference);
+ $('autoAI').addEventListener('change',()=>{v409AutoChoice=$('autoAI').checked;v409SyncAudioPreference()});
+ $('cloudConsent').addEventListener('change',v409SyncAudioPreference);
+ for(const id of ['saveApiKey','clearSavedApiKey']){
+  const previous=$(id).onclick;$(id).onclick=function(...args){const r=previous.apply(this,args);v409SyncAudioPreference();return r};
  }
  $('v40HomeNext').onclick=()=>{v40HomeConfirmed=true;$('v31Workspace').open=v31Source()!=='music';v40Go(2)};
  $('v40Direct').onclick=v40Direct;$('v40HomeImport').onclick=()=>$('importFile').click();
