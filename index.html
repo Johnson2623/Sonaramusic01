@@ -4,8 +4,8 @@
 </style>
 <header><nav><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#7048ef"/><path d="M8 18v5m6-11v16m6-21v26m6-20v14m6-10v6" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg><strong>Sonara</strong><small>　/　音樂工作室</small><button class="push" onclick="settings.showModal()">⚙　API 設定</button></nav></header>
 <main><div class="hero"><svg id="art" viewBox="0 0 600 200" preserveAspectRatio="none"></svg><div><b>✦　SUNO PROMPT STUDIO</b><h1>從音樂，找到創作靈感</h1><p>分析參考歌曲，匯出 5 種創作指令，交給 ChatGPT 或 Gemini 製作 Suno 提示詞。</p></div></div>
-<article><section><div class="row"><h2>從這台電腦選取音樂 <small>v2.2</small></h2><small class="push" id="mode">基本分析</small></div>
-<input hidden type="file" id="file"><button type="button" id="zone" style="width:100%"><svg width="56" height="56" viewBox="0 0 56 56"><rect width="56" height="56" rx="18" fill="#ece6ff"/><path d="M28 34V15m-8 8 8-8 8 8M15 32v6q0 3 3 3h20q3 0 3-3v-6" fill="none" stroke="#7148ed" stroke-width="2.5" stroke-linecap="round"/></svg><span id="name">拖曳音檔到這裡，或 <em>瀏覽電腦檔案</em></span><p><small>MP3、WAV、FLAC　·　本機上限 100 MB，Gemini 上限 14 MB</small></p></button>
+<article><section><div class="row"><h2>從這台電腦選取音樂 <small>v2.3</small></h2><small class="push" id="mode">基本分析</small></div>
+<input hidden type="file" id="file"><button type="button" id="zone" style="width:100%"><svg width="56" height="56" viewBox="0 0 56 56"><rect width="56" height="56" rx="18" fill="#ece6ff"/><path d="M28 34V15m-8 8 8-8 8 8M15 32v6q0 3 3 3h20q3 0 3-3v-6" fill="none" stroke="#7148ed" stroke-width="2.5" stroke-linecap="round"/></svg><span id="name">拖曳音檔到這裡，或 <em>瀏覽電腦檔案</em></span><p><small>MP3、M4A、WAV、FLAC　·　本機上限 100 MB，Gemini 上限 14 MB</small></p></button>
 <audio hidden controls id="player"></audio><p id="msg" role="status"></p><button type="button" disabled id="run" class="primary">✦　開始分析</button></section>
 <section id="side"><div class="row"><h2>歷史紀錄</h2><small id="count" class="push"></small></div><div id="history"></div></section></article>
 <section id="out" hidden><div class="row"><h2 id="title"></h2><button class="push" onclick="download('txt')">報告 TXT ↓</button><button onclick="download('json')">資料 JSON ↓</button><button id="del">刪除</button></div><canvas width="1200" height="140" id="wave"></canvas><div id="stats"></div><div id="brief"></div><details><summary>原曲風格提示詞與分析報告</summary><div id="editor"></div></details></section>
@@ -146,10 +146,26 @@ function measure(x){
 }
 async function localAnalyze(f,key,model){
  const ctx=new OfflineAudioContext(1,1,12000)
- const audio=await ctx.decodeAudioData(await f.arrayBuffer()).catch(()=>{throw Error('無法解碼，請選擇可播放的 MP3、WAV 或 FLAC')})
+ const audio=await ctx.decodeAudioData(await f.arrayBuffer()).catch(()=>{throw Error('瀏覽器無法解碼這個音檔。請用最新版 Chrome 或 Edge，或轉成 MP3 或 WAV 後重試。')})
  const stats=measure(audio.getChannelData(0))
  if(!key)return stats
  try{
+   if(/\.m4a$/i.test(f.name)){
+     const n=audio.length, rate=audio.sampleRate
+     if(44+n*2>14e6)throw Error('M4A 轉成 WAV 後超過 14 MB')
+     const buf=new ArrayBuffer(44+n*2),v=new DataView(buf)
+     for(const [i,t] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])
+       for(let j=0;j<t.length;j++)v.setUint8(i+j,t.charCodeAt(j))
+     for(const [i,value] of [[4,36+n*2],[16,16],[24,rate],[28,rate*2],[40,n*2]])v.setUint32(i,value,true)
+     for(const [i,value] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(i,value,true)
+     const channels=Array.from({length:audio.numberOfChannels},(_,i)=>audio.getChannelData(i))
+     for(let i=0;i<n;i++){
+       let a=0
+       for(const c of channels)a+=c[i]
+       v.setInt16(44+2*i,Math.max(-32768,Math.min(32767,a*32767/channels.length)),true)
+     }
+     f=new File([buf],'audio.wav',{type:'audio/wav'})
+   }
    if(f.size>14e6)throw Error('Gemini 模式限 14 MB')
    if(!/^gemini-[\w.-]+$/.test(model))throw Error('請確認模型名稱')
    const data=await new Promise((resolve,reject)=>{
@@ -247,9 +263,9 @@ function chooseAudio(f){
  run.disabled=true
  $('out').hidden=true
  $('name').textContent='瀏覽電腦檔案'
- if(!/\.(mp3|flac|wav)$/i.test(f.name)||!f.size||f.size>100e6){
+ if(!/\.(mp3|m4a|flac|wav)$/i.test(f.name)||!f.size||f.size>100e6){
    picker.value=''
-   $('msg').textContent='無法使用 '+f.name+'，請選擇非空且不超過 100 MB 的 MP3、FLAC 或 WAV。'
+   $('msg').textContent='無法使用 '+f.name+'，'+(!f.size?'檔案是空的。':f.size>100e6?'超過 100 MB。':'支援 MP3、M4A、FLAC 或 WAV。')
    return
  }
  track=f
