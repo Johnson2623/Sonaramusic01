@@ -1,15 +1,17 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sonara · Suno 提示詞工作室</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6fb;color:#211f35;font:15px/1.6 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e6e5ef}nav,main{width:min(1120px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px}nav{height:76px}strong{font-size:24px;letter-spacing:-1px}small,p{color:#716e85}p{margin:6px 0}button,input,textarea,select{font:inherit;border:1px solid #e4e2ef;border-radius:11px;background:white;color:inherit;padding:10px 15px}button{cursor:pointer;font-weight:550}button:hover{border-color:#7955ed;color:#7043ed}button:disabled{opacity:.55;cursor:wait}.push{margin-left:auto}.primary,.active{background:#6a45ed;color:white;border-color:transparent}.primary:hover,.active:hover{background:#5631d3;color:white}main{padding:34px 0 60px}.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#edeaff,#e9e4ff 55%,#ded7ff);padding:36px;border-radius:24px}.hero svg{position:absolute;width:53%;right:0;top:0;height:100%}.hero div{position:relative}b{font-size:12px;color:#6842df;letter-spacing:2px}h1{font-size:36px;letter-spacing:-1px;margin:8px 0 0}h2{font-size:19px;margin:0}section,dialog{background:white;padding:26px;border:1px solid #e7e6ef;border-radius:20px;box-shadow:0 4px 14px #24164404}article{display:grid;grid-template-columns:1.85fr 1fr;gap:22px;margin:24px 0}#zone{display:block;text-align:center;background:#faf9ff;border:2px dashed #d4c9fa;border-radius:16px;margin:21px 0;padding:30px 10px;cursor:pointer}#zone:hover{background:#f2eeff}#zone svg{display:block;margin:0 auto 12px}em{color:#7249ef;font-style:normal}#run,textarea,dialog input,canvas,audio{width:100%}#run{padding:14px}#history{max-height:330px;overflow:auto}#history button{width:100%;text-align:left;margin-top:12px;overflow-wrap:anywhere}.empty{text-align:center;padding:68px 0}.empty svg{display:block;margin:auto auto 15px}dialog{width:min(430px,94%)}dialog::backdrop{background:#15103266}dialog input{margin:8px 0 18px}textarea{margin:8px 0 16px;resize:vertical;background:#fafafe}.row{flex-wrap:wrap}#name,#title{overflow-wrap:anywhere}#tabs{margin:20px 0}canvas{height:90px}#msg{color:#7746cf}#stats{display:flex;gap:25px;margin:18px 0;color:#633fc7}#summary{margin:15px 0}svg{vertical-align:middle}nav button{font-size:14px}#out{scroll-margin:16px}@media(max-width:760px){article{grid-template-columns:1fr}.hero svg{opacity:.22}.hero,section{padding:20px}h1{font-size:27px}nav small{display:none}nav{gap:6px}strong{font-size:21px}#out{grid-row:auto}}
+*{box-sizing:border-box}body{margin:0;background:#f6f6fb;color:#211f35;font:15px/1.6 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e6e5ef}nav,main{width:min(1120px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px}nav{height:76px}strong{font-size:24px;letter-spacing:-1px}small,p{color:#716e85}p{margin:6px 0}button,input,textarea,select{font:inherit;border:1px solid #e4e2ef;border-radius:11px;background:white;color:inherit;padding:10px 15px}button{cursor:pointer;font-weight:550}button:hover{border-color:#7955ed;color:#7043ed}button:disabled{opacity:.55;cursor:not-allowed}.push{margin-left:auto}.primary,.active{background:#6a45ed;color:white;border-color:transparent}.primary:hover,.active:hover{background:#5631d3;color:white}main{padding:34px 0 60px}.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#edeaff,#e9e4ff 55%,#ded7ff);padding:36px;border-radius:24px}.hero svg{position:absolute;width:53%;right:0;top:0;height:100%}.hero div{position:relative}b{font-size:12px;color:#6842df;letter-spacing:2px}h1{font-size:36px;letter-spacing:-1px;margin:8px 0 0}h2{font-size:19px;margin:0}section,dialog{background:white;padding:26px;border:1px solid #e7e6ef;border-radius:20px;box-shadow:0 4px 14px #24164404}article{display:grid;grid-template-columns:1.85fr 1fr;gap:22px;margin:24px 0}#zone{display:block;text-align:center;background:#faf9ff;border:2px dashed #d4c9fa;border-radius:16px;margin:21px 0;padding:30px 10px;cursor:pointer}#zone:hover{background:#f2eeff}#zone svg{display:block;margin:0 auto 12px}em{color:#7249ef;font-style:normal}#run,textarea,dialog input,canvas,audio{width:100%}#run{padding:14px}#history{max-height:330px;overflow:auto}#history button{width:100%;text-align:left;margin-top:12px;overflow-wrap:anywhere}.empty{text-align:center;padding:68px 0}.empty svg{display:block;margin:auto auto 15px}dialog{width:min(430px,94%)}dialog::backdrop{background:#15103266}dialog input{margin:8px 0 18px}textarea{margin:8px 0 16px;resize:vertical;background:#fafafe}.row{flex-wrap:wrap}#name,#title{overflow-wrap:anywhere}#tabs{margin:20px 0}canvas{height:90px}#msg{color:#7746cf}#stats{display:flex;gap:25px;margin:18px 0;color:#633fc7}#summary{margin:15px 0}svg{vertical-align:middle}nav button{font-size:14px}#out{scroll-margin:16px}@media(max-width:760px){article{grid-template-columns:1fr}.hero svg{opacity:.22}.hero,section{padding:20px}h1{font-size:27px}nav small{display:none}nav{gap:6px}strong{font-size:21px}#out{grid-row:auto}}
 </style>
 <header><nav><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#7048ef"/><path d="M8 18v5m6-11v16m6-21v26m6-20v14m6-10v6" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg><strong>Sonara</strong><small>　/　音樂工作室</small><button class="push" onclick="settings.showModal()">⚙　API 設定</button></nav></header>
 <main><div class="hero"><svg id="art" viewBox="0 0 600 200" preserveAspectRatio="none"></svg><div><b>✦　SUNO PROMPT STUDIO</b><h1>從音樂，找到創作靈感</h1><p>分析參考歌曲，匯出 5 種創作指令，交給 ChatGPT 或 Gemini 製作 Suno 提示詞。</p></div></div>
-<article><section><div class="row"><h2>從這台電腦選取音樂</h2><small class="push" id="mode">基本分析</small></div>
-<label id="zone"><input hidden type="file" id="file"><svg width="56" height="56" viewBox="0 0 56 56"><rect width="56" height="56" rx="18" fill="#ece6ff"/><path d="M28 34V15m-8 8 8-8 8 8M15 32v6q0 3 3 3h20q3 0 3-3v-6" fill="none" stroke="#7148ed" stroke-width="2.5" stroke-linecap="round"/></svg><span id="name">拖曳音檔到這裡，或 <em>瀏覽電腦檔案</em></span><p><small>MP3、WAV、FLAC　·　本機上限 100 MB，Gemini 上限 14 MB</small></p></label>
-<audio hidden controls id="player"></audio><p id="msg" role="status"></p><button id="run" class="primary">✦　開始分析</button></section>
+<article><section><div class="row"><h2>從這台電腦選取音樂 <small>v2.2</small></h2><small class="push" id="mode">基本分析</small></div>
+<input hidden type="file" id="file"><button type="button" id="zone" style="width:100%"><svg width="56" height="56" viewBox="0 0 56 56"><rect width="56" height="56" rx="18" fill="#ece6ff"/><path d="M28 34V15m-8 8 8-8 8 8M15 32v6q0 3 3 3h20q3 0 3-3v-6" fill="none" stroke="#7148ed" stroke-width="2.5" stroke-linecap="round"/></svg><span id="name">拖曳音檔到這裡，或 <em>瀏覽電腦檔案</em></span><p><small>MP3、WAV、FLAC　·　本機上限 100 MB，Gemini 上限 14 MB</small></p></button>
+<audio hidden controls id="player"></audio><p id="msg" role="status"></p><button type="button" disabled id="run" class="primary">✦　開始分析</button></section>
 <section id="side"><div class="row"><h2>歷史紀錄</h2><small id="count" class="push"></small></div><div id="history"></div></section></article>
 <section id="out" hidden><div class="row"><h2 id="title"></h2><button class="push" onclick="download('txt')">報告 TXT ↓</button><button onclick="download('json')">資料 JSON ↓</button><button id="del">刪除</button></div><canvas width="1200" height="140" id="wave"></canvas><div id="stats"></div><div id="brief"></div><details><summary>原曲風格提示詞與分析報告</summary><div id="editor"></div></details></section>
-<dialog id="settings"><h2>Gemini API 設定</h2><p>金鑰僅在本頁生效。填入後開始分析會直接從瀏覽器將音檔傳給 Google，可能產生費用。留空仍可用音訊特徵製作創作指令。</p><label>API Key<input id="key" type="password" autocomplete="off"></label><label>模型 ID<input id="model" list="models" value="gemini-2.5-flash"></label><datalist id="models"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option></datalist><button class="primary" id="done">完成</button></dialog></main>
+<dialog id="settings"><h2>Gemini API 設定</h2><p>填入後開始分析會直接從瀏覽器將音檔傳給 Google，可能產生費用。留空仍可用音訊特徵製作創作指令。</p><label>API Key<input id="key" type="password" autocomplete="off"></label><label class="row"><input style="width:auto;margin:0;accent-color:#6945ed" id="remember" type="checkbox" autocomplete="off">記住我的API Key</label>
+<p><small>勾選並按「完成」後，金鑰會以明文保存在此瀏覽器，同網域程式可讀取。僅限私人裝置使用。取消勾選立即刪除已存金鑰，本頁仍可使用。</small></p>
+<p id="notice" role="status"></p><label>模型 ID<input id="model" list="models" value="gemini-2.5-flash"></label><datalist id="models"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option></datalist><button class="primary" id="done">完成</button></dialog></main>
 <style>
 .hero p{max-width:50%}#brief{border-top:1px solid #eee;padding:22px 0}#brief label{display:grid;gap:6px;font-size:14px;color:#615b76;flex:1;min-width:150px}#brief select,#brief input{width:100%;min-width:0;color:#211f35}#brief .row{margin:16px 0}#brief textarea{font:15px/1.8 system-ui}summary{cursor:pointer;color:#6842df}#warning{color:#9e4e17}@media(max-width:760px){.hero p{max-width:100%}}
 </style><script>
@@ -198,24 +200,83 @@ function list(){
  }
 }
 function save(){if(db)songs().put(item).onsuccess=list}
-$('done').onclick=()=>{$('settings').close()}
-$('settings').onclose=()=>{$('mode').textContent=$('key').value.trim()?'Gemini · '+$('model').value:'基本分析'}
-function select(f){
- if(!f)return
- if(!/\.(mp3|flac|wav)$/i.test(f.name)||f.size>100e6)return alert('請選擇 100 MB 以內的 MP3、FLAC 或 WAV')
- track=f;URL.revokeObjectURL($('player').src);$('player').src=URL.createObjectURL(f);$('player').hidden=false;$('name').textContent=f.name+' · 點此更換';$('out').hidden=true;$('msg').textContent=''
+const storageName='sonara.gemini.'+new URL('.',location.href).pathname
+const remember=$('remember'), input=$('key')
+function updateMode(){
+ $('mode').textContent=input.value.trim()?'Gemini · '+$('model').value:'基本分析'
 }
-$('file').onchange=e=>{select(e.target.files[0]);e.target.value=""}
-$('zone').ondragover=e=>e.preventDefault()
-$('zone').ondrop=e=>{e.preventDefault();select(e.dataTransfer.files[0])}
-$('run').onclick=async()=>{
- if(!track)return $('file').click()
+try{
+ input.value=localStorage.getItem(storageName)||''
+ remember.checked=!!input.value
+}catch{
+ remember.disabled=true
+ $('notice').textContent='瀏覽器禁止儲存，金鑰僅供本頁使用。'
+}
+updateMode()
+function forget(){
+ try{
+   localStorage.removeItem(storageName)
+   $('notice').textContent='已清除儲存的金鑰。'
+ }catch{
+   $('notice').textContent='無法刪除，請在瀏覽器清除此網站的資料。'
+ }
+}
+remember.onchange=()=>{
+ if(!remember.checked)forget()
+ else $('notice').textContent=''
+}
+$('done').onclick=()=>{
+ if(remember.checked){
+   if(input.value.trim()){
+     try{localStorage.setItem(storageName,input.value.trim())}
+     catch{ $('notice').textContent='無法儲存，請取消勾選後使用。';return }
+     $('notice').textContent=''
+   }else{remember.checked=false;forget()}
+ }
+ $('settings').close()
+}
+$('settings').onclose=updateMode
+const picker=$('file'), zone=$('zone'), run=$('run'), player=$('player')
+function chooseAudio(f){
+ if(!f || picker.disabled)return
+ if(track===f)return
+ if(player.src)URL.revokeObjectURL(player.src)
+ player.removeAttribute('src')
+ player.hidden=true
+ track=null
+ run.disabled=true
+ $('out').hidden=true
+ $('name').textContent='瀏覽電腦檔案'
+ if(!/\.(mp3|flac|wav)$/i.test(f.name)||!f.size||f.size>100e6){
+   picker.value=''
+   $('msg').textContent='無法使用 '+f.name+'，請選擇非空且不超過 100 MB 的 MP3、FLAC 或 WAV。'
+   return
+ }
+ track=f
+ run.disabled=false
+ $('name').textContent=f.name+' · '+(f.size/1e6).toFixed(2)+' MB · 點此更換'
+ $('msg').textContent='已選取音檔，請按「開始分析」。'
+ player.src=URL.createObjectURL(f)
+ player.hidden=false
+}
+zone.onclick=()=>picker.click()
+picker.oninput=picker.onchange=()=>chooseAudio(picker.files[0])
+zone.ondragover=e=>e.preventDefault()
+zone.ondrop=e=>{
+ e.preventDefault()
+ if(picker.disabled)return
+ picker.value=''
+ chooseAudio(e.dataTransfer.files[0])
+}
+run.onclick=async()=>{
+ if(!track||run.disabled)return
+ picker.disabled=zone.disabled=true
  const f=track,key=$('key').value.trim(),model=$('model').value.trim()
  $('run').disabled=true;$('msg').textContent=key?'正在分析音訊並生成提示詞…':'正在計算音訊特徵…'
  try{
  const data=await localAnalyze(f,key,model)
  item={id:Date.now(),name:f.name,model:key?model:null,...data};variant=0;save();show();$('msg').textContent=''
- }catch(e){$('msg').textContent=e.message}finally{$('run').disabled=false}
+ }catch(e){$('msg').textContent=e.message}finally{picker.disabled=zone.disabled=false;run.disabled=!track}
 }
 $('del').onclick=()=>{if(confirm('刪除此紀錄？')){if(db)songs().delete(item.id).onsuccess=list;$('out').hidden=true}}
 function show(){
