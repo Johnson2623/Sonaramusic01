@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v2.5</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v3.0</title>
 <style>
 :root{--bg:#0b101b;--panel:#141e2d;--panel2:#101827;--border:#2b394d;--fg:#f1f5fb;--muted:#9eafc5;--accent:#6ee7cf;--accent2:#95baff;--warn:#ffd18b;--danger:#ff9e9e;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);background:var(--bg);color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#18304c 0,transparent 45%),var(--bg);line-height:1.55}button,input,select,textarea{font:inherit}button,a.button{border:1px solid var(--border);border-radius:10px;background:#1d2c42;color:var(--fg);padding:9px 14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}button:hover,a.button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:#0c2425;border-color:transparent}button.ghost{background:transparent}button.small{padding:6px 10px;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{max-width:1440px;margin:auto;padding:28px 25px 12px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#6ee7cf,#7d9dfe);color:#0e202c;display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 6px 30px #6ee7cf22}h1{font-size:clamp(21px,2.5vw,31px);letter-spacing:-.7px;margin:0;font-weight:800}header p{margin:2px 0 0;color:var(--muted);font-size:14px}.main{max-width:1440px;margin:auto;padding:13px 25px 45px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}.left,.right{display:grid;gap:16px;min-width:0}.card{background:linear-gradient(145deg,#172335,#111b2a);border:1px solid var(--border);border-radius:16px;padding:19px;min-width:0;box-shadow:0 14px 30px #02060d40}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:20px;margin:0;letter-spacing:-.3px}h3{font-size:15px;margin:0 0 9px;color:#dce8fa}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}.tag{font-size:12px;border:1px solid #335a5c;border-radius:99px;padding:4px 9px;color:var(--accent);white-space:nowrap}.drop{position:relative;border:1px dashed #4d7595;background:linear-gradient(130deg,#162f3c,#19253c);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:.15s}.drop.drag,.drop:hover{border-color:var(--accent);background:#203c45}.drop input{position:absolute;width:1px;left:0;opacity:0}.drop strong{display:block;font-size:18px;color:#e6fff8}.drop span{display:block;color:var(--muted);font-size:13px;margin:3px 0 10px}.uploadIcon{font-size:30px;color:var(--accent);line-height:1.2;margin-bottom:8px}.fileinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 7px}.fileinfo strong{overflow-wrap:anywhere;font-size:14px}.fileinfo span{color:var(--muted);font-size:12px}audio{width:100%;height:38px;margin:7px 0}canvas{display:block;width:100%;height:95px;border-radius:9px;background:#0c1524;margin-top:6px}.status{margin-top:10px;padding:10px 12px;background:#0d1725;border-radius:9px;border:1px solid #26384a;font-size:13px;color:#bdcbe0;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{color:var(--danger);border-color:#6b3d48}.status.ok{color:var(--accent)}.progress{height:5px;background:#26364b;border-radius:8px;overflow:hidden;margin-top:8px}.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#6ee7cf,#92b5ff);transition:width .2s}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stat{padding:11px 8px;border:1px solid #29394e;background:#0f1929;border-radius:11px;min-width:0}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font-size:clamp(17px,2vw,23px);color:#e3fff9;line-height:1.35;overflow-wrap:anywhere}.stat em{font-style:normal;font-size:10px;color:var(--muted);display:block;margin-top:3px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{min-width:0;margin-bottom:9px}.field label,.label{display:block;font-size:12px;color:#b1c2d9;font-weight:650;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;min-width:0;padding:9px 10px;background:#0d1726;border:1px solid #30435b;border-radius:8px;color:#f3f6fb;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}textarea{resize:vertical;line-height:1.55}.source{font-size:10px;color:var(--muted);font-weight:400;margin-left:6px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row.space{justify-content:space-between}.hint{font-size:12px;color:var(--muted);margin:7px 0}.caution{font-size:12px;color:var(--warn);margin:9px 0;line-height:1.5}.modes{display:flex;gap:6px;margin-bottom:14px}.modes button{flex:1;min-width:0;padding:10px 5px;font-size:13px}.modes button[aria-pressed=true]{background:#245448;border-color:#6ee7cf;color:#adffed}.output{border:1px solid #30415a;border-radius:11px;background:#0c1523;overflow:hidden;margin:12px 0}.output-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#182539;border-bottom:1px solid #29394f}.output-head strong{font-size:13px}.count{font-size:11px;color:var(--muted)}.output textarea{width:100%;background:transparent;color:#e0ebfa;border:0;display:block;padding:12px 13px;min-height:110px;font-size:14px;outline:none}.output textarea.compact{min-height:75px}.output textarea:focus{outline:1px solid var(--accent);outline-offset:-1px}.chiprow{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.chiprow button{font-size:12px;padding:6px 10px;border-radius:999px}.divider{border-top:1px solid var(--border);margin:14px 0}details{border:1px solid #2d3d52;border-radius:10px;background:#111c2b;padding:11px 12px;margin-top:10px}summary{cursor:pointer;font-size:14px;font-weight:650;color:#dbe8ff}details[open] summary{margin-bottom:12px}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}input[type=range]{width:100%;accent-color:var(--accent)}.check{font-size:13px;display:flex;gap:8px;align-items:flex-start;color:#c5d4e8}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:#264b43;color:#eafffa;padding:10px 19px;border:1px solid #65b7a3;border-radius:12px;box-shadow:0 8px 28px #0008;display:none;max-width:90vw;text-align:center}.hidden,[hidden]{display:none!important}.badge{font-size:11px;color:#b6d6ff;border:1px solid #466687;border-radius:7px;padding:4px 8px}.footer{text-align:center;font-size:12px;color:var(--muted);margin:0 16px 24px}.footer a,.link{color:var(--accent2)}.mobile-only{display:none}.manualnote{border-left:3px solid #6ee7cf;padding-left:10px}.empty{font-size:13px;color:var(--muted)}@media(min-width:1100px){.right{position:sticky;top:14px}}@media(max-width:920px){.main{grid-template-columns:1fr;padding:12px 15px 28px}.right{position:static}.mobile-only{display:inline-flex}header{padding:20px 15px 8px;align-items:flex-start}header .header-actions{display:none}.card{padding:15px}.stats{gap:6px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.grid2{grid-template-columns:1fr}.stat{padding:9px 6px}.logo{width:42px;height:42px}.brand{gap:9px}.modes button{font-size:12px}.output-head{padding:8px}.main{padding:10px}.card{padding:13px}.stats strong{font-size:17px}.stats em{font-size:9px}}
 /* v2: additive interface, existing layout retained */
@@ -52,6 +52,43 @@
 #sourceCard,#profileCard,#v25DirectionAnchor,#rsAdvanced,#creativeCard,#rsGenerate,#v22Output{scroll-margin-top:16px}
 @media(max-width:1100px){.v25-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.v25-nav-shell{padding:8px 10px 0}.v25-nav{padding:10px}.v25-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.v25-step{min-height:64px;padding:8px 6px}.v25-step[data-current="true"]{padding:7px 5px}.v25-step-title{font-size:13px}.v25-nav-title{font-size:14px}.v25-progress{font-size:10px;max-width:40%}.v25-actions{gap:6px}}
+/* v2.5.1: scope documentation styling to the help panel */
+#help .v251-help{font-size:14px;line-height:1.75;color:var(--fg);overflow-wrap:anywhere;margin-top:14px}
+#help .v251-help h3{font-size:15px;margin:0 0 8px;color:var(--accent)}
+#help .v251-help p{margin:7px 0 11px}
+#help .v251-help ul,#help .v251-help ol{padding-left:1.5rem;margin:5px 0 12px}
+#help .v251-help li{margin:5px 0}
+#help .v251-help .v251-intro{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px}
+#help .v251-help details{margin:10px 0;border:1px solid var(--border);border-radius:9px;padding:9px 11px;background:var(--panel2)}
+#help .v251-help details summary{font-weight:650;color:var(--accent2);line-height:1.5;cursor:pointer}
+#help .v251-help details[open] summary{margin-bottom:9px}
+#help .v251-help .v251-steps{padding-left:1.5rem}
+#help .v251-help .v251-steps li{margin:9px 0}
+#help .v251-help .v251-field{color:var(--accent2);font-weight:650}
+#help .v251-help .v251-caution{border-left:3px solid var(--warn);padding:4px 10px;color:var(--warn)}
+@media(max-width:600px){#help .v251-help{font-size:13px}#help .v251-help details{padding:8px 9px}#help .v251-help .v251-intro{padding:10px}}
+/* v3.0 local analysis center, confined to reference audio area */
+.v30-panel{padding:13px;border:1px solid #31566a;border-radius:12px;margin:14px 0;background:var(--panel2);min-width:0}
+.v30-panel h3{font-size:15px;margin:0;color:var(--accent)}
+.v30-panel h4{font-size:13px;color:var(--accent2);margin:13px 0 6px}
+.v30-panel label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}
+.v30-panel details{margin:12px 0 0;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:10px}
+.v30-panel summary{cursor:pointer;color:var(--accent2);font-weight:650;font-size:14px}
+.v30-actions{flex-wrap:wrap;gap:6px}.v30-actions button{white-space:normal;min-height:34px}
+.v30-scroll{overflow-x:auto;max-width:100%;margin:10px 0}
+.v30-table{width:100%;border-collapse:collapse;font-size:12px;min-width:390px}
+.v30-table th,.v30-table td{padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.v30-table th{background:var(--panel2);color:var(--muted)}
+.v30-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.v30-metric{background:var(--panel2);border:1px solid var(--border);padding:9px;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.v30-metric strong{display:block;font-size:13px;color:var(--accent);margin-bottom:4px}.v30-metric span{display:block;font-size:12px;color:var(--fg);line-height:1.5}
+.v30-metric small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.v30-bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:end}
+.v30-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;height:85px;gap:2px;font-size:10px;color:var(--muted)}
+.v30-bar i{display:block;width:80%;min-height:2px;background:linear-gradient(#6ee7cf,#2b6c73);border-radius:3px 3px 0 0}
+.v30-pass{color:var(--accent)}.v30-partial{color:var(--warn)}.v30-fail{color:var(--danger)}
+@media(max-width:600px){.v30-panel{padding:9px}.v30-panel details{padding:8px}.v30-metrics{gap:6px}.v30-metric{padding:7px}.v30-table{min-width:340px}.v30-bar{font-size:9px}}
+
 </style></head>
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>AI SUNO 音樂分析與再創作工作室</h1><p>參考分析 → 統一音樂設計 → Suno 指令</p></div></div><div class="header-actions row"><button class="ghost" id="helpTop">使用說明</button><a class="button" href="https://suno.com/create" target="_blank" rel="noopener">開啟 SUNO ↗</a></div></header>
@@ -76,6 +113,37 @@
 <div class="row space" style="margin-top:10px"><button class="small ghost" id="demo">試用原創示範音檔</button><button class="small" id="aiShortcut">AI 深度分析 ↓</button><button class="small primary" id="rsStartAnalysis">✦ 開始分析</button><button class="small ghost" id="clear" disabled>清除音檔</button></div>
 <div id="filePanel" hidden><div class="fileinfo"><strong id="fileName">未選擇</strong><span id="fileSize"></span></div><audio id="player" controls preload="metadata"></audio><canvas id="wave" aria-label="音樂波形"></canvas></div>
 <div class="progress" id="progress" hidden><div id="bar"></div></div><div class="status" id="localStatus" role="status" aria-live="polite">選擇音檔後，自動估算節奏、音高分布、音色與動態。音檔預設不會離開你的裝置。</div>
+<div class="v30-panel" id="v30Center">
+  <div class="sectionhead"><h3>十二大本機音樂分析引擎</h3><span class="tag">免 API Key</span></div>
+  <label for="v30Depth">本機分析深度</label>
+  <select id="v30Depth"><option value="fast">快速｜中央最多 75 秒＋全曲能量</option><option value="pro" selected>專業（建議）｜全曲多段分析</option><option value="deep">深度｜高解析頻譜與較多時間窗</option></select>
+  <p class="hint" id="v30DepthNote">選擇後，下次上傳或按「✦ 開始分析」生效。長音檔使用分散取樣並顯示覆蓋範圍。</p>
+  <details id="v30Calibration" open>
+    <summary>原創示範音檔與智慧校準</summary>
+    <label for="v30DemoChoice">選擇原創測試音檔</label><select id="v30DemoChoice"></select>
+    <p class="hint" id="v30DemoInfo"></p>
+    <p class="hint">上方「試用原創示範音檔」載入所選示範音檔作為參考；下方校準只測量、不取代目前參考或新作、不呼叫 AI、不根據檔名讀取答案。</p>
+    <div class="row v30-actions"><button type="button" class="small" id="v30Single">測試選取音檔</button><button type="button" class="small primary" id="v30Batch">全部 15 首批次驗收</button><button type="button" class="small ghost" id="v30Cancel" disabled>停止校準</button></div>
+    <p class="status" id="v30CalStatus" role="status" aria-live="polite">尚未執行校準。</p>
+    <div class="v30-scroll" id="v30CalResults" hidden><table class="v30-table"><thead><tr><th>案例</th><th>已知設計</th><th>實際估算</th><th>判定</th></tr></thead><tbody id="v30CalRows"></tbody></table></div>
+    <button type="button" id="v30CalExport" class="small ghost" disabled>下載校準報告 JSON</button>
+  </details>
+  <details id="v30AnalysisDetails" open>
+    <summary>本機分析報告與 Suno 應用</summary>
+    <p class="hint" id="v30Coverage">尚無目前音檔分析報告。可上傳音檔或試用示範。</p>
+    <div class="v30-report" id="v30Results" hidden>
+      <div id="v30MetricGrid" class="v30-metrics"></div>
+      <h4>八段相對能量（全曲）</h4><div id="v30RmsBars" class="v30-bars" aria-label="八段相對 RMS"></div>
+      <h4>各段速度、調性及能量候選</h4>
+      <div class="v30-scroll"><table class="v30-table"><thead><tr><th>時間</th><th>BPM 候選</th><th>調性候選</th><th>相對變化</th></tr></thead><tbody id="v30Timeline"></tbody></table></div>
+      <p class="hint" id="v30Structure"></p>
+      <p id="v30Suno" class="hint"></p>
+      <div class="row v30-actions"><button class="small" type="button" id="v30ApplyMeter" disabled>將拍號／律動候選填入參考修正區</button><button class="small ghost" type="button" id="v30ReportExport">下載本機分析 JSON</button></div>
+      <p class="hint">參考修正仍須按「確認並更新參考資料」才套用。原曲和弦、段落、情緒、聲音類型或歌詞不可由候選推定為已確認事實。</p>
+    </div>
+  </details>
+</div>
+
 <div class="stats"><div class="stat"><small>節奏 BPM</small><strong id="statBpm">—</strong><em id="statBpmNote">尚未分析</em></div><div class="stat"><small>調性</small><strong id="statKey">—</strong><em id="statKeyNote">估算</em></div><div class="stat"><small>音色</small><strong id="statTone">—</strong><em id="statToneNote">頻譜重心</em></div><div class="stat"><small>動態</small><strong id="statEnergy">—</strong><em id="statEnergyNote">音量變化</em></div></div>
 <details id="aiSettings"><summary>AI 深度聽音與歌詞風格辨識（Gemini）</summary>
 <p class="sub">適合歌曲、人聲、混合曲風、樂器及編曲判斷。使用自己的 Google AI Studio API Key；本機分析仍可單獨使用。</p>
@@ -151,7 +219,109 @@
   <div class="row"><button class="primary" id="rsGenerate">✦ 產生／更新全部 Suno 指令</button><button class="ghost" id="rsJump">查看再創作輸出 ↓</button></div>
   <p class="status" id="rsStatus" role="status" aria-live="polite">請選擇方向與成品類型。</p>
 </section>
-<details class="card" id="help"><summary>使用說明與分析限制</summary><ol class="hint"><li>上傳音檔，等待本機估算完成。若有錯誤可清除後重新上傳。</li><li>要判斷曲風、歌聲、樂器與歌詞風格，可展開 AI 深度分析，輸入 API Key 並同意音訊傳送。</li><li>先確認參考音樂分析資料，再至統一音樂參數中心選創作方向及成品類型，維持或重新設計參數，按唯一生成鍵。</li><li>進入 SUNO Custom：Styles 貼上音樂曲風指令；Lyrics 貼上你創作或 AI 生成的完整原創歌詞（不是歌詞創作指令）；純音樂請開啟 Instrumental。也可在 Simple 貼上整合指令。</li><li>本機分析為訊號處理估算，不是辨識歌手、曲風、拍號、樂器或歌詞的 AI 模型。調性、BPM 可能誤判；AI 也可能聽錯。請以聆聽及修改為準。</li><li>若 MP3 未含 ID3 USLT 歌詞標籤，離線無法把演唱轉成文字。可手動貼上參考歌詞分析，或使用 Gemini。AI 音樂分析以風格摘要為主，不轉錄整首歌曲。</li><li>本系統只產生提示詞與可選的原創歌詞，不會替你登入 SUNO 或保證 SUNO 精確採納所有參數。</li></ol><p class="hint">官方說明：<a href="https://help.suno.com/en/articles/2415873" target="_blank" rel="noopener" class="link">SUNO Custom</a> · <a href="https://ai.google.dev/gemini-api/docs/audio" target="_blank" rel="noopener" class="link">Gemini 音訊理解</a></p></details>
+<details class="card" id="help">
+<summary>使用說明與分析限制</summary>
+<div class="v251-help">
+<p class="hint">適用 v3.0｜十二大本機音樂分析引擎、智慧校準及六步驟創作導航</p>
+<div class="v251-intro">
+<h3>先選擇適合的使用方式</h3>
+<ul>
+<li><strong>有參考音檔、沒有 API Key：</strong>使用本機分析取得速度、調性候選、時長及相對能量，再手動設計新作品。</li>
+<li><strong>有參考音檔、有 Gemini API Key：</strong>在本機分析外，選用 AI 深度聽音估算曲風、樂器、人聲及歌詞風格，讓設計更有依據。</li>
+<li><strong>沒有參考音檔：</strong>點選「略過音檔，直接創作」，手動設定或採用創作方向建議；也可自行輸入已知參考資料。不需要 API Key 即可取得 Suno 指令。</li>
+</ul>
+<p class="hint">本工作室負責分析、原創設計、歌詞／提示詞與欄位整理；實際音樂由使用者到 Suno 生成。</p>
+</div>
+<h3 style="margin-top:16px">v3.0 本機分析與校準</h3>
+<ul><li>快速模式：中段最多 75 秒頻譜分析；專業模式：最多 360 秒頻譜覆蓋；深度模式：最多 600 秒，長檔分散取樣。全曲另做相對能量和聲道量測，報告列出實際取樣範圍。</li><li>選擇 15 種原創測試音檔後，按「試用原創示範音檔」會讓示範成為新參考；單首或批次校準則只分析原創樣本，與預先設定的數值比對，不會取代參考及新作品，也不會呼叫 Gemini。校準可取消及匯出 JSON。</li><li>分析報告分開顯示 12 項指標；拍號與律動、和弦及結構均為不確定候選，需人工核對；不能辨識歌詞、歌手、實際配器或曲風。BPM 候選搜尋 20–350，半拍及倍拍是待核對假設。分數不是機率或通用準確率。</li><li>可以把拍號候選填入參考修正區後確認；BPM、調性、音色及能量沿用原統一設計功能。匯入分析 JSON 專案中的報告快照只供查看；若要重新量測請上傳原始音檔。</li></ul>
+<h3 style="margin-top:16px">六步驟智慧創作導航</h3>
+<ol class="v251-steps">
+<li><strong>音樂分析：</strong>上傳音檔後自動執行本機估算；「✦ 開始分析」可重新分析目前音檔。需要更細緻的風格資訊才使用 Gemini。</li>
+<li><strong>確認參考資料：</strong>查看分析來源、已知參數與未知項目。若修改原曲資料，請點「確認並更新參考資料」才正式套用；「恢復分析結果」可還原分析值。</li>
+<li><strong>選擇創作方向：</strong>從 12 種方向選一種，再確認成品類型（含歌詞歌曲／純音樂）及主唱限制。想讓音樂保留原曲氣質也應另寫旋律、和聲及歌詞，不是重製原作。</li>
+<li><strong>統一參數設計：</strong>在「2. 音樂參數維持與重新設計」逐項確認 15 項參數。選「重新設計」可使用 15 種對應下拉預設，亦可自行輸入；展開原曲與新作品的並列比較。</li>
+<li><strong>新作品設定：</strong>填寫作品主題、歌詞語言、使用情境、避開元素等需求，並確認進階參數建議。可不填非必要欄位。</li>
+<li><strong>產生 Suno 指令：</strong>按「✦ 產生／更新全部 Suno 指令」，取得原創方案與分欄結果。歌曲需要再補上完整原創歌詞；純音樂不需要歌詞。完成後依下方的欄位對照複製至 Suno Custom。</li>
+</ol>
+<p class="hint">點選頁首六步驟只會跳轉至對應位置，不會自動執行分析或產生。狀態反映實際進度；「指令就緒・待歌詞」表示尚未取得完整歌詞。「需重新產生」表示設定已變更，須重新生成才會同步；既有結果仍保留供核對。</p>
+<details>
+<summary>一、上傳音檔、本機分析與 Gemini 深度分析</summary>
+<ul>
+<li>可選 MP3 等音檔（WAV、M4A、OGG、FLAC 是否可解碼取決於瀏覽器）。本程式單檔上限 150 MB；檔案過大、損毀、靜音或瀏覽器記憶體不足時可能失敗。可轉換音檔格式或清除重傳。</li>
+<li>本機分析在瀏覽器進行，不必使用 API Key。BPM、調性與聲學指標為訊號估算，模式與實際取樣覆蓋顯示在分析報告；曲風、語言、樂器與歌聲不可僅靠數值確定。</li>
+<li>需要 AI 深度分析時，展開「AI 深度聽音與歌詞風格辨識（Gemini）」，填入 API Key，查詢並選擇支援音訊的可用模型；勾選音訊傳送同意後執行分析。自動深度分析也必須有金鑰、同意與可用模型。</li>
+<li>選擇完整音檔時，程式依檔案大小傳送原檔（不超過 13 MB）或轉為 16 kHz 單聲道 WAV；若轉換後仍超過 13 MB，會提示改選前段、中段或後段其中一段（最多 120 秒）。結果須以實際傳送範圍為準。</li>
+<li>「載入 107 BPM 教學範例」及 15 種內建原創校準音訊是練習與測試用資料，不是使用者音檔的辨識結果。</li>
+<li>可手動貼上參考歌詞，分析句長、重複及押韻等文字特徵。若 MP3 有 ID3 USLT 標籤，程式可讀取該標籤文字，但不保證與實際演唱相同；沒有標籤時本機不會將歌聲轉錄為文字。Gemini 以風格摘要為主，不以轉錄整首歌曲為目的。</li>
+</ul>
+</details>
+<details>
+<summary>二、如何維持參考特徵與重新設計</summary>
+<ul>
+<li>「維持」使用已知參考特徵；參考欄位未知時，由方向及設計假設補足，不代表已辨識原曲。請不要為了填滿資料而猜測原曲。</li>
+<li>「重新設計」會展開該項的 15 種選項，選取後自動填入新作品設定，也可自訂。旋律動機與和聲設計始終採原創，不沿用原曲旋律。可快速「維持速度、調性、能量、時長」、「全部重新設計」或「恢復方向建議」。更換方向或批次重設之前，留意覆蓋手動設定的確認提示。</li>
+<li>含歌詞歌曲明確指定主唱、歌詞語言；純音樂應選 Instrumental ON，停用人聲及歌詞相關設定。指定主唱限制優先於創作方向；若方向與成品衝突，先調整方向或成品類型再生成。</li>
+<li>需要人工修正參考數值時，BPM 為 20–350、時長 1–3600 秒；八段相對 RMS 輸入八個 −120 至 0 dB 的數值（最高一段為 0）。不確定的值可留空。</li>
+<li>Weirdness、Style Influence、Audio Influence 是供 Suno 手動操作的建議值，不會自動設定；Audio Influence 僅在 Suno 實際使用參考音訊時才有意義。</li>
+</ul>
+</details>
+<details>
+<summary>三、用 Gemini 或 ChatGPT 製作完整歌曲（JSON 自動分欄）</summary>
+<p>先執行第六步產生全部指令。想取得較完整的原創歌名、Style、Exclude、歌詞及設計說明，可採以下方式：</p>
+<ul>
+<li><strong>方式 A｜Gemini：</strong>在「音樂創作結果｜直接貼入 Suno」使用「Gemini 完整創作・自動分欄」，同意文字請求並等待完成；程式會驗證及整理結果。這個創作請求送出文字參數，不需要再次送出原音檔。</li>
+<li><strong>方式 B｜ChatGPT 或其他 AI：</strong>複製「完整 AI 創作指令」，貼到 AI 對話中。取得回覆後，複製完整 JSON，回到本程式點「貼上 AI 結果・自動分欄」，或手動放入貼上區後點「立即分欄」。不需在本程式設定 API Key。</li>
+<li>完整 JSON 必須包含五個文字欄位：<code>title</code>（歌名）、<code>style</code>（音樂風格）、<code>exclude</code>（排除元素）、<code>lyrics</code>（歌詞）、<code>plan</code>（創作說明）。有歌詞歌曲須包含主歌、副歌等段落；純音樂的 lyrics 必須為空字串，Style 須明示 instrumental 和 no vocals。</li>
+<li>依本工作室規格，Style 最多 800 字元、Lyrics 少於 3000 字元；須符合已設定的 BPM、調性與主唱等要求。若分欄驗證失敗，請依提示要求 AI 修正 JSON，勿直接覆蓋正確方案；若設計已變更，請先更新指令再請 AI 創作。</li>
+<li>分欄後，可直接編修個別輸出、試讀歌詞並確認人聲限制。不要把整串 JSON 貼入 Suno；它是此工作室和 AI 交換資料的格式。</li>
+</ul>
+</details>
+<details>
+<summary>四、Suno Custom 欄位對照與實際生成</summary>
+<p>點頁首「開啟 SUNO」，登入後進入創作頁，選 Custom；依下列用途逐欄複製。實際介面名稱及可用進階選項以你的 Suno 版本為準。</p>
+<ul>
+<li><span class="v251-field">Song Title / Title：</span>複製「歌名」。</li>
+<li><span class="v251-field">Styles / Style of Music：</span>複製音樂風格英文指令，包含曲風、速度、配器、人聲及製作質感，並非整串 JSON。</li>
+<li><span class="v251-field">Exclude Styles：</span>複製應避免的曲風、唱法或配器（若無需求可留空）；若該選項未顯示，可查看進階設定。</li>
+<li><span class="v251-field">Lyrics：</span>含歌詞歌曲關閉 Instrumental，貼上完整可唱歌詞，包含 [Verse]、[Chorus] 等段落標籤；不是「完整 AI 創作指令」或 Lyrics Prompt。純音樂開啟 Instrumental，Lyrics 留空。</li>
+<li><span class="v251-field">進階設定：</span>可依本程式的建議值手動調整 Weirdness、Style Influence；有上傳音訊時才考慮 Audio Influence。</li>
+<li><span class="v251-field">Simple：</span>若使用 Simple 模式，可複製整合式描述，亦可使用專業欄位分別控制的 Custom。<strong>創作說明／plan</strong> 是提供人類檢查的設計依據，不是必填的 Suno 欄位。</li>
+</ul>
+<p>確認歌詞、人聲、純音樂開關及排除指令一致後，再在 Suno 按 Create 並試聽。生成結果若不符合預期，可調整指令後重新生成；本工作室不能保證 Suno 精準遵守每個提示。</p>
+</details>
+<details>
+<summary>五、生成後比較、最佳化與保存專案</summary>
+<ul>
+<li>將 Suno 生成的新作品下載後，上傳到「新作品比較分析」，比較參考音檔與新作的速度、調性、時長、八段相對能量等可量測資料。</li>
+<li>若需要再設計，可用「把比較結果加入 AI 最佳化指令」產生後續調整依據；不會直接替你修改音樂，也不會覆蓋原曲分析資料。</li>
+<li>下載 Suno TXT 可保存分欄指令；匯出專案 JSON 可保存設定、分析摘要、生成結果及導航狀態，以後再匯入。JSON 不保存原始音檔、參考歌詞原文及 API Key；如需重新分析，應保留原音檔自行上傳。</li>
+<li>若剪貼簿授權受限，可直接選取文字，以 Ctrl+C／Ctrl+V（Mac 為 Command+C／Command+V）或手機選取、複製、貼上代替。</li>
+</ul>
+</details>
+<details>
+<summary>六、分析限制、原創性與 API 資料安全</summary>
+<ul>
+<li><strong>速度與調性：</strong>BPM 可能出現半拍、倍拍或節奏重音造成的誤判；調性只是候選，轉調、複雜和聲及非西方音階可能不適用。實際拍號、和弦、調性變化與旋律無法由 BPM 或調性候選直接確定。</li>
+<li><strong>能量曲線：</strong>八段 RMS 為全曲等時間分段、以最大段為 0 dB 的相對音量，不是絕對響度，亦不是實際主歌／副歌切點、情緒分類或音樂品質。曲線比較是粗略數值差異，不能證明旋律相似或原創程度。</li>
+<li><strong>AI 聽辨：</strong>Gemini 可能誤判速度、語言、歌聲、曲風或樂器。分析標記須區分本機估算、AI 推估、人工設定及未知；建議用聆聽與手動確認核對，而非當作正式樂譜或作品鑑定。</li>
+<li><strong>生成限制：</strong>提示詞是創作及製作方向，不是逐音符的樂譜控制。Suno 可能改變 BPM、調性、和弦、演唱、段落順序、歌詞或長度；本程式不代替你登入、上傳、付費或生成音樂。不得把參考曲歌詞、旋律及特定歌手聲音直接重製為新作品，應使用有權處理的素材並檢查成品。</li>
+<li><strong>API Key：</strong>預設只給本次頁面使用。需要記住時，明確勾選／按下「儲存 API Key」；僅保存在目前瀏覽器的 localStorage，未加密，不跨裝置同步、不寫入作品匯出。取消記住可移除儲存值；按「清除已儲存的 API Key」也會清除當前輸入。不建議在公用或不可信的裝置儲存金鑰。</li>
+<li><strong>資料傳送：</strong>本機分析不傳送音檔給 Gemini。只有取得相應同意後才會呼叫 Gemini；音訊分析可能傳送音訊和參考歌詞，完整創作及歌詞創作則傳送相關文字資料。API 使用需要網路、有效金鑰及支援模型，可能消耗配額或產生費用。不要傳送無權分享的素材或敏感資訊。</li>
+</ul>
+</details>
+<details>
+<summary>七、常見問題與排解</summary>
+<ul>
+<li><strong>沒有 API Key 能用嗎？</strong>可以。本機分析、參數設計、提示詞、分欄、比較與匯出均可使用。完整原創歌詞可自行撰寫或交給外部 AI，再貼回本程式。</li>
+<li><strong>按下生成卻沒有完整歌詞？</strong>本機只負責設計與指令；含歌詞模式須另執行 Gemini 完整創作、外部 AI 創作或人工填入全詞。單純產生歌詞指令並非已完成歌詞。</li>
+<li><strong>修改參數後，右側仍有上一版內容？</strong>這是為了避免誤刪已創作結果。看到「需重新產生」時，先核對設定，再按產生／更新全部 Suno 指令，依提示確認是否替換。</li>
+<li><strong>Gemini 無法執行？</strong>確認網路、API Key、模型可用性、傳送同意及服務配額。音訊模型可能不支援該檔案或請求；可先使用本機分析和外部文字 AI 流程。</li>
+<li><strong>Suno 歌曲與指令不完全一致？</strong>以實際試聽為準，縮小同時變更的參數數量，再微調。可保留版本、比較新作品後進行下一次創作。</li>
+</ul>
+</details>
+<p class="hint">延伸閱讀：<a href="https://help.suno.com/en/articles/2415873" target="_blank" rel="noopener" class="link">Suno Custom 官方說明</a> · <a href="https://ai.google.dev/gemini-api/docs/audio" target="_blank" rel="noopener" class="link">Gemini 音訊理解官方說明</a></p>
+</div>
+</details>
 </div>
 <div class="right" id="outputs">
 <section class="card v22-card" id="v22Output">
@@ -314,9 +484,9 @@ async function loadFile(file){
  let ctx;$('rsStartAnalysis').disabled=true;
  try{const bytes=await file.arrayBuffer();if(token!==runId)return;let lyr=id3Lyrics(bytes);if(lyr){set('refLyrics',lyr);$('lyricsSource').textContent='已讀取 ID3 USLT 內嵌歌詞；未驗證與演唱一致。'}ctx=audioCtx();const buf=await ctx.decodeAudioData(bytes.slice(0));if(token!==runId)return;decoded=buf;drawWave(buf);$('fileSize').textContent=(file.size/1048576).toFixed(2)+' MB · '+fmtTime(buf.duration);$('aiAnalyze').disabled=false;status('localStatus','正在分析頻譜、節拍與音高分布…');let r=await analyzeBuffer(buf,token,progress);r.rms8=await rsRms8(buf,token);if(token!==runId)return;localResult=r;setStats(r);const p=emptyProfile(),sources={};if(r.silent){p.aiNotes='音檔過短或音量太低，無法估算可靠的音樂特徵。';status('localStatus',p.aiNotes,'error')}else{
  if(r.tempo?.value){p.bpm=String(r.tempo.value);sources.bpm='本機估算'}if(r.key?.value){p.musicalKey=r.key.value;sources.musicalKey='本機估算'}p.texture=r.texture;sources.texture='本機頻譜';p.mood=r.mood;sources.mood='速度建議';p.arrangement=r.energy==='大幅變化'?'wide dynamic contrasts':r.energy==='起伏明顯'?'moderate dynamic development':'relatively steady dynamics';sources.arrangement='本機動態';
- p.aiNotes='本機分析 '+fmtTime(r.start)+'–'+fmtTime(r.start+r.span)+'（'+Math.round(r.span)+' 秒，中段取樣）。'+(r.tempo?.alternate?' 節拍替代候選 '+r.tempo.alternate+' BPM。':'')+(r.key?.alternate?' 調性替代候選 '+r.key.alternate+'。':'')+' 曲風、拍號、樂器、人聲及歌詞需 AI 或人工確認。';
+ p.aiNotes=r.v30?v30Note(r):'本機分析 '+fmtTime(r.start)+'–'+fmtTime(r.start+r.span)+'（'+Math.round(r.span)+' 秒，中段取樣）。'+(r.tempo?.alternate?' 節拍替代候選 '+r.tempo.alternate+' BPM。':'')+(r.key?.alternate?' 調性替代候選 '+r.key.alternate+'。':'')+' 曲風、拍號、樂器、人聲及歌詞需 AI 或人工確認。';
  status('localStatus','本機分析完成 · '+fmtTime(r.duration)+' 音檔。請確認參考資料，再於統一設計中心生成新曲指令；曲風及歌詞可進一步分析。','ok')}
- setProfile(p,sources);remember();if(lyr)analyzeLyricsText();else generate(false);rsCaptureReference('本機分析',profile(),r,sourceMap);progress(100);if($('autoAI').checked&&$('cloudConsent').checked&&V('api'))await analyzeAI();
+ setProfile(p,sources);remember();if(lyr)analyzeLyricsText();else generate(false);rsCaptureReference('本機分析',profile(),r,sourceMap);progress(100);if(!v30DemoFiles.has(file)&&$('autoAI').checked&&$('cloudConsent').checked&&V('api'))await analyzeAI();
  }catch(e){if(token===runId){status('localStatus','無法完成本機分析：'+e.message+'。可嘗試其他瀏覽器、重新匯出 MP3，或直接使用 AI。','error');$('aiAnalyze').disabled=false;$('progress').hidden=true}}finally{if(ctx)try{await ctx.close()}catch(e){}if(token===runId)$('rsStartAnalysis').disabled=false}
 }
 function writeWav(samples,rate){let b=new ArrayBuffer(44+samples.length*2),d=new DataView(b),s=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};s(0,'RIFF');d.setUint32(4,b.byteLength-8,true);s(8,'WAVE');s(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);s(36,'data');d.setUint32(40,samples.length*2,true);for(let i=0;i<samples.length;i++)d.setInt16(44+i*2,clamp(samples[i],-1,1)*32767,true);return new Blob([b],{type:'audio/wav'})}
@@ -669,7 +839,7 @@ function rsInit(){
  document.querySelectorAll('[data-rscopy]').forEach(b=>b.onclick=()=>copy(V(b.dataset.rscopy)));for(const id of ['rsTitle','rsStyle','rsExclude','rsLyrics','rsPrompt'])$(id).oninput=()=>{rsEdited=true;rsCounts()};
  $('rsCompareFile').onchange=e=>rsCompare(e.target.files[0]);$('rsComparePrompt').onclick=rsCompareOptimize;
  $('rsStartAnalysis').onclick=async()=>{if(!decoded){toast('請先選擇音檔，本機分析會自動開始。');return}if(request||textRequest||rsJob){toast('請先停止或等待 AI 作業');return}
- const b=$('rsStartAnalysis');b.disabled=true;const token=runId;try{status('localStatus','重新分析目前音檔…');let r=await analyzeBuffer(decoded,token,progress);r.rms8=await rsRms8(decoded,token);if(token!==runId)return;localResult=r;setStats(r);let ref=rsRef?.kind==='教學範例'?emptyProfile():{...(rsRef?.profile||profile())};ref.bpm=r.tempo?.value?String(r.tempo.value):'';ref.musicalKey=r.key?.value||'';ref.texture=r.texture||'';ref.arrangement=r.energy==='大幅變化'?'wide dynamic contrasts':r.energy==='起伏明顯'?'moderate dynamic development':'relatively steady dynamics';rsCaptureReference('本機重新分析',ref,r,{...(rsRef?.sources||{}),bpm:'本機估算',musicalKey:'本機估算',texture:'本機頻譜',arrangement:'本機動態'});progress(100);status('localStatus','重新分析完成：參考資料已更新，保留目前新作設定。','ok');}catch(e){if(token===runId)status('localStatus','重新分析失敗：'+e.message,'error')}finally{b.disabled=false}};
+ const b=$('rsStartAnalysis');b.disabled=true;const token=runId;try{status('localStatus','重新分析目前音檔…');let r=await analyzeBuffer(decoded,token,progress);r.rms8=await rsRms8(decoded,token);if(token!==runId)return;localResult=r;setStats(r);let ref=rsRef?.kind==='教學範例'?emptyProfile():{...(rsRef?.profile||profile())};ref.bpm=r.tempo?.value?String(r.tempo.value):'';ref.musicalKey=r.key?.value||'';ref.texture=r.texture||'';if(!ref.mood||/速度建議|本機/.test(rsRef?.sources?.mood||''))ref.mood=r.mood||'';ref.arrangement=r.energy==='大幅變化'?'wide dynamic contrasts':r.energy==='起伏明顯'?'moderate dynamic development':'relatively steady dynamics';rsCaptureReference('本機重新分析',ref,r,{...(rsRef?.sources||{}),bpm:'本機估算',musicalKey:'本機估算',texture:'本機頻譜',mood:rsRef?.sources?.mood&&!/速度建議|本機/.test(rsRef.sources.mood)?rsRef.sources.mood:'速度建議',arrangement:'本機動態'});progress(100);status('localStatus',r.silent?'重新分析：訊號過短或過低，未取得可靠音樂參數。':'重新分析完成：參考資料已更新，保留目前新作設定。',r.silent?'error':'ok');}catch(e){if(token===runId)status('localStatus','重新分析失敗：'+e.message,'error')}finally{b.disabled=false}};
 }
 rsInit();
 /* v2.1: explicit opt-in credential persistence; never included in project/export. */
@@ -1173,5 +1343,287 @@ function v25Init(){
  v25Refresh();
 }
 v25Init();
+
+
+/* v3.0: original synthetic calibration corpus and in-browser DSP. No network or metadata-dependence. */
+const v30Modes={fast:{label:'快速',rate:11025,hop:256,budget:75,win:15},pro:{label:'專業',rate:11025,hop:256,budget:360,win:15},deep:{label:'深度',rate:22050,hop:512,budget:600,win:10}};
+const v30Demos=[
+ {name:'48 BPM 極慢板',bpm:48,key:'C major',sec:30,beats:4},
+ {name:'60 BPM 鋼琴抒情',bpm:60,key:'D major',sec:24,beats:4},
+ {name:'73 BPM 溫暖流行',bpm:73,key:'A major',sec:28,beats:4},
+ {name:'96 BPM 標準流行',bpm:96,key:'C major',sec:20,beats:4},
+ {name:'107 BPM 輕搖滾',bpm:107,key:'G major',sec:24,beats:4},
+ {name:'135 BPM 舞曲',bpm:135,key:'F major',sec:24,beats:4},
+ {name:'192 BPM 快速音樂',bpm:192,key:'D major',sec:22,beats:4},
+ {name:'大調和聲測試',bpm:90,key:'E♭ major',sec:24,beats:4},
+ {name:'小調和聲測試',bpm:90,key:'A minor',sec:24,beats:4},
+ {name:'3/4 拍圓舞曲',bpm:94,key:'G major',sec:24,beats:3,meter:'3/4'},
+ {name:'6/8 拍抒情曲',bpm:72,key:'D major',sec:28,beats:2,meter:'6/8',compound:true},
+ {name:'漸快與漸慢音樂',bpm:76,endBpm:132,key:'C major',sec:48,beats:4,variable:true},
+ {name:'大調轉小調',bpm:96,key:'C major',endKey:'E minor',sec:40,beats:4},
+ {name:'多段式完整編曲',bpm:107,key:'A major',sec:64,beats:4,dynamic:true,stereo:true},
+ {name:'弱訊號／靜音保護',bpm:null,key:null,sec:12,beats:4,silent:true}
+];
+const v30DemoFiles=new WeakSet();
+const v30Db=x=>20*Math.log10(Math.max(1e-9,x)),v30Round=(x,n=1)=>Number.isFinite(x)?+x.toFixed(n):null, v30Avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+function v30Check(token,stop){if((token!==undefined&&token!==runId)||stop?.())throw Error('分析已取消')}
+function v30SpanPlan(duration,kind){
+ const c=v30Modes[kind]||v30Modes.pro;
+ if(kind==='fast'){const span=Math.min(c.budget,duration);return [{start:(duration-span)/2,end:(duration+span)/2}]}
+ if(duration<=c.budget)return [{start:0,end:duration}];
+ const count=kind==='deep'?20:12,span=c.budget/count;
+ return Array.from({length:count},(_,i)=>{const start=(duration-span)*i/(count-1);return {start,end:start+span}});
+}
+function v30Synthesize(i){
+ const d=v30Demos[i];if(!d)throw Error('未找到測試音檔');
+ // Independent score/known values. DSP sees PCM only.
+ const rate=16000,length=Math.round(d.sec*rate),left=new Float32Array(length),right=d.stereo?new Float32Array(length):null;
+ if(d.silent){let seed=123456789;for(let j=0;j<length;j++){seed=(Math.imul(1664525,seed)+1013904223)>>>0;left[j]=((seed/4294967296)*2-1)*.00005}}else{
+  const freq=n=>440*Math.pow(2,(n-69)/12),toneKey=k=>{let [a,b]=k.split(' ');return {root:keyNames.indexOf(a),minor:b==='minor'}}, amp=d.dynamic?[.25,.48,.94,.38,.68,.94,1,.31]:null;
+  let phase=0,beatNum=0,beatStart=0,chordCache=[],keyPrev='',barPrev=-1,beatFreq=0;
+  for(let j=0;j<length;j++){
+   const t=j/rate,frac=t/d.sec,bpm=d.variable?d.bpm+(d.endBpm-d.bpm)*(1-Math.abs(2*frac-1)):d.bpm;
+   phase+=bpm/(60*rate);
+   if(phase>=1){phase-=1;beatNum++;beatStart=t}
+   const key=d.endKey&&frac>=.5?d.endKey:d.key,bar=Math.floor(beatNum/d.beats),p=beatNum%d.beats;
+   if(key!==keyPrev||bar!==barPrev){const k=toneKey(key),root=48+k.root,seq=k.minor?[0,5,7,0]:[0,5,7,0],degree=seq[bar%4],third=degree===0&&k.minor?3:4;
+    chordCache=[root+degree,root+degree+third,root+degree+7,root+degree+12].map(freq);beatFreq=freq(root+degree+12);keyPrev=key;barPrev=bar}
+   const rel=t-beatStart,accent=p===0?1:.55,env=Math.min(1,t*12,(d.sec-t)*12);
+   const harmony=chordCache.reduce((s,f,k)=>s+Math.sin(2*Math.PI*f*t)*(.047+(k===0?.025:0))+.009*Math.sin(2*Math.PI*f*2*t),0);
+   const pluck=.10*Math.sin(2*Math.PI*(chordCache[1+(beatNum%3)]||beatFreq)*t)*Math.exp(-rel*6);
+   const kick=.30*accent*Math.sin(2*Math.PI*(72*rel-42*rel*rel))*Math.exp(-rel*24);
+   const subdivision=d.compound?phase*3:phase*2,subph=(subdivision%1)*60/bpm/(d.compound?3:2);
+   const tick=.035*Math.sin(2*Math.PI*1750*subph)*Math.exp(-subph*55)*(d.compound?1:.6);
+   const gain=amp?amp[Math.min(7,Math.floor(frac*8))]:.63;
+   left[j]=(harmony+pluck+kick+tick)*gain*env;
+   if(right)right[j]=(harmony*.83+pluck*.75+kick+tick+.06*Math.sin(2*Math.PI*beatFreq*t+1.2))*gain*env;
+  }
+ }
+ return {sampleRate:rate,length,duration:d.sec,numberOfChannels:right?2:1,getChannelData:k=>k===0?left:right||left};
+}
+function v30Wav(buf){
+ if(buf.numberOfChannels===1)return writeWav(buf.getChannelData(0),buf.sampleRate);
+ const n=buf.length,bytes=n*4,b=new ArrayBuffer(44+bytes),v=new DataView(b),str=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ str(0,'RIFF');v.setUint32(4,36+bytes,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,bytes,true);
+ const l=buf.getChannelData(0),r=buf.getChannelData(1);for(let i=0;i<n;i++){v.setInt16(44+4*i,clamp(l[i],-1,1)*32767,true);v.setInt16(46+4*i,clamp(r[i],-1,1)*32767,true)}return new Blob([b],{type:'audio/wav'});
+}
+function v30DemoFile(i){const f=new File([v30Wav(v30Synthesize(i))],'原創校準_'+String(i+1).padStart(2,'0')+'.wav',{type:'audio/wav'});v30DemoFiles.add(f);return f}
+async function v30WaveStats(buf,token,stop){
+ const a=buf.getChannelData(0),b=buf.numberOfChannels>1?buf.getChannelData(1):null, stride=Math.max(1,Math.ceil(buf.length/2000000));
+ const channels=Array.from({length:buf.numberOfChannels},(_,i)=>buf.getChannelData(i));let total=0,aa=0,bb=0,ab=0,peak=0,num=0,clip=0;const bins=Array(8).fill(0),counts=Array(8).fill(0);
+ for(let i=0;i<buf.length;i+=stride){let x=a[i]||0,y=b?(b[i]||0):x,bin=Math.min(7,Math.floor(i*8/buf.length));aa+=x*x;bb+=y*y;ab+=x*y;let p=0,power=0;for(const c of channels){const z=c[i]||0;power+=z*z;p=Math.max(p,Math.abs(z))}power/=channels.length;total+=power;peak=Math.max(p,peak);if(p>=.999)clip++;num++;bins[bin]+=power;counts[bin]++;if(num%200000===0){v30Check(token,stop);await sleep(0)}}
+ const er=bins.map((x,i)=>Math.sqrt(x/Math.max(1,counts[i]))),max=Math.max(...er),rms=Math.sqrt(total/Math.max(1,num)),corr=b?ab/Math.sqrt(aa*bb+1e-18):null;
+ return {rms,peak,clipRate:clip/Math.max(1,num),channels:buf.numberOfChannels,correlation:corr,balance:b?v30Db(Math.sqrt(aa/Math.max(1e-12,bb))):null,analysisChannel:b&&corr<-.3?(aa>=bb?0:1):null,rms8:max<1e-7?null:er.map(x=>v30Round(v30Db(Math.max(1e-6,x/max)))),sampleStride:stride};
+}
+// Tempo via normalized multi-band onset-envelope autocorrelation and direct onset-spacing evidence.
+function v30Tempo(flux,rate){
+ if(flux.length<rate*4)return {value:null,confidence:0,alternate:null,candidates:[],onsets:0,events:[]};
+ const avg=v30Avg(flux),arr=flux.map(x=>Math.max(0,x-avg*.65)),power=arr.reduce((s,x)=>s+x*x,0);
+ if(power<1e-7)return {value:null,confidence:0,alternate:null,candidates:[],onsets:0,events:[]};
+ const events=[],minSep=Math.round(rate*.115),threshold=avg*.70,sm=arr.map((x,i)=>x*.65+(arr[i-1]||0)*.175+(arr[i+1]||0)*.175);
+ for(let i=1;i<sm.length-1;i++)if(sm[i]>threshold&&sm[i]>=sm[i-1]&&sm[i]>sm[i+1]){let prev=events.at(-1);if(!prev||i-prev.i>=minSep)events.push({i,strength:sm[i]});else if(sm[i]>prev.strength)events[events.length-1]={i,strength:sm[i]}}
+ const low=Math.max(3,Math.ceil(rate*60/350)),high=Math.min(Math.floor(rate*60/20),Math.floor(arr.length/2)),scores=[];
+ for(let lag=low;lag<=high;lag++){let dot=0,a=0,b=0;for(let j=lag;j<arr.length;j++){dot+=arr[j]*arr[j-lag];a+=arr[j]*arr[j];b+=arr[j-lag]**2}scores.push({lag,corr:dot/Math.sqrt(a*b+1e-15)})}
+ let peaks=scores.filter((x,i)=>x.corr>=.09&&x.corr>=(scores[i-1]?.corr??0)&&x.corr>=(scores[i+1]?.corr??0));
+ const intervals=events.slice(1).map((e,i)=>e.i-events[i].i).filter(x=>x>=minSep);
+ const strengths=events.map(e=>e.strength).sort((a,b)=>a-b),cut=strengths[Math.max(0,Math.floor(strengths.length*.48))]||0,strongEvents=events.filter(e=>e.strength>=cut),strongIntervals=strongEvents.slice(1).map((e,i)=>e.i-strongEvents[i].i).filter(x=>x>=minSep);
+ const match=(arr,lag)=>arr.length?arr.filter(x=>Math.abs(x-lag)<=Math.max(1.5,lag*.16)).length/arr.length:0;
+ for(const p of peaks){const ix=p.lag-low,l=scores[ix-1]?.corr??p.corr,r=scores[ix+1]?.corr??p.corr,d=l-2*p.corr+r,delta=Math.abs(d)<1e-9?0:clamp(.5*(l-r)/d,-.5,.5);p.bpm=Math.round(60*rate/(p.lag+delta));p.direct=match(intervals,p.lag);p.strong=match(strongIntervals,p.lag);p.rank=.76*p.corr+.14*p.direct+.32*p.strong-.024*Math.abs(Math.log2(p.bpm/100))}
+ peaks.sort((a,b)=>b.rank-a.rank);let out=[];
+ for(const p of peaks)if(!out.some(x=>Math.abs(x.bpm-p.bpm)<3)){out.push({bpm:p.bpm,score:v30Round(p.corr,3),rank:v30Round(p.rank,3),direct:v30Round(p.direct,3),accentSupport:v30Round(p.strong,3)});if(out.length===6)break}
+ const best=out[0];return {value:best&&best.score>=.16?best.bpm:null,confidence:best?.score||0,alternate:out[1]?.bpm??null,candidates:out,onsets:events.length,events:events.map(e=>({t:e.i/rate,strength:e.strength}))};
+}
+function v30BeatMeter(events,bpm,duration){
+ if(!bpm||events.length<10||duration<8)return {value:null,score:0,alternate:null,groove:'節奏證據不足',density:v30Round(events.length/duration)};
+ const period=60/bpm;let bestPhase=0,bestScore=-1;
+ for(let ph=0;ph<20;ph++){let offset=period*ph/20,s=0;for(let e of events){let q=(e.t-offset)/period;s+=Math.max(0,1-Math.abs(q-Math.round(q))/.22)*e.strength}if(s>bestScore){bestScore=s;bestPhase=offset}}
+ let n=Math.ceil(duration/period),pulse=Array(n).fill(0),within=0,third=0,half=0;
+ for(const e of events){let q=(e.t-bestPhase)/period,m=Math.round(q),f=q-Math.floor(q);if(Math.abs(q-m)<.23&&m>=0&&m<n){pulse[m]+=e.strength;within++}else{if(Math.min(Math.abs(f-1/3),Math.abs(f-2/3))<.09)third++;if(Math.abs(f-.5)<.10)half++}}
+ const mean=v30Avg(pulse),scores=[2,3,4].map(k=>{let a=Array(k).fill(0),c=Array(k).fill(0);pulse.forEach((v,i)=>{a[i%k]+=v;c[i%k]++});a=a.map((x,i)=>x/Math.max(1,c[i]));let contrast=(Math.max(...a)-mean)/Math.max(1e-9,mean);return {meter:k===3?'3/4':k===2?(third>half*1.6&&third>=5?'6/8':'2/4'):'4/4',score:contrast*(k===4?.94:1)}});
+ scores.sort((a,b)=>b.score-a.score);let top=scores[0],margin=top.score-scores[1].score;
+ return {value:top.score>=.14&&margin>=.045?top.meter:null,score:v30Round(top.score,3),alternate:top.meter,candidates:scores.map(x=>({meter:x.meter,score:v30Round(x.score,3)})),groove:third>=5&&third>half*1.6?'可能三連音細分':half>=5?'可能二分細分':within/events.length>.72?'規律脈動':'重音／起音較多樣',density:v30Round(events.length/duration)};
+}
+function v30KeyCandidates(chroma){
+ const k=keyEstimate(chroma);return {value:k.value,confidence:k.confidence,alternate:k.alternate??null,score:k.score??0};
+}
+function v30Chord(chroma){
+ let norm=Math.hypot(...chroma);if(norm<1e-8)return null;let scores=[];
+ for(let root=0;root<12;root++)for(let minor=0;minor<2;minor++){let notes=[root,(root+(minor?3:4))%12,(root+7)%12],dot=notes.reduce((s,n)=>s+chroma[n],0),score=dot/(norm*Math.sqrt(3));scores.push({name:keyNames[root]+(minor?'m':'') ,score})}
+ scores.sort((a,b)=>b.score-a.score);return scores[0].score>.72&&scores[0].score-scores[1].score>.035?{name:scores[0].name,score:v30Round(scores[0].score,2)}:null;
+}
+function v30Cosine(a,b){const na=Math.hypot(...a),nb=Math.hypot(...b);return na&&nb?a.reduce((s,x,i)=>s+x*b[i],0)/(na*nb):0}
+async function v30Analyze(buf,kind='pro',token,progressCb=()=>{},stop){
+ kind=v30Modes[kind]?kind:'pro';
+ const conf=v30Modes[kind],duration=buf.duration,spans=v30SpanPlan(duration,kind),coverage=spans.reduce((s,x)=>s+x.end-x.start,0),wave=await v30WaveStats(buf,token,stop);
+ v30Check(token,stop);
+ const minimal={mode:kind,coverage:v30Round(coverage,2),spans:spans.map(x=>[v30Round(x.start,2),v30Round(x.end,2)]),frequencyCeiling:conf.rate/2,wave,rms8:wave.rms8,timeline:[],chords:[],cuts:[],repeats:[],tempoCandidates:[],meter:{value:null},frequency:null,variation:null};
+ if(duration<.15||wave.rms<.0001)return {silent:true,duration,span:coverage,start:spans[0].start,rms:wave.rms,peak:wave.peak,rms8:wave.rms8,v30:minimal};
+ const rate=Math.min(buf.sampleRate,conf.rate),hop=Math.max(64,Math.round(conf.hop*rate/conf.rate)),N=kind==='deep'&&rate>16000?4096:2048,fftRate=rate/hop,win=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1))),re=new Float64Array(N),im=new Float64Array(N),mag=new Float64Array(N/2),chromaTotal=Array(12).fill(0),bands=[0,0,0],rmsFrames=[],timeline=[],chords=[],feat=[],meterVotes=[],tempoAll=[];
+ const left=buf.getChannelData(0),right=buf.numberOfChannels>1?buf.getChannelData(1):left,ratio=buf.sampleRate/rate,wholeFrames=Math.max(1,Math.ceil(coverage*rate/hop));let centroidSum=0,weightCent=0,frameTotal=0,lastYield=0;const pulseWindows=[];
+ for(const span of spans){
+  for(let start=span.start;start<span.end-.1;){
+   // Merge a trailing small window, limiting fragmented tempo estimates.
+   const end=span.end-start<conf.win+5?span.end:Math.min(start+conf.win,span.end),length=Math.floor((end-start)*rate),mono=new Float32Array(length);
+   for(let i=0;i<length;i++){const j=Math.floor(start*buf.sampleRate+i*ratio),e=Math.min(buf.length,j+Math.max(1,Math.floor(ratio)));let val=0;for(let k=j;k<e;k++){val+=wave.analysisChannel===0?left[k]:wave.analysisChannel===1?right[k]:(left[k]+right[k])*.5}mono[i]=val/Math.max(1,e-j)}
+   const pre=new Float64Array(N/2),flux=[],localChroma=Array(12).fill(0),localBands=[0,0,0],localRms=[],subChroma=Array(12).fill(0);let subStart=start,chunkCent=0,chunkCentN=0,bandEnergy=0;
+   const frameCount=Math.max(1,Math.floor((length-N)/hop)+1);
+   for(let f=0;f<frameCount;f++){
+    v30Check(token,stop);
+    let rs=0,off=f*hop;for(let j=0;j<N;j++){let x=mono[off+j]||0;rs+=x*x;re[j]=x*win[j];im[j]=0}
+    rs=Math.sqrt(rs/N);localRms.push(rs);rmsFrames.push(rs);fft(re,im);let fl=0,ms=0,ws=0;
+    for(let k=1;k<N/2;k++){const a=Math.hypot(re[k],im[k]),hz=k*rate/N,e=a*a,lg=Math.log1p(a*8);mag[k]=a;ms+=a;ws+=a*hz;
+     if(f>0)fl+=Math.max(0,lg-pre[k])*(hz<200?1.5:hz<2200?1:.45);pre[k]=lg;
+     let band=hz<250?0:hz<2000?1:2;bands[band]+=e;localBands[band]+=e;bandEnergy+=e}
+    if(ms>1e-5){centroidSum+=ws/ms;weightCent++;chunkCent+=ws/ms;chunkCentN++}
+    flux.push(fl);
+    if(rs>1e-5)for(let k=Math.max(2,Math.ceil(55*N/rate));k<Math.min(N/2-1,Math.floor(1900*N/rate));k++){
+     let a=mag[k];if(a<=mag[k-1]||a<=mag[k+1]||a<ms*.009)continue;let d=mag[k-1]-2*a+mag[k+1],delta=Math.abs(d)<1e-9?0:clamp(.5*(mag[k-1]-mag[k+1])/d,-.5,.5),hz=(k+delta)*rate/N,midi=Math.round(69+12*Math.log2(hz/440)),pc=(midi%12+12)%12,weight=Math.pow(a,.9)/Math.pow(hz/150,.3);
+     localChroma[pc]+=weight;chromaTotal[pc]+=weight;subChroma[pc]+=weight;
+    }
+    const t=start+off/rate;
+    if(t-subStart>=2||f===frameCount-1){const current=v30Chord(subChroma);if(current)chords.push({time:v30Round(subStart,1),end:v30Round(Math.min(end,t+hop/rate),1),...current});subChroma.fill(0);subStart=t}
+    frameTotal++;if(frameTotal-lastYield>=80){lastYield=frameTotal;progressCb(clamp(12+83*frameTotal/wholeFrames,12,95));await sleep(0)}
+   }
+   const tempo=v30Tempo(flux,fftRate);if(kind!=='fast'&&end-start>=10){const n=Math.round(fftRate*6),hopN=Math.round(fftRate*5);for(let j=0;j+n<=flux.length;j+=hopN){const a=v30Tempo(flux.slice(j,j+n),fftRate);pulseWindows.push({start:v30Round(start+j/fftRate,1),end:v30Round(start+(j+n)/fftRate,1),bpm:a.value,alternates:a.candidates.slice(0,3).map(x=>x.bpm)})}}
+   const key=v30KeyCandidates(localChroma),meter=v30BeatMeter(tempo.events,tempo.value,end-start),mean=v30Avg(localRms),feature=localChroma.map(x=>x/Math.max(1e-9,Math.hypot(...localChroma)));
+   // Keep times and all candidates visible. Segment data is not an automatic song section label.
+   timeline.push({start:v30Round(start,2),end:v30Round(end,2),bpm:tempo.value,alternates:tempo.candidates.slice(0,4),key:key.value,keyAlternate:key.alternate,rmsDb:v30Round(v30Db(mean)),onsets:tempo.onsets,rate:meter.density,meter:meter.value,groove:meter.groove});
+   if(tempo.value)tempoAll.push({tempo,sec:end-start});if(meter.value)meterVotes.push(meter);feat.push({start,end,feature:[...feature,...localBands.map(x=>x/Math.max(1e-9,bandEnergy))],rmsDb:v30Db(mean),chroma:feature,centroid:chunkCent/Math.max(1,chunkCentN)});
+   start=end;
+  }
+ }
+ const candidates=[];
+ for(const x of tempoAll)for(let j=0;j<x.tempo.candidates.length;j++){let c=x.tempo.candidates[j];let g=candidates.find(a=>Math.abs(a.bpm-c.bpm)<=Math.max(2,c.bpm*.025));const weight=x.sec*(c.rank||0)*(j===0?1:.40/(j*.5+1));if(!g){g={bpm:c.bpm,sum:0,weight:0,score:0,tops:0};candidates.push(g)}g.sum+=c.bpm*weight;g.weight+=weight;g.bpm=Math.round(g.sum/Math.max(1e-9,g.weight));g.score=Math.max(g.score,c.score);if(j===0)g.tops+=x.sec}
+ candidates.sort((a,b)=>b.weight-a.weight);
+ const tc=candidates.slice(0,8).map(x=>({bpm:x.bpm,score:v30Round(x.score,3),support:v30Round(x.tops/Math.max(1,coverage),2)})),best=tc[0],tempo={value:best?.bpm??null,confidence:best?.score??0,alternate:tc[1]?.bpm??null,candidates:tc};
+ // Add explicit half/double hypotheses only with a clear label, never treat them as detected peaks.
+ const halfDouble=tempo.value?[tempo.value/2,tempo.value*2].filter(x=>x>=20&&x<=350).map(x=>Math.round(x)):[];
+ const key=v30KeyCandidates(chromaTotal),c=centroidSum/Math.max(1,weightCent),total=bands.reduce((a,b)=>a+b,0),frequency={low:v30Round(bands[0]/Math.max(1e-9,total)*100),mid:v30Round(bands[1]/Math.max(1e-9,total)*100),high:v30Round(bands[2]/Math.max(1e-9,total)*100),centroid:v30Round(c),ceiling:rate/2};
+ const sorted=rmsFrames.slice().sort((a,b)=>a-b),q10=sorted[Math.floor(sorted.length*.1)]||.00001,q90=sorted[Math.floor(sorted.length*.9)]||.00001,dynamic=20*Math.log10((q90+.00001)/(q10+.00001));
+ const cuts=[],repeats=[];
+ for(let i=1;i<feat.length;i++){const a=feat[i-1],b=feat[i];if(b.start-a.end>.2)continue;const sim=v30Cosine(a.feature,b.feature),diff=Math.abs(a.rmsDb-b.rmsDb);if(diff>=4||sim<.82)cuts.push({at:v30Round(b.start,1),energyChange:v30Round(b.rmsDb-a.rmsDb),similarity:v30Round(sim,2)})}
+ for(let i=2;i<feat.length;i++){let bestI=-1,similarity=.94;for(let j=0;j<i-1;j++){const sim=v30Cosine(feat[i].feature,feat[j].feature);if(sim>similarity){bestI=j;similarity=sim}}if(bestI>=0)repeats.push({a:v30Round(feat[bestI].start,1),b:v30Round(feat[i].start,1),similarity:v30Round(similarity,2)})}
+ const mcount={};for(let m of meterVotes)mcount[m.value]=(mcount[m.value]||0)+1;const bestM=Object.entries(mcount).sort((a,b)=>b[1]-a[1])[0],meter={value:bestM&&bestM[1]>=Math.max(1,Math.ceil(timeline.length*.5))?bestM[0]:null,votes:mcount,candidates:Object.keys(mcount),groove:timeline.map(x=>x.groove).filter(Boolean),density:v30Round(timeline.reduce((s,t)=>s+t.onsets,0)/Math.max(1,coverage))};
+ const bpms=timeline.map(x=>x.bpm).filter(Number.isFinite),variation=bpms.length>1?{min:Math.min(...bpms),max:Math.max(...bpms),stable:Math.max(...bpms)-Math.min(...bpms)<=Math.max(4,(tempo.value||100)*.06)}:null;
+ const keyChanges=[];for(let i=1;i<timeline.length;i++)if(timeline[i].key&&timeline[i-1].key&&timeline[i].key!==timeline[i-1].key)keyChanges.push({at:timeline[i].start,from:timeline[i-1].key,to:timeline[i].key});
+ const texture=c<750?'warm, dark-toned timbre':c<1450?'balanced, rounded timbre':'bright, crisp timbre';
+ const energy=dynamic>18?'大幅變化':dynamic>8?'起伏明顯':'較平穩',mood=tempo.value?(tempo.value<80?'relaxed-paced':tempo.value>132?'energetic, brisk-paced':'moderate-paced'):'';
+ const result={duration,span:coverage,start:spans[0].start,rms:wave.rms,peak:wave.peak,tempo,key,centroid:c,texture,energy,dynamic,lowRatio:frequency.low/100,highRatio:frequency.high/100,mood,rms8:wave.rms8,v30:{...minimal,frequencyCeiling:rate/2,frequency,timeline,chords:chords.slice(0,300),cuts,repeats,keyChanges,tempoCandidates:tc,halfDouble,meter,variation,pulseWindows}};
+ return result;
+}
+function v30Note(r){
+ if(!r?.v30)return '';const d=r.v30,key=r.key?.value||'未知',bpm=r.tempo?.value||'未知',c=d.coverage,where=c>=r.duration-.1?'全曲頻譜分析':'分散／中段取樣，共 '+c+' 秒';
+ if(r.silent)return '本機訊號過短或過低；不推定節拍、調性或人聲。';
+ return 'v3.0 '+v30Modes[d.mode].label+'本機分析：'+where+'；全曲相對 RMS 與聲道量測。BPM '+bpm+'（候選 '+d.tempoCandidates.map(x=>x.bpm).join('/')+'）；調性 '+key+(r.key?.alternate?'（備選 '+r.key.alternate+'）':'')+'。'+(d.variation?'時間窗 BPM '+d.variation.min+'–'+d.variation.max+'（可能含倍拍差異）；':'')+(d.meter.value?'拍號候選 '+d.meter.value+'（未確認）；':'拍號未知；')+'起音密度 '+(d.meter.density??'未知')+' 次／秒；頻譜重心 '+Math.round(r.centroid)+' Hz；分析頻帶中低／中／高頻比例 '+(d.frequency?[d.frequency.low,d.frequency.mid,d.frequency.high].join('/')+'%':'未知')+'（高頻止於 '+Math.round(d.frequencyCeiling)+' Hz）；RMS 動態分位差 '+v30Round(r.dynamic)+' dB；'+d.wave.channels+' 聲道；變化候選點 '+(d.cuts.slice(0,8).map(x=>fmtTime(x.at)).join('/')||'無明顯切點')+'。上述作為新作節奏、音色、動態及編曲參考；和弦、段落、轉調皆粗略候選，不能確定曲風、樂器、歌手、實際歌詞或語言。';
+}
+let v30CalRun=0,v30CalWorking=false,v30CalibrationRows=[],v30Report=null,v30ReportImported=false;
+const v30Text=(id,t)=>{$(id).textContent=String(t??'')};
+const v30Show=(id,on)=>{$(id).hidden=!on};
+const v30Details=(r)=>r?.v30||null;
+function v30Metric(label,value,note){let e=rsEl('div','v30-metric');e.append(rsEl('strong','',label),rsEl('span','',value||'未知'),rsEl('small','',note||''));return e}
+function v30DrawRms(rms){
+ const root=$('v30RmsBars');root.replaceChildren();
+ if(!Array.isArray(rms)||rms.length!==8){root.append(rsEl('span','hint','無可靠的全曲相對 RMS'));return}
+ rms.forEach((v,i)=>{const item=rsEl('div','v30-bar'),bar=rsEl('i');bar.style.height=clamp(65+v*1.7,2,65)+'px';item.append(rsEl('span','',v.toFixed(1)),bar,rsEl('span','',String(i+1)));root.append(item)});
+}
+function v30RenderReport(r,imported=false){
+ v30Report=r?.v30?r:null;v30ReportImported=!!imported;v30Show('v30Results',!!v30Report);
+ $('v30ApplyMeter').disabled=true;
+ if(!v30Report){
+  v30Text('v30Coverage','尚無目前音檔分析報告。可上傳音檔或試用示範。');return
+ }
+ const d=r.v30,w=d.wave,f=d.frequency,tempo=r.tempo,key=r.key,t=d.timeline||[],mode=v30Modes[d.mode]?.label||'匯入';
+ v30Text('v30Coverage',(imported?'已匯入的分析快照（音檔需重新上傳）｜':'本機 '+mode+'分析｜')+'頻譜覆蓋 '+d.coverage.toFixed(1)+' / '+r.duration.toFixed(1)+' 秒（'+Math.round(100*d.coverage/r.duration)+'%）；取樣分布 '+d.spans.map(x=>fmtTime(x[0])+'–'+fmtTime(x[1])).join('、')+'；全曲能量另行量測。');
+ let top=tempo?.value,tc=(d.tempoCandidates||[]).map(x=>x.bpm+'（'+Math.round(100*x.score)+' 分）').join('、'),meter=d.meter||{},chord=(d.chords||[]).slice(0,8).map(x=>fmtTime(x.time)+' '+x.name).join('、');
+ const keyNote=key?.value?'相關分數 '+v30Round(key.score,2)+'；第一、二候選差 '+v30Round(key.confidence,2)+'。非機率。':'證據不足或音量過低';
+ const source=imported?'匯入快照，未重新量測':'當前 PCM 訊號估算';
+ const metrics=[
+  ['1｜速度 BPM',top?top+' BPM；'+(tc||''):'未偵測',top?'節拍自相關分數 '+Math.round((tempo.confidence||0)*100)+'／100（非準確率）':source],
+  ['2｜半拍／倍拍',d.halfDouble?.length?d.halfDouble.join(' / ')+' BPM':'未知','僅數學候選，未獨立確認。'],
+  ['3｜調性與轉調',key?.value?(key.value+(key.alternate?'／'+key.alternate:'')):'未知',keyNote],
+  ['4｜拍號',meter.value?meter.value+' 候選':'未確認',meter.value?'分窗重音一致性；仍須人工確認。':'2、3、4拍及複合拍不一定可由重音區分。'],
+  ['5｜律動',meter.density!=null?meter.density+' 起音／秒；'+(meter.groove||[]).slice(0,3).join('、'):'未知','起音密度和細分僅為訊號特徵。'],
+  ['6｜和聲',chord||'證據不足','兩秒窗三和弦匹配，非完整和弦譜；不得照抄。'],
+  ['7｜段落結構',(d.cuts?.length||0)+' 個變化候選；'+(d.repeats?.length||0)+' 組特徵相似窗','不是已辨識的 Verse／Chorus。'],
+  ['8｜動態',Number.isFinite(r.dynamic)?r.dynamic.toFixed(1)+' dB；'+r.energy:'無可靠數值','RMS 幀分位差；全曲八段 RMS 另列。'],
+  ['9｜頻譜',f?'低 '+f.low+'%／中 '+f.mid+'%／高 '+f.high+'%':'未知','低 <250 Hz；中 250–2000 Hz；高至 '+Math.round(d.frequencyCeiling)+' Hz；非全頻帶。'],
+  ['10｜音色',r.texture?r.texture+'；'+Math.round(r.centroid)+' Hz':'未知','頻譜重心推估；不等於已辨識樂器。'],
+  ['11｜聲場',w.channels===1?'單聲道':w.channels+' 聲道；L/R 相關 '+v30Round(w.correlation,2),'取樣峰值 '+v30Round(v30Db(w.peak))+' dBFS；'+(w.analysisChannel!==null?'反相風險，頻譜使用較強聲道。':'頻譜與相關性採前兩聲道；不推定混響或聲像位置。')],
+  ['12｜分析信心',r.silent?'無可靠音樂訊號':top&&tempo.confidence>=.35?'有節奏證據，仍須核對候選':'節奏證據較弱／未知','調性分數、取樣覆蓋及各量測獨立呈現；不是統一準確率。']
+ ];
+ $('v30MetricGrid').replaceChildren(...metrics.map(x=>v30Metric(...x)));v30DrawRms(d.rms8);
+ const rows=t.map(x=>{let tr=rsEl('tr');for(let value of [fmtTime(x.start)+'–'+fmtTime(x.end),x.bpm?x.bpm+' / '+(x.alternates||[]).slice(1,3).map(a=>a.bpm).join('/'):'未知',x.key||'未知',x.rmsDb+' dBFS（窗平均 RMS）'])tr.append(rsEl('td','',String(value)));return tr});$('v30Timeline').replaceChildren(...rows);
+ v30Text('v30Structure',d.pulseWindows?.length?'短窗 BPM 候選：'+d.pulseWindows.slice(0,24).map(x=>fmtTime(x.start)+' '+(x.bpm||'未知')).join('、')+'（最多顯示24窗，完整見 JSON）。': '');
+ v30Text('v30Structure',$('v30Structure').textContent+' 候選變化點：'+(d.cuts?.slice(0,12).map(x=>fmtTime(x.at)).join('、')||'無明顯切點')+'。特徵相似時間窗：'+(d.repeats?.slice(0,5).map(x=>fmtTime(x.a)+' ↔ '+fmtTime(x.b)).join('、')||'無')+'。'+(d.keyChanges?.length?'調性候選變化：'+d.keyChanges.slice(0,7).map(x=>fmtTime(x.at)+' '+x.from+' → '+x.to).join('；')+'，可能只是相對大小調或局部和聲。':'沒有可靠的分窗調性變化證據。'));
+ v30Text('v30Suno',r.silent?'無可靠音樂資訊，請更換參考音檔或手動創作。':'Suno 應用：BPM、調性、音色、動態與時長可在統一參數中心維持或重新設計。拍號／律動可選擇填入參考修正；曲風、樂器、人聲及歌詞仍須人工提供或 Gemini 分析。');
+ $('v30ApplyMeter').disabled=imported||!meter.value||!rsRef||!decoded;
+}
+function v30ApplyMeter(){
+ const m=v30Report?.v30?.meter;if(!m?.value||v30ReportImported||!decoded||!rsRef)return toast('尚無可套用的當前拍號候選');
+ if(V('meter')&&!confirm('將以本機候選 '+m.value+' 替換目前「參考拍號」修正欄位，是否繼續？'))return;
+ set('meter',m.value);src('meter','本機拍號候選／待人工確認');$('meter').dispatchEvent(new Event('input'));v24RefPending();v25Jump(2);toast('已填入候選，請確認參考資料；不變更新作參數。');
+}
+function v30Expected(d){return d.silent?'拒判低音量／靜音':(d.variable?d.bpm+'→'+d.endBpm+'→'+d.bpm:d.bpm+' BPM')+' · '+d.key+(d.endKey?'→'+d.endKey:'')+(d.meter?' · '+d.meter:'')+(d.dynamic?' · 8 段高低對照／立體聲':'')+' · '+d.sec+' 秒'}
+function v30Judge(idx,r){
+ const d=v30Demos[idx],a=r.v30||{},tempo=r.tempo||{},k=r.key||{},checks=[];
+ const add=(name,verdict,evidence)=>checks.push({name,verdict,evidence}),close=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<=Math.max(2,b*.018);
+ add('時長',Math.abs(r.duration-d.sec)<.05?'pass':'fail',r.duration+'s');
+ if(d.silent){add('拒判靜音',r.silent&&!tempo.value&&!k.value?'pass':'fail',r.silent?'拒判低訊號':'產生音樂參數')}
+ else{
+  if(d.variable){const t=(a.pulseWindows||[]).map(x=>x.bpm).filter(Number.isFinite);if(!t.length)t.push(...a.timeline.map(x=>x.bpm).filter(Number.isFinite));const expanded=a.timeline.flatMap(x=>x.alternates||[]).map(x=>x.bpm).concat((a.pulseWindows||[]).flatMap(x=>x.alternates||[]));let lo=t.some(x=>x>=d.bpm-5&&x<d.bpm+22),hi=t.some(x=>x>=d.endBpm-18&&x<=d.endBpm+10);add('變速候選',lo&&hi?'pass':expanded.some(x=>x>d.endBpm-20)&&expanded.some(x=>x<d.bpm+25)?'partial':'fail',t.join('/'))}
+  else add('BPM',close(tempo.value,d.bpm)?'pass':a.tempoCandidates?.some(x=>close(x.bpm,d.bpm))?'partial':'fail',(tempo.value??'未知')+'／'+(a.tempoCandidates||[]).map(x=>x.bpm).join(','));
+  if(d.endKey){let t=a.timeline.map(x=>x.key);add('轉調候選',t.includes(d.key)&&t.includes(d.endKey)?'pass':a.timeline.some(x=>[x.key,x.keyAlternate].includes(d.key))&&a.timeline.some(x=>[x.key,x.keyAlternate].includes(d.endKey))?'partial':'fail',t.join('/'))}
+  else add('調性',k.value===d.key?'pass':k.alternate===d.key?'partial':'fail',(k.value||'未知')+'／'+(k.alternate||''));
+  if(d.meter)add('拍號候選',a.meter?.value===d.meter?'pass':!a.meter?.value?'partial':'fail',a.meter?.value||'未確認');
+  if(d.dynamic){const e=a.rms8||[];add('相對能量起伏',e.length===8&&Math.max(e[2],e[5],e[6])-Math.min(e[0],e[3],e[7])>6?'pass':'fail',e.join(','));add('立體聲',a.wave?.channels===2?'pass':'fail',String(a.wave?.channels))}
+ }
+ let verdict=checks.some(c=>c.verdict==='fail')?'fail':checks.some(c=>c.verdict==='partial')?'partial':'pass';
+ return {index:idx+1,name:d.name,expected:v30Expected(d),detected:(r.silent?'低訊號拒判':(tempo.value??'未知')+' BPM · '+(k.value||'調性未知'))+'；'+checks.map(c=>c.name+' '+c.evidence).join('；'),verdict,checks};
+}
+function v30RenderCal(){
+ const rows=v30CalibrationRows.map(x=>{let tr=rsEl('tr');for(let t of [String(x.index).padStart(2,'0')+' '+x.name,x.expected,x.detected,x.verdict==='pass'?'通過':x.verdict==='partial'?'部分／候選':'未通過'])tr.append(rsEl('td',t==='通過'?'v30-pass':t==='部分／候選'?'v30-partial':t==='未通過'?'v30-fail':'',t));return tr});$('v30CalRows').replaceChildren(...rows);v30Show('v30CalResults',rows.length>0);$('v30CalExport').disabled=!rows.length;
+}
+async function v30RunCalibration(indices){
+ if(v30CalWorking)return; if(currentFile&&$('rsStartAnalysis').disabled)return toast('請先等待參考音檔分析完成。');
+ v30CalWorking=true;const job=++v30CalRun,kind=v30Modes[V('v30Depth')]?V('v30Depth'):'pro';v30CalibrationRows=[];v30RenderCal();$('v30Single').disabled=true;$('v30Batch').disabled=true;$('v30Cancel').disabled=false;
+ try{for(let i=0;i<indices.length;i++){let idx=indices[i];if(job!==v30CalRun)throw Error('校準已停止');v30Text('v30CalStatus','校準 '+(i+1)+' / '+indices.length+'：'+v30Demos[idx].name+'（'+v30Modes[kind].label+'）');await sleep(0);if(job!==v30CalRun)throw Error('校準已停止');const b=v30Synthesize(idx),r=await v30Analyze(b,kind,undefined,p=>v30Text('v30CalStatus','校準 '+(i+1)+' / '+indices.length+'：'+v30Demos[idx].name+' · '+Math.round(p)+'%'),()=>job!==v30CalRun);v30CalibrationRows.push(v30Judge(idx,r));v30RenderCal()}
+ let count=s=>v30CalibrationRows.filter(x=>x.verdict===s).length;v30Text('v30CalStatus','校準完成 '+v30CalibrationRows.length+' 首｜通過 '+count('pass')+'、部分 '+count('partial')+'、未通過 '+count('fail')+'。僅為原創合成基準，不代表真實歌曲通用準確率。');
+ }catch(e){v30Text('v30CalStatus',(job!==v30CalRun?'校準已停止':e.message)+'；保留已完成 '+v30CalibrationRows.length+' 首結果。')}
+ finally{v30CalWorking=false;$('v30Single').disabled=false;$('v30Batch').disabled=false;$('v30Cancel').disabled=true}
+}
+function v30DemoInfo(){const i=+V('v30DemoChoice');v30Text('v30DemoInfo',v30Expected(v30Demos[i]||v30Demos[3])+'。正確設計值僅供校準比對。')}
+function v30DepthNote(){let v=V('v30Depth');v30Text('v30DepthNote',v==='fast'?'中央最多 75 秒的頻譜與全曲聲道、能量量測。':v==='deep'?'最多 600 秒頻譜覆蓋，長音檔平均分散取樣；高解析 4096 點 FFT（足夠取樣率時）。':'最多 360 秒頻譜覆蓋，長音檔平均分散取樣；全曲相對 RMS 與聲道另行量測。')}
+const v30OldDemoReference=rsDemoReference,v30OldStats=setStats,v30OldCapture=rsCaptureReference,v30OldProject=project,v30OldImport=importProject,v30OldReset=resetAudio,v30LegacyAnalysis=analyzeBuffer;
+// All existing upload, reanalysis and comparison paths automatically share this analytical engine.
+analyzeBuffer=function(buf,token,progressCb=()=>{}){return v30Analyze(buf,V('v30Depth')||'pro',token,progressCb)};
+setStats=function(r){v30OldStats(r);v30RenderReport(r)};
+rsCaptureReference=function(kind,p,r,sm){
+ if(r?.v30&&/本機/.test(kind)&&!/AI 聽/.test(kind)){
+  p={...p,aiNotes:v30Note(r)};sm={...sm,aiNotes:'本機分析範圍與候選'};if(r.silent){p.bpm='';p.musicalKey='';p.texture='';p.arrangement='';p.mood=''}
+ }
+ if(r?.v30&&/本機/.test(kind)&&currentFile&&v30DemoFiles.has(currentFile)&&!/AI 聽/.test(kind)){p={...p,detectedVocals:'no'};sm={...sm,detectedVocals:'原創合成示範已知（非辨識）'}}
+ const result=v30OldCapture(kind,p,r,sm);if(r?.v30&&/本機/.test(kind)){
+  if(localResult===r){$('v30ApplyMeter').disabled=!r.v30.meter?.value||!decoded}
+ }else if(!/AI 聽|人工確認/.test(kind))$('v30ApplyMeter').disabled=true;
+ return result;
+};
+rsDemoReference=function(){const result=v30OldDemoReference();$('v30ApplyMeter').disabled=true;return result};
+project=function(){let p=v30OldProject();return {...p,v30:{depth:V('v30Depth'),demoChoice:V('v30DemoChoice'),report:v30Report?JSON.parse(JSON.stringify(v30Report)):null}}};
+// Restore report snapshots only when they match the expected compact report shape; imported snapshots cannot change references.
+function v30ValidReport(r){return !!(r&&Number.isFinite(r.duration)&&r.duration>0&&r.v30&&v30Modes[r.v30.mode]&&Number.isFinite(r.v30.coverage)&&r.v30.wave&&Number.isFinite(r.v30.wave.channels)&&Number.isFinite(r.v30.wave.peak)&&Array.isArray(r.v30.timeline)&&r.v30.timeline.length<=500&&r.v30.timeline.every(x=>x&&Number.isFinite(x.start)&&Number.isFinite(x.end))&&Array.isArray(r.v30.spans)&&r.v30.spans.length<=30&&r.v30.spans.every(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite))&&(!r.v30.rms8||Array.isArray(r.v30.rms8)&&r.v30.rms8.length===8&&r.v30.rms8.every(Number.isFinite)))}
+importProject=function(obj){const result=v30OldImport(obj);const d=obj.v30;if(d&&v30Modes[d.depth])set('v30Depth',d.depth);else set('v30Depth','pro');if(d&&v30Demos[Number(d.demoChoice)])set('v30DemoChoice',String(d.demoChoice));v30DepthNote();v30DemoInfo();if(v30ValidReport(d?.report)){try{v30RenderReport(d.report,true)}catch(e){v30RenderReport(null)}}return result};
+resetAudio=function(resetProfile=true){const result=v30OldReset(resetProfile);v30RenderReport(null);return result};
+function v30Init(){
+ set('v30Depth','pro');$('v30DemoChoice').replaceChildren(...v30Demos.map((d,i)=>new Option(String(i+1).padStart(2,'0')+'｜'+d.name,String(i))));set('v30DemoChoice','3');v30DemoInfo();v30DepthNote();
+ $('v30Depth').onchange=()=>{v30DepthNote();if(decoded)toast('分析深度已設定；按「✦ 開始分析」重新分析。')};
+ $('v30DemoChoice').onchange=v30DemoInfo;
+ $('demo').onclick=async()=>{if(v30CalWorking)return toast('請先停止校準；避免同時運算。');await loadFile(v30DemoFile(+V('v30DemoChoice')))};
+ const prevTeaching=$('rsDemo').onclick;$('rsDemo').onclick=function(...args){const result=prevTeaching.apply(this,args);$('v30ApplyMeter').disabled=true;return result};
+ $('v30Single').onclick=()=>v30RunCalibration([+V('v30DemoChoice')]);$('v30Batch').onclick=()=>v30RunCalibration(v30Demos.map((_,i)=>i));$('v30Cancel').onclick=()=>{v30CalRun++;v30Text('v30CalStatus','正在停止校準…')};
+ $('v30CalExport').onclick=()=>download(JSON.stringify({schema:'suno-local-calibration-v3',method:'各項設計基準與 PCM 分析比較；非真實歌曲準確率',results:v30CalibrationRows},null,2),'Suno_本機校準報告.json','application/json');
+ $('v30ReportExport').onclick=()=>{if(v30Report)download(JSON.stringify({schema:'suno-local-analysis-v3',report:v30Report},null,2),'Suno_本機分析報告.json','application/json')};
+ $('v30ApplyMeter').onclick=v30ApplyMeter;
+}
+v30Init();
 
 </script></body></html>
