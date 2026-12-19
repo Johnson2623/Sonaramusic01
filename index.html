@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v2.4</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>AI SUNO 音樂分析與再創作工作室 v2.5</title>
 <style>
 :root{--bg:#0b101b;--panel:#141e2d;--panel2:#101827;--border:#2b394d;--fg:#f1f5fb;--muted:#9eafc5;--accent:#6ee7cf;--accent2:#95baff;--warn:#ffd18b;--danger:#ff9e9e;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);background:var(--bg);color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#18304c 0,transparent 45%),var(--bg);line-height:1.55}button,input,select,textarea{font:inherit}button,a.button{border:1px solid var(--border);border-radius:10px;background:#1d2c42;color:var(--fg);padding:9px 14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}button:hover,a.button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:#0c2425;border-color:transparent}button.ghost{background:transparent}button.small{padding:6px 10px;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{max-width:1440px;margin:auto;padding:28px 25px 12px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#6ee7cf,#7d9dfe);color:#0e202c;display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 6px 30px #6ee7cf22}h1{font-size:clamp(21px,2.5vw,31px);letter-spacing:-.7px;margin:0;font-weight:800}header p{margin:2px 0 0;color:var(--muted);font-size:14px}.main{max-width:1440px;margin:auto;padding:13px 25px 45px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}.left,.right{display:grid;gap:16px;min-width:0}.card{background:linear-gradient(145deg,#172335,#111b2a);border:1px solid var(--border);border-radius:16px;padding:19px;min-width:0;box-shadow:0 14px 30px #02060d40}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:20px;margin:0;letter-spacing:-.3px}h3{font-size:15px;margin:0 0 9px;color:#dce8fa}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}.tag{font-size:12px;border:1px solid #335a5c;border-radius:99px;padding:4px 9px;color:var(--accent);white-space:nowrap}.drop{position:relative;border:1px dashed #4d7595;background:linear-gradient(130deg,#162f3c,#19253c);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:.15s}.drop.drag,.drop:hover{border-color:var(--accent);background:#203c45}.drop input{position:absolute;width:1px;left:0;opacity:0}.drop strong{display:block;font-size:18px;color:#e6fff8}.drop span{display:block;color:var(--muted);font-size:13px;margin:3px 0 10px}.uploadIcon{font-size:30px;color:var(--accent);line-height:1.2;margin-bottom:8px}.fileinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 7px}.fileinfo strong{overflow-wrap:anywhere;font-size:14px}.fileinfo span{color:var(--muted);font-size:12px}audio{width:100%;height:38px;margin:7px 0}canvas{display:block;width:100%;height:95px;border-radius:9px;background:#0c1524;margin-top:6px}.status{margin-top:10px;padding:10px 12px;background:#0d1725;border-radius:9px;border:1px solid #26384a;font-size:13px;color:#bdcbe0;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{color:var(--danger);border-color:#6b3d48}.status.ok{color:var(--accent)}.progress{height:5px;background:#26364b;border-radius:8px;overflow:hidden;margin-top:8px}.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#6ee7cf,#92b5ff);transition:width .2s}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stat{padding:11px 8px;border:1px solid #29394e;background:#0f1929;border-radius:11px;min-width:0}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font-size:clamp(17px,2vw,23px);color:#e3fff9;line-height:1.35;overflow-wrap:anywhere}.stat em{font-style:normal;font-size:10px;color:var(--muted);display:block;margin-top:3px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{min-width:0;margin-bottom:9px}.field label,.label{display:block;font-size:12px;color:#b1c2d9;font-weight:650;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;min-width:0;padding:9px 10px;background:#0d1726;border:1px solid #30435b;border-radius:8px;color:#f3f6fb;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}textarea{resize:vertical;line-height:1.55}.source{font-size:10px;color:var(--muted);font-weight:400;margin-left:6px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row.space{justify-content:space-between}.hint{font-size:12px;color:var(--muted);margin:7px 0}.caution{font-size:12px;color:var(--warn);margin:9px 0;line-height:1.5}.modes{display:flex;gap:6px;margin-bottom:14px}.modes button{flex:1;min-width:0;padding:10px 5px;font-size:13px}.modes button[aria-pressed=true]{background:#245448;border-color:#6ee7cf;color:#adffed}.output{border:1px solid #30415a;border-radius:11px;background:#0c1523;overflow:hidden;margin:12px 0}.output-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#182539;border-bottom:1px solid #29394f}.output-head strong{font-size:13px}.count{font-size:11px;color:var(--muted)}.output textarea{width:100%;background:transparent;color:#e0ebfa;border:0;display:block;padding:12px 13px;min-height:110px;font-size:14px;outline:none}.output textarea.compact{min-height:75px}.output textarea:focus{outline:1px solid var(--accent);outline-offset:-1px}.chiprow{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.chiprow button{font-size:12px;padding:6px 10px;border-radius:999px}.divider{border-top:1px solid var(--border);margin:14px 0}details{border:1px solid #2d3d52;border-radius:10px;background:#111c2b;padding:11px 12px;margin-top:10px}summary{cursor:pointer;font-size:14px;font-weight:650;color:#dbe8ff}details[open] summary{margin-bottom:12px}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}input[type=range]{width:100%;accent-color:var(--accent)}.check{font-size:13px;display:flex;gap:8px;align-items:flex-start;color:#c5d4e8}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:#264b43;color:#eafffa;padding:10px 19px;border:1px solid #65b7a3;border-radius:12px;box-shadow:0 8px 28px #0008;display:none;max-width:90vw;text-align:center}.hidden,[hidden]{display:none!important}.badge{font-size:11px;color:#b6d6ff;border:1px solid #466687;border-radius:7px;padding:4px 8px}.footer{text-align:center;font-size:12px;color:var(--muted);margin:0 16px 24px}.footer a,.link{color:var(--accent2)}.mobile-only{display:none}.manualnote{border-left:3px solid #6ee7cf;padding-left:10px}.empty{font-size:13px;color:var(--muted)}@media(min-width:1100px){.right{position:sticky;top:14px}}@media(max-width:920px){.main{grid-template-columns:1fr;padding:12px 15px 28px}.right{position:static}.mobile-only{display:inline-flex}header{padding:20px 15px 8px;align-items:flex-start}header .header-actions{display:none}.card{padding:15px}.stats{gap:6px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.grid2{grid-template-columns:1fr}.stat{padding:9px 6px}.logo{width:42px;height:42px}.brand{gap:9px}.modes button{font-size:12px}.output-head{padding:8px}.main{padding:10px}.card{padding:13px}.stats strong{font-size:17px}.stats em{font-size:9px}}
 /* v2: additive interface, existing layout retained */
@@ -26,9 +26,49 @@
 .v24-reference{color:var(--muted)}.v24-next{color:var(--accent)}.v24-policy{font-size:11px}
 #v24RefEdit{margin-top:12px}#v24ArchiveBox textarea{min-height:130px}
 @media(max-width:560px){.v24-table{font-size:12px;min-width:490px}.v24-table th,.v24-table td{padding:6px}}
+/* v2.5: compact, non-sticky and keyboard-accessible workflow navigation */
+.v25-nav-shell{max-width:1440px;margin:0 auto;padding:10px 25px 0}
+.v25-nav{background:linear-gradient(130deg,#142635,#111b2c);border:1px solid #3d626a;border-radius:14px;padding:12px 14px;margin:0}
+.v25-nav summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;min-width:0;font-size:15px;font-weight:660;list-style:none}
+.v25-nav summary::-webkit-details-marker{display:none}
+.v25-nav summary::after{content:"▾";color:var(--accent);font-size:17px;flex:none;margin-left:4px}
+.v25-nav:not([open]) summary::after{content:"▸"}
+.v25-nav-title{flex:1;min-width:0}.v25-progress{color:var(--muted);font-size:11px;font-weight:500;text-align:right}
+.v25-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.v25-step{min-width:0;min-height:70px;display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 7px;justify-content:start;text-align:left;background:#152232;border:1px solid #34495a;border-radius:10px;padding:9px 8px;cursor:pointer;white-space:normal}
+.v25-step:hover{border-color:var(--accent2);background:#1b3040}.v25-step:focus-visible,.v25-nav summary:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.v25-step[data-current="true"]{border:2px solid var(--accent2);padding:8px 7px;background:#1b3346}
+.v25-number{display:grid;place-items:center;width:24px;height:24px;background:#273c51;border-radius:50%;color:#d3e7ef;font-size:12px;font-weight:700}
+.v25-step-title{font-size:13px;color:var(--fg);line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.v25-step-status{grid-column:2;color:var(--muted);font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.v25-step[data-state="done"] .v25-number,.v25-step[data-state="done"] .v25-step-status{color:var(--accent)}
+.v25-step[data-state="done"] .v25-number{background:#153c37}.v25-step[data-state="skip"] .v25-step-status{color:#9cc3dd}
+.v25-step[data-state="ready"] .v25-step-status{color:#a9cff8}
+.v25-step[data-state="working"] .v25-step-status,.v25-step[data-state="warn"] .v25-step-status{color:var(--warn)}
+.v25-step[data-state="warn"] .v25-number{background:#4a3821;color:var(--warn)}
+.v25-step[data-state="working"] .v25-number{background:#374a61;color:#d8ecff}
+.v25-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.v25-actions .hint{margin:0;font-size:12px}.v25-actions button{font-size:12px;white-space:normal}
+#sourceCard,#profileCard,#v25DirectionAnchor,#rsAdvanced,#creativeCard,#rsGenerate,#v22Output{scroll-margin-top:16px}
+@media(max-width:1100px){.v25-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.v25-nav-shell{padding:8px 10px 0}.v25-nav{padding:10px}.v25-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.v25-step{min-height:64px;padding:8px 6px}.v25-step[data-current="true"]{padding:7px 5px}.v25-step-title{font-size:13px}.v25-nav-title{font-size:14px}.v25-progress{font-size:10px;max-width:40%}.v25-actions{gap:6px}}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>AI SUNO 音樂分析與再創作工作室</h1><p>參考分析 → 統一音樂設計 → Suno 指令</p></div></div><div class="header-actions row"><button class="ghost" id="helpTop">使用說明</button><a class="button" href="https://suno.com/create" target="_blank" rel="noopener">開啟 SUNO ↗</a></div></header>
+<div class="v25-nav-shell">
+<details class="v25-nav" id="v25Navigation" open>
+ <summary><span class="v25-nav-title">六步驟智慧創作導航</span><span class="v25-progress" id="v25Progress" role="status" aria-live="polite">已完成 0 / 6 步驟</span></summary>
+ <nav class="v25-grid" aria-label="六步驟創作快速導航">
+<button class="v25-step" type="button" id="v25Step1" data-state="idle" data-current="true"><span class="v25-number">1</span><span class="v25-step-title">音樂分析</span><span class="v25-step-status" id="v25Status1">尚未分析</span></button>
+<button class="v25-step" type="button" id="v25Step2" data-state="idle" data-current="false"><span class="v25-number">2</span><span class="v25-step-title">確認參考資料</span><span class="v25-step-status" id="v25Status2">尚未確認</span></button>
+<button class="v25-step" type="button" id="v25Step3" data-state="idle" data-current="false"><span class="v25-number">3</span><span class="v25-step-title">選擇創作方向</span><span class="v25-step-status" id="v25Status3">可使用建議方向</span></button>
+<button class="v25-step" type="button" id="v25Step4" data-state="idle" data-current="false"><span class="v25-number">4</span><span class="v25-step-title">統一參數設計</span><span class="v25-step-status" id="v25Status4">可使用預設</span></button>
+<button class="v25-step" type="button" id="v25Step5" data-state="idle" data-current="false"><span class="v25-number">5</span><span class="v25-step-title">新作品設定</span><span class="v25-step-status" id="v25Status5">選填／可略過</span></button>
+<button class="v25-step" type="button" id="v25Step6" data-state="idle" data-current="false"><span class="v25-number">6</span><span class="v25-step-title">產生 Suno 指令</span><span class="v25-step-status" id="v25Status6">尚未產生</span></button>
+ </nav>
+ <div class="v25-actions"><p class="hint">點選步驟直接前往對應操作區；完成狀態依實際資料更新。</p><button type="button" class="small ghost" id="v25SkipAudio">略過音檔，直接創作 →</button></div>
+</details>
+</div>
 <main class="main">
 <div class="left">
 <section class="card" id="sourceCard"><div class="sectionhead"><h2>參考音檔</h2><span class="tag" id="sourceBadge">本機分析</span></div>
@@ -75,7 +115,7 @@
 <section class="card rs-card" id="recreation">
   <div class="sectionhead"><h2>統一音樂參數設計中心</h2><span class="tag">分析 → 創作</span></div>
   <p class="sub">以已確認的參考資料為基礎，在此設定新作品，不改寫原曲分析。</p>
-  <h3>1. 選擇創作方向</h3>
+  <h3 id="v25DirectionAnchor" tabindex="-1">1. 選擇創作方向</h3>
   <div id="rsDirections" class="rs-directions" role="group" aria-label="十二種創作方向"></div>
   <p class="status" id="rsDirHelp"></p>
   <div class="grid2">
@@ -977,5 +1017,161 @@ function v24Init(){
  v24RefForm();v22Select('rs');v24RenderArchive();v24Compare();
 }
 v24Init();
+
+/* v2.5: navigation observes the existing v2.4 engine; it never edits musical parameters on navigation alone. */
+let v25Ready=false,v25Active=1,v25DirectionTouched=false,v25DesignTouched=false,v25CreativeTouched=false,v25SkipAudio=false,v25UserGenerated=false;
+const v25Titles=['音樂分析','確認參考資料','選擇創作方向','統一參數設計','新作品設定','產生 Suno 指令'];
+const v25State=(kind,label,note='')=>({kind,label,note});
+function v25States(){
+ const states=[],hasFile=!!currentFile,localOK=!!localResult&&!localResult.silent,ref=rsRef,hasPlan=!!rsLatest,stale=hasPlan&&(rsLatest.revision!==rsRevision||v24RefDirty);
+ // Source / analysis is separate from reference confirmation, and skipped work is never labelled analyzed.
+ const sourceError=String($('localStatus').className||'').includes('error')||!!localResult?.silent;
+ if(request)states.push(v25State('working','AI 分析中','正在辨識音樂特徵'));
+ else if(hasFile&&/正在(?:讀取|分析)|重新分析目前音檔/.test(String($('localStatus').textContent)))states.push(v25State('working','音檔處理中','等待分析結果'));
+ else if(hasFile&&ref&&/AI 聽辨/.test(ref.kind||''))states.push(v25State('done','AI 分析完成','可檢查辨識結果'));
+ else if(hasFile&&localOK)states.push(v25State('done','本機分析完成','可確認或修正分析資料'));
+ else if(hasFile&&(sourceError||String($('localStatus').textContent).includes('無法完成')))states.push(v25State('warn','分析需確認','可重新分析或改用手動資料'));
+ else if(hasFile)states.push(v25State('working','音檔處理中','等待分析結果'));
+ else if(ref)states.push(v25State('skip','免重新上傳','使用'+(ref.kind||'既有參考資料')+'，目前無音檔'));
+ else if(v25SkipAudio||(hasPlan&&!stale))states.push(v25State('skip','已略過音檔','使用手動或方向建議創作'));
+ else states.push(v25State('idle','尚未分析','可上傳音檔，也可直接創作'));
+ // Reference is confirmed only after the actual reference state exists and any draft has been applied.
+ if(v24RefDirty)states.push(v25State('warn','修正待確認','請先確認並更新參考資料'));
+ else if(ref)states.push(v25State('done','參考已確認','來源：'+(ref.kind||'參考資料')));
+ else if(v25SkipAudio||(hasPlan&&!stale))states.push(v25State('skip','未使用參考','未知參數使用設計假設'));
+ else states.push(v25State('idle','尚未確認','可手動補充，或略過參考'));
+ // Intent and validation, rather than a navigation click, determine design progress.
+ let valid=true,problem='';try{rsResolve()}catch(e){valid=false;problem=e.message}
+ const directionConflict=(rsDir===3&&V('rsMode')!=='instrumental')||(rsDir===2&&V('rsMode')==='instrumental');
+ if(directionConflict)states.push(v25State('warn','成品類型需調整',problem));
+ else if(v25DirectionTouched||hasPlan)states.push(v25State('done','方向已選定',rsDefs[rsDir]?.[1]||'已選方向'));
+ else states.push(v25State('ready','可使用建議方向',rsDefs[rsDir]?.[1]||'選擇創作方向'));
+ if(!valid)states.push(v25State('warn','參數需確認',problem));
+ else if(v25DesignTouched||Object.values(rsChoice).some(c=>c.manual)||hasPlan)states.push(v25State('done','參數已設定','已通過新作品參數檢查'));
+ else states.push(v25State('ready','可使用預設','可選擇維持或重新設計'));
+ const optional=!!(V('title')||V('theme')||V('rsExtra')||V('avoid')||V('language')!=='繁體中文'||V('similarity')!=='1'||v25CreativeTouched);
+ if(optional)states.push(v25State('done','新作品已設定','已填寫或確認創作條件'));
+ else if(hasPlan||v25UserGenerated)states.push(v25State('skip','沿用創作預設','主題與其他限制可選填'));
+ else states.push(v25State('ready','選填／可略過','可直接使用方向建議'));
+ if(rsJob||v22Job||textRequest)states.push(v25State('working','AI 創作中','等待完整作品或歌詞'));
+ else if(stale)states.push(v25State('warn','需重新產生','目前設計或參考資料與上次方案不同'));
+ else if(!hasPlan)states.push(v25State('idle','尚未產生','按產生／更新全部 Suno 指令'));
+ else{
+   const style=V('rsStyle'),lyrics=V('rsLyrics'),pure=rsLatest.mode==='instrumental',voice=rsLatest.params?.voice||'',styleInvalid=!V('rsTitle')||!style||style.length>800||!style.toLowerCase().includes(voice.toLowerCase())||(pure?!/instrumental/i.test(style)||!/no vocals/i.test(style):/instrumental only|no vocals|no singing/i.test(style));
+   if(styleInvalid||(!pure&&lyrics.length>=3000)||(pure&&!!lyrics))states.push(v25State('warn','輸出需檢查','確認 Styles、人聲限制及 Lyrics 字數'));
+   else if(!pure&&!lyrics)states.push(v25State('ready','指令就緒・待歌詞','可用 AI 完整創作或自行填詞'));
+   else states.push(v25State('done','完整指令就緒','可複製各欄到 Suno Custom'));
+ }
+ return states;
+}
+function v25Refresh(){
+ if(!v25Ready)return;const states=v25States();
+ states.forEach((st,i)=>{
+   const b=$('v25Step'+(i+1));if(!b)return;b.dataset.state=st.kind;b.dataset.current=String(v25Active===i+1);
+   if(v25Active===i+1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+   if($('v25Status'+(i+1)).textContent!==st.label)$('v25Status'+(i+1)).textContent=st.label;
+   b.setAttribute('aria-label','步驟 '+(i+1)+'：'+v25Titles[i]+'，'+st.label+'。'+st.note);
+   b.setAttribute('title',st.note);
+ });
+ const done=states.filter(s=>s.kind==='done').length,skip=states.filter(s=>s.kind==='skip').length;
+ const summary='已完成 '+done+' / 6 步驟'+(skip?'，'+skip+' 步驟免操作':'');
+ if($('v25Progress').textContent!==summary)$('v25Progress').textContent=summary;
+ $('v25SkipAudio').hidden=!!currentFile||!!request;
+}
+function v25Touch(step){
+ v25Active=step;if(step===3)v25DirectionTouched=true;if(step===4)v25DesignTouched=true;if(step===5)v25CreativeTouched=true;v25Refresh();
+}
+function v25Jump(step){
+ if(!Number.isInteger(step)||step<1||step>6)return;
+ const current=!!rsLatest&&rsLatest.revision===rsRevision&&!v24RefDirty;
+ const targetIds=['sourceCard','profileCard','v25DirectionAnchor','rsAdvanced','creativeCard',current?'v22Output':'rsGenerate'];
+ if(step===2)$('v24RefEdit').open=true;
+ if(step===4)$('rsAdvanced').open=true;
+ v25Active=step;v25Refresh();
+ const target=$(targetIds[step-1]);target?.scrollIntoView({behavior:'smooth',block:'start'});
+ // Move keyboard focus to the destination without invoking any creative action.
+ if(target&&target.tagName!=='BUTTON')target.setAttribute('tabindex','-1');
+ target?.focus?.({preventScroll:true});
+}
+function v25Skip(){
+ if(currentFile||request)return;
+ v25SkipAudio=true;v25Jump(3);
+}
+function v25Wrap(el,prop,after,when=()=>true){
+ if(!el||typeof el[prop]!=='function')return;
+ const prior=el[prop];el[prop]=function(...args){const result=prior.apply(this,args);if(when(this,args,result))after(this,args,result);return result};
+}
+function v25HookDirections(){
+ for(const b of Array.from($('rsDirections').children)){
+   if(!b.dataset.dir||b.dataset.v25hook==='yes')continue;b.dataset.v25hook='yes';
+   v25Wrap(b,'onclick',()=>v25Touch(3),el=>rsDefs[rsDir]?.[0]===el.dataset.dir);
+ }
+}
+function v25HookParameters(){
+ for(const [k] of rsFields){
+   for(const [id,event] of [['rsKeep_'+k,'onchange'],['rsValue_'+k,'oninput'],['rsPreset_'+k,'onchange']]){
+     const el=$(id);if(!el||el.dataset.v25hook==='yes')continue;el.dataset.v25hook='yes';
+     v25Wrap(el,event,()=>v25Touch(4),e=>!e.disabled&&!e.readOnly&&(!id.startsWith('rsPreset_')||!!e.value));
+   }
+ }
+}
+function v25Data(){return {version:25,active:v25Active,directionTouched:v25DirectionTouched,designTouched:v25DesignTouched,creativeTouched:v25CreativeTouched,skippedAudio:v25SkipAudio,userGenerated:v25UserGenerated,collapsed:!$('v25Navigation').open}}
+function v25Restore(data){
+ const n=data?.v25;
+ if(n&&typeof n==='object'){
+   v25Active=Number.isInteger(n.active)&&n.active>=1&&n.active<=6?n.active:1;
+   v25DirectionTouched=!!n.directionTouched;v25DesignTouched=!!n.designTouched;v25CreativeTouched=!!n.creativeTouched;v25SkipAudio=!!n.skippedAudio;v25UserGenerated=!!n.userGenerated;
+   $('v25Navigation').open=!n.collapsed;
+ }else{
+   v25Active=rsLatest?6:rsRef?2:1;v25DirectionTouched=!!rsLatest;
+   v25DesignTouched=Object.values(rsChoice).some(c=>c.manual)||!!rsLatest;v25CreativeTouched=false;v25SkipAudio=false;v25UserGenerated=!!rsLatest;
+ }
+ v25Refresh();
+}
+function v25WrapAsync(fn,onStart,onEnd){
+ return async function(...args){
+   const promise=fn.apply(this,args);onStart?.();v25Refresh();
+   try{return await promise}finally{onEnd?.();v25Refresh()}
+ };
+}
+const v25OldStatus=status,v25OldRefresh=v22Refresh,v25OldDirty=rsDirty,v25OldDirs=rsRenderDirections,v25OldParams=rsRenderParams,v25OldReset=resetAudio,v25OldGenerate=v24Generate,v25OldImport=importProject,v25OldProject=project,v25OldRefForm=v24RefForm,v25OldRefPending=v24RefPending,v25OldAudio=loadFile,v25OldAnalyze=analyzeAI,v25OldFull=rsAiGenerate,v25OldLyrics=v24GenerateLyrics,v25OldMainAI=v22AiCreate;
+status=function(...args){const result=v25OldStatus(...args);if(args[0]==='localStatus'||args[0]==='aiStatus')v25Refresh();return result};
+v22Refresh=function(){const result=v25OldRefresh();v25Refresh();return result};
+rsDirty=function(msg){const result=v25OldDirty(msg);v25Refresh();return result};
+rsRenderDirections=function(){const result=v25OldDirs();if(v25Ready)v25HookDirections();v25Refresh();return result};
+rsRenderParams=function(){const result=v25OldParams();if(v25Ready)v25HookParameters();v25Refresh();return result};
+v24RefForm=function(){const result=v25OldRefForm();v25Refresh();return result};
+v24RefPending=function(){const result=v25OldRefPending();v25Refresh();return result};
+resetAudio=function(resetProfile=true){const result=v25OldReset(resetProfile);if(resetProfile){v25SkipAudio=false;v25Active=1}v25Refresh();return result};
+v24Generate=function(){
+ const result=v25OldGenerate();
+ if(result){v25DirectionTouched=true;v25DesignTouched=true;v25UserGenerated=true;if(!currentFile&&!rsRef)v25SkipAudio=true;v25Active=6}
+ v25Refresh();return result;
+};
+loadFile=v25WrapAsync(v25OldAudio,()=>{v25Active=1},null);
+analyzeAI=v25WrapAsync(v25OldAnalyze,()=>{v25Active=1},null);
+rsAiGenerate=v25WrapAsync(v25OldFull,()=>{v25Active=6},null);
+v24GenerateLyrics=v25WrapAsync(v25OldLyrics,()=>{v25Active=6},null);
+v22AiCreate=v25WrapAsync(v25OldMainAI,()=>{v25Active=6},null);
+project=function(){return {...v25OldProject(),v25:v25Data()}};
+importProject=function(obj){const result=v25OldImport(obj);v25Restore(obj);return result};
+function v25Init(){
+ v25Ready=true;$('v25Navigation').open=true;
+ for(let i=1;i<=6;i++)$('v25Step'+i).onclick=()=>v25Jump(i);
+ $('v25SkipAudio').onclick=v25Skip;
+ v25HookDirections();v25HookParameters();
+ for(const id of ['rsKeepCore','rsAllNew','rsRestoreDefaults'])v25Wrap($(id),'onclick',()=>v25Touch(4));
+ for(const [id,prop] of [['rsMode','onchange'],['v24FollowMode','onchange'],['rsVoice','oninput']])v25Wrap($(id),prop,()=>v25Touch(3));
+ for(const id of ['title','theme','language','similarity','avoid','rsExtra','rsWeird','rsStyleInfluence','rsAudioInfluence'])for(const ev of ['input','change'])$(id).addEventListener(ev,()=>v25Touch(5));
+ for(const id of [...profileIds,'rsInDur','rsInEnergy','refLyrics'])for(const ev of ['input','change'])$(id).addEventListener(ev,()=>{v25Active=2;v25Refresh()});
+ for(const id of ['rsManual','resetProfile','analyzeText','rsDemo'])v25Wrap($(id),'onclick',()=>{v25Active=2;v25Refresh()});
+ $('rsGenerate').onclick=v24Generate;$('generate').onclick=v24Generate;
+ $('aiAnalyze').onclick=analyzeAI;$('rsAiCreate').onclick=rsAiGenerate;$('createLyrics').onclick=v24GenerateLyrics;$('v22Ai').onclick=v22AiCreate;
+ $('rsStartAnalysis').onclick=v25WrapAsync($('rsStartAnalysis').onclick,()=>{v25Active=1},null);
+ for(const id of ['v22Title','v22Style','v22Exclude','v22Lyrics','v22Plan','v22Prompt','rsTitle','rsStyle','rsExclude','rsLyrics','rsPrompt','outStyle','outExclude','outLyrics','outSimple','outLyricPrompt'])$(id).addEventListener('input',()=>{v25Active=6;v25Refresh()});
+ $('v25Navigation').addEventListener('toggle',()=>v25Refresh());
+ v25Refresh();
+}
+v25Init();
 
 </script></body></html>
