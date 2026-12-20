@@ -229,7 +229,7 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
 <details id="audioOptions"><summary>進階分析設定</summary><div class="field"><label for="cloudRange">AI 聽音範圍</label><select id="cloudRange"><option value="full">完整音檔（若過大則嘗試壓縮為低取樣率 WAV）</option><option value="start">前 120 秒</option><option value="middle">中間 120 秒</option><option value="end">最後 120 秒</option></select></div></details>
 <div class="status" id="aiStatus" role="status">尚未執行 Gemini 分析。</div>
 </section>
-<section class="card" id="profileCard"><div class="sectionhead"><h2>參考音樂分析結果與修正</h2><button class="small ghost" id="resetProfile">恢復分析結果</button></div><p class="sub">可核對 Gemini、本機分析或人工提供的原曲資料。確認後進入音樂設計中心，不會修改新作品的重新設計值。</p>
+<section class="card" id="profileCard"><div class="sectionhead"><h2>Gemini 音樂分析結果與修正</h2><button class="small ghost" id="resetProfile">恢復分析結果</button></div><p class="sub">可核對 Gemini、本機分析或人工提供的原曲資料。確認後進入音樂設計中心，不會修改新作品的重新設計值。</p>
   <div class="rs-ref">
     <div class="sectionhead"><h3>參考音樂資料</h3><span class="source" id="rsRefTag">尚無分析</span></div>
     <div class="rs-metrics" id="rsMetrics"></div>
@@ -309,7 +309,7 @@ button.v40-nav-item[aria-current=page]{background:#173a3d;border-color:#488c83;c
     <div class="field v24-hidden"><label for="rsTheme">新主題／故事（可留白）</label><textarea id="rsTheme" rows="2" placeholder="例如：下雨的城市、教會敬拜、愛與陪伴"></textarea></div>
 
   </div>
-<div class="row v40-design-view"><label for="v40DepthView">顯示設定</label><select id="v40DepthView"><option value="basic">基本設定（重點參數）</option><option value="pro">專業設定（全部 15 項）</option></select><span class="hint" id="v40ParamHint">切換顯示不更動任何參數。</span></div><details id="rsAdvanced" open><summary>音樂參數維持與細部重新設計</summary>
+<div class="row v40-design-view"><label for="v40DepthView">顯示設定</label><select id="v40DepthView"><option value="basic">基本設定（重點參數）</option><option value="pro" selected>專業設定（顯示全部 15 項）</option></select><span class="hint" id="v40ParamHint">切換顯示不更動任何參數。</span></div><details id="rsAdvanced" open><summary>音樂參數維持與細部重新設計</summary>
     <p class="hint">「維持」僅用已知特徵；未知資料不假裝辨識。「重新設計」即顯示該參數專屬 15 種預設下拉選項，選取後自動填入新設定；亦可直接自訂文字。旋律與和聲始終採原創設計，不抄襲參考曲。純音樂不使用人聲或歌詞；上方主唱限制優先。所有選項是 Suno 文字製作提示，並非可精確控制的獨立 Suno 參數。</p>
     <div class="row rs-presets"><button class="small" id="rsKeepCore">維持速度、調性、能量、時長</button><button class="small ghost" id="rsAllNew">全部重新設計</button><button class="small ghost" id="rsRestoreDefaults">恢復方向建議</button></div>
     <div class="rs-params" id="rsParams"></div>
@@ -621,7 +621,7 @@ async function loadFile(file){
   decoded=buf;drawWave(buf);$('fileSize').textContent=(file.size/1048576).toFixed(2)+' MB · '+fmtTime(buf.duration);
   $('aiShortcut').disabled=false;$('sourceBadge').textContent='音檔已載入';
   $('v30Coverage').textContent='音檔已載入，尚未執行本機分析。請選擇分析深度後手動開始。';
-  $('progress').hidden=true;status('localStatus','音檔已載入 · '+fmtTime(buf.duration)+'。尚未執行本機分析；請按「請Gemini深度分析」或 ✦使用自己電腦開始分析','ok');
+  $('progress').hidden=true;status('localStatus',audioLoadedMessage(buf.duration),'ok');
   await v411AfterAudioLoad();
  }catch(e){
   if(token===runId){status('localStatus','無法完成音檔解碼：'+e.message+'。可嘗試其他瀏覽器、重新匯出 MP3，或直接使用 Gemini。','error');$('aiShortcut').disabled=false;$('progress').hidden=true}
@@ -2059,7 +2059,7 @@ v31Init();
 
 /* v4.0 navigation/presentation layer. Existing feature engines and canonical DOM fields stay mounted. */
 const v40Titles=['創作首頁','素材分析中心','音樂設計中心','歌詞創作中心','Suno 指令中心','作品管理與比較'];
-let v40Ready=false,v40Page=1,v40Utility='',v40View='basic',v40HomeConfirmed=false,v40RevealAudio=false,v40RevealText=false,v40Empty=null;
+let v40Ready=false,v40Page=1,v40Utility='',v40View='pro',v40HomeConfirmed=false,v40RevealAudio=false,v40RevealText=false,v40Empty=null;
 const v40OldRefresh=v25Refresh,v40OldJump=v25Jump,v40OldSelect=v22Select,v40OldProject=project,v40OldImport=importProject,v40OldSetLyricStatus=v31SetStatus,v40OldRenderLyrics=v31Render;
 function v40Stages(){
  const old=v25States(),src=v31Source(),usesAudio=src!=='lyrics',usesText=src!=='music',pure=V('rsMode')==='instrumental',validText=!!v31State.original.trim(),final=usesText?!!v31FinalValid():!!V('v22Lyrics'),items=[];
@@ -2080,6 +2080,9 @@ function v40Stages(){
 }
 // v4.0.9: API presence chooses the preferred workflow, never authorization.
 let v409LastKeyPresence=null,v409AutoChoice=null;
+function audioLoadedMessage(duration,auto=$('autoAI').checked){
+ return '音檔已載入 · '+fmtTime(duration)+'。'+(auto?'':'尚未執行本機分析；請按「請Gemini深度分析」或 ✦使用自己電腦開始分析');
+}
 function v409SyncAudioPreference(){
  const hasKey=!!V('api');
  if(hasKey!==v409LastKeyPresence){
@@ -2169,17 +2172,19 @@ v22Select=function(source,scroll=false){if(scroll)v40Go(5,false);return v40OldSe
 v31SetStatus=function(t,error=false){const r=v40OldSetLyricStatus(t,error);v40Refresh();return r};
 v31Render=function(){const r=v40OldRenderLyrics();v40Refresh();return r};
 project=function(){return {...v40OldProject(),v40:{version:40,page:v40Page,view:v40View,homeConfirmed:v40HomeConfirmed}}};
-importProject=function(obj){const r=v40OldImport(obj);const data=obj?.v40;v40View=data?.view==='pro'?'pro':'basic';v40HomeConfirmed=!!data?.homeConfirmed||!!rsLatest||!!rsRef||!!v31State.original;v40RevealAudio=false;v40RevealText=false;const fallback=rsLatest?5:rsRef||v31State.original?2:1;v40Go(Number.isInteger(data?.page)&&data.page>=1&&data.page<=6?data.page:fallback,false);return r};
+importProject=function(obj){const r=v40OldImport(obj);const data=obj?.v40;v40View=data?.view==='basic'?'basic':'pro';v40HomeConfirmed=!!data?.homeConfirmed||!!rsLatest||!!rsRef||!!v31State.original;v40RevealAudio=false;v40RevealText=false;const fallback=rsLatest?5:rsRef||v31State.original?2:1;v40Go(Number.isInteger(data?.page)&&data.page>=1&&data.page<=6?data.page:fallback,false);return r};
 function v40Init(){
  v40Ready=true;
  for(let i=1;i<=6;i++){
   $('v40Nav'+i).onclick=()=>v40Go(i);
   $('v40Prev'+i).onclick=()=>v40Go(Math.max(1,i-1));
-  $('v40Next'+i).onclick=()=>{if(i===1)v40HomeConfirmed=true;v40Go(i===6?1:i+1)};
+  $('v40Next'+i).onclick=()=>{if(i===1)v40HomeConfirmed=true;if(i===2)$('rsAdvanced').open=true;v40Go(i===6?1:i+1)};
  }
  // Update only the analysis preference; no API calls from key edits or navigation.
  for(const event of ['input','change'])$('api').addEventListener(event,v409SyncAudioPreference);
- $('autoAI').addEventListener('change',()=>{v409AutoChoice=$('autoAI').checked;v409SyncAudioPreference()});
+ $('autoAI').addEventListener('change',()=>{v409AutoChoice=$('autoAI').checked;v409SyncAudioPreference();
+  if(decoded && $('localStatus').textContent===audioLoadedMessage(decoded.duration,!v409AutoChoice))
+   status('localStatus',audioLoadedMessage(decoded.duration),'ok')});
 
  for(const id of ['saveApiKey','clearSavedApiKey']){
   const previous=$(id).onclick;$(id).onclick=function(...args){const r=previous.apply(this,args);v409SyncAudioPreference();return r};
@@ -2199,7 +2204,7 @@ function v40Init(){
  const confirmFromMaterial=$('rsManual').onclick;
  $('rsManual').onclick=function(...args){
   const result=confirmFromMaterial.apply(this,args);
-  if(result===true){v25Active=3;v40Go(3)}
+  if(result===true){v25Active=3;$('rsAdvanced').open=true;v40Go(3)}
   return result;
  };
  $('v40GenerateFromLyrics').onclick=v40Generate;
@@ -2223,14 +2228,12 @@ v40Init();
 function mountLyrics(){
  const root=document.createElement('div');root.id='lyFlow';$('v40CandidateCard').before(root);
  root.innerHTML=`
- <section class="card" id="lyFirst"><h3><b>01</b>確認原始歌詞／創作素材</h3>
- <p class="hint" id="lyIntro"></p><div id="lySource"></div><div class="row" id="lyBack"></div></section>
- <section class="card"><h3><b>02</b>選擇歌詞創作方式</h3>
- <div id="lyModes"></div><div id="lyPolicy"></div>
- <div id="lyMusic"><strong>依音樂設定創作新歌詞</strong><p class="hint">依第 3 頁的曲風、速度與人聲設定創作新詞，也可以在第 4 步自行填寫。</p></div>
+ <section class="card"><h3><b>01</b>選擇歌詞創作方式</h3>
+ <p id="lyMissing" class="hint" hidden>請先在第 2 頁「素材分析中心」保存原始文字。</p><div id="lyModes"></div><div id="lyPolicy"></div>
+ <div id="lyMusic"><strong>依音樂設定創作新歌詞</strong><p class="hint">依第 3 頁的曲風、速度與人聲設定創作新詞，也可以在第 3 步自行填寫。</p></div>
  <div id="lyLockBox"><h4>勾選不可修改的歌詞</h4><p class="hint" id="lyCount"></p><div id="lyLocks"></div></div>
  </section>
- <section class="card"><h3><b>03</b><span id="lyAction"></span></h3>
+ <section class="card"><h3><b>02</b><span id="lyAction"></span></h3>
  <div id="lyOffline"></div><div id="lyAI">
  <div class="row" id="lyGem"></div>
  <div class="row" id="lyChat"><a class="button" target="_blank" rel="noopener" href="https://chatgpt.com/">開啟 ChatGPT ↗</a><button id="lyPaste">貼上 ChatGPT 生成結果</button></div>
@@ -2238,11 +2241,11 @@ function mountLyrics(){
  <div hidden id="lyReturn"><textarea rows="5" aria-label="ChatGPT 回覆" id="lyText" placeholder="在這裡貼上回覆"></textarea><button id="lyUse">載入新版歌詞</button></div>
  <details><summary>進階設定 ・ 檢視／修改 AI 創作指令</summary><textarea aria-label="AI 創作指令" id="lyPrompt" rows="8"></textarea><button id="lyReset">還原預設指令</button></details></div>
  <div id="lyMsg" role="status" class="hint"></div></section>
- <section class="card"><h3><b>04</b>比較、修改與確認歌詞</h3>
- <div class="lyPair lyEditors" id="lyEditors"><label id="lyLeft">原始歌詞（唯讀）</label><label id="lyRight">新版歌詞（可編輯）</label></div>
+ <section class="card"><h3><b>03</b>比較、修改與確認歌詞</h3>
+ <div id="lyBack" class="row" style="margin-bottom:12px"></div><div class="lyPair lyEditors" id="lyEditors"><label id="lyLeft">原始歌詞（唯讀）</label><label id="lyRight">新版歌詞（可編輯）</label></div>
  <div id="lyCheck"></div><div class="row" id="lyTools"><button id="lyAgain">重新生成</button></div>
  <div id="lyConfirm"></div><p id="lyError" role="alert"></p>
- <details id="lyMore"><summary>進階設定 ・ 最終採用歌詞、下載及歷史版本</summary><div id="lyFinal"></div><div class="row" id="lyFiles"></div></details>
+ <details id="lyMore"><summary>進階設定 ・ 恢復草稿、最終採用歌詞、下載及歷史版本</summary><div id="lyFinal"></div><div class="row" id="lyFiles"></div></details>
  </section>`;
  const move=(to,...ids)=>ids.forEach(id=>$(to).append($(id)));
  const name=(id,s)=>$(id).textContent=s;
@@ -2250,7 +2253,7 @@ function mountLyrics(){
  const show=(id,b)=>$(id).hidden=!b;
  const music=()=>v31Source()==='music';
  const offline=()=>!music()&&['keep','tag'].includes(v31Policy());
- move('lyBack','v40ToMaterial','v31CopyOriginal','v31RestoreDraft');
+ move('lyBack','v40ToMaterial','v31CopyOriginal');move('lyFiles','v31RestoreDraft');
  name('v40ToMaterial','返回修改原始素材');name('v31CopyOriginal','複製原始歌詞');
  move('lyPolicy','v31PolicyNote');$('lyPolicy').append($('v31Target').parentElement);
 
@@ -2294,9 +2297,7 @@ function mountLyrics(){
  const m=music(),s=v31State.original,p=v31Policy(),local=offline();
  if(lastSource!==v31Source()){lastSource=v31Source();name('lyMsg','');name('lyError','');set('lyText','');set('lyPrompt','');show('lyReturn',false);base=''}
  root.hidden=V('rsMode')==='instrumental';if(root.hidden||v40Page!==4)return;
- name('lyIntro',m?'音樂優先 ・ 使用目前的音樂設計創作原創歌詞。':(v31Source()==='lyrics'?'歌詞優先':'雙素材')+' ・ '+(s?'已載入第 2 頁保存的原文。修改新版不會覆蓋原文。':'請先到第 2 頁輸入並保存原始文字。'));
- const params=m?rsResolve().v:{};name('lySource',m?[params.genre,params.mood,params.bpm&&params.bpm+' BPM'].filter(Boolean).join(' · ')||'可返回第 3 頁調整曲風與節奏。':s);
- $('lySource').style.cssText='white-space:pre-wrap;max-height:160px;overflow:auto;overflow-wrap:anywhere';
+ show('lyMissing',!m&&!s);
  for(const id of ['lyBack','lyModes','lyPolicy','lyLeft','v31Candidate','v31RestoreCandidate','lyMore'])show(id,!m);
  show('lyMusic',m);show('lyDraft',m);$('lyEditors').style.gridTemplateColumns=m?'1fr':'';
 
@@ -2334,7 +2335,7 @@ function mountLyrics(){
  try{if(/^\s*(?:\{|\x60{3}(?:json)?\s*\{)/i.test(t))t=v31ReadJson(t).lyrics;
  if(typeof t!=='string'||!t.trim())throw Error('請貼上歌詞或含 lyrics 欄位的完整回覆。');
  if(music()){draft.value=t;sync()}else{v31Serial++;v31SetCandidate(t,'已載入新版歌詞，請核對。')}
- show('lyReturn',false);set('lyText','');name('lyMsg','歌詞已載入第 4 步，確認後才會套用。');(music()?draft:$('v31Candidate')).focus()
+ show('lyReturn',false);set('lyText','');name('lyMsg','歌詞已載入第 3 步，確認後才會套用。');(music()?draft:$('v31Candidate')).focus()
  }catch(e){name('lyMsg','無法讀取回覆，請檢查內容。'+e.message)}}
  on('lyUse',()=>accept($('lyText').value));$('lyText').onpaste=e=>{const t=e.clipboardData.getData('text/plain');if(t){e.preventDefault();set('lyText',t);accept(t)}};
  for(const el of [draft,$('v31Candidate')])el.addEventListener('paste',e=>{const t=e.clipboardData.getData('text/plain');if(/^\s*(?:\{|\x60{3}(?:json)?\s*\{)/i.test(t)){e.preventDefault();e.stopImmediatePropagation();accept(t)}},true);
